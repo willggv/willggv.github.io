@@ -120,7 +120,7 @@ const AULAS = [
   { nome: "Pré-Cálculo", vezes: "UTFPR 2025, 2024", notas: "https://drive.google.com/drive/folders/1r-BJ1ASF2Xgc-RrJQp4TpzoNqp3GHh2i?usp=sharing", videos: "" },
   { nome: "Álgebra Linear", vezes: "UTFPR 2025, 2024", notas: "https://drive.google.com/drive/folders/1CRUn-Zv18dgTSjW5Q5oKS7zQ5OKdUrkg?usp=sharing", videos: "" },
   { nome: "Álgebra Linear (UFPR, híbrida)", vezes: "UFPR 2022 · remota em 2021", notas: "https://drive.google.com/drive/folders/1V_ZRffBOTobE-cYg2n7nc5JC09jUDNlD?usp=sharing", videos: "https://youtube.com/playlist?list=PL05Ty2HWAoJZyfjVPXX6CAGaryLyEm8ul", extra: ["Sala virtual 2021", "https://ufprvirtual.ufpr.br/course/view.php?id=17033"] },
-  { nome: "Geometria Analítica", vezes: "UTFPR 2024 · UFPR 2022 (com Álgebra Linear), 2021", notas: "https://drive.google.com/drive/folders/1sIYgXTO0KCtB9rgPNeo_Y1yrr2mzBXUR?usp=drive_link", videos: "" },
+  { nome: "Geometria Analítica", site: "https://willggv.github.io/GA-DAMAT/", vezes: "UTFPR 2024 · UFPR 2022 (com Álgebra Linear), 2021", notas: "https://drive.google.com/drive/folders/1sIYgXTO0KCtB9rgPNeo_Y1yrr2mzBXUR?usp=drive_link", videos: "" },
   { nome: "Cálculo 2A", vezes: "UFPR 2022", notas: "https://drive.google.com/drive/folders/1bM3RFANkTflYggyANl6xgxbPy-IvbYD6?usp=sharing", videos: "" },
   { nome: "Fundamentos da matemática elementar II", vezes: "UFPR 2022 (presencial e híbrida)", notas: "https://drive.google.com/drive/folders/1bdL_S5d1LJOyTJIVvr-ok-voKgYVKY8Y?usp=sharing", videos: "https://youtube.com/playlist?list=PL05Ty2HWAoJa_hv2s4g6NQvkzUTvZ-DdP" },
   { nome: "Funções", vezes: "UFPR 2022", notas: "https://drive.google.com/drive/folders/1osjTWYqVmRpRfONQE1rdrLulhmiTtOQ7?usp=sharing", videos: "" },

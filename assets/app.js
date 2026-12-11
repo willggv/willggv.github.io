@@ -188,8 +188,8 @@
   const irProjetos = () => setTimeout(() => document.getElementById("t-projetos")?.scrollIntoView({ block: "start" }), 60);
 
   // Aulas
-  $("#aulas-lista").innerHTML = AULAS.map((a) => {
-    const m = [["Notas de aula", a.notas], ["Vídeos", a.videos], a.extra || ["", ""]].filter(([, u]) => u);
+  $("#aulas-lista").innerHTML = [...AULAS].sort((x, y) => x.nome.localeCompare(y.nome, "pt")).map((a) => {
+    const m = [["Site interativo", a.site], ["Notas de aula", a.notas], ["Vídeos", a.videos], a.extra || ["", ""]].filter(([, u]) => u);
     return `<tr><td data-l="Disciplina">${esc(a.nome)}</td><td data-l="Quando">${esc(a.vezes)}</td><td data-l="Material">${m.length ? `<div class="lks">${m.map(([r, u]) => lk(r, u)).join("")}</div>` : ""}</td></tr>`;
   }).join("");
 
@@ -215,7 +215,7 @@
   const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const INDICE = [
     ...TRABALHOS.map((t) => ({ txt: [t.titulo, t.com, t.onde, t.ano].join(" "), html: itemTrab(t, true) })),
-    ...AULAS.map((a) => ({ txt: "aula " + a.nome + " " + a.vezes, html: `<li class="item"><span class="ano">Aula</span><div><p class="tit">${esc(a.nome)}</p><p class="meta">${esc(a.vezes)}</p><div class="lks">${[["Notas de aula", a.notas], ["Vídeos", a.videos], a.extra || ["", ""]].filter(([, u]) => u).map(([r, u]) => lk(r, u)).join("")}</div></div></li>` })),
+    ...AULAS.map((a) => ({ txt: "aula " + a.nome + " " + a.vezes, html: `<li class="item"><span class="ano">Aula</span><div><p class="tit">${esc(a.nome)}</p><p class="meta">${esc(a.vezes)}</p><div class="lks">${[["Site interativo", a.site], ["Notas de aula", a.notas], ["Vídeos", a.videos], a.extra || ["", ""]].filter(([, u]) => u).map(([r, u]) => lk(r, u)).join("")}</div></div></li>` })),
     ...RECOMENDACOES.flatMap((r) => r.itens.map(([n, u]) => ({ txt: n + " " + r.sec, html: `<li class="item"><span class="ano">Dica</span><div><p class="tit">${lk(n, u)}</p><p class="meta">Recomendações · ${esc(r.sec)}</p></div></li>` }))),
     ...COLABORADORES.map(([n, i, u]) => ({ txt: n + " " + i + " colaborador", html: `<li class="item"><span class="ano">Pessoa</span><div><p class="tit">${lk(n, u)}</p><p class="meta">Colaborador · ${esc(i)}</p></div></li>` })),
   ].map((x) => ({ ...x, n: norm(x.txt) }));
