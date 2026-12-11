@@ -166,7 +166,7 @@ const ORIENTANDOS = [
     tema: "Fundamentos de Álgebra Linear Gráfica e Introdução à Teoria de Categorias",
     papel: "Coorientação, com o Prof. Oscar Armando Hernández Morales (UFPA), no PIBIC/UFPA e no Projeto Irerê.",
     txt: "A Álgebra Linear Gráfica descreve a Álgebra Linear com diagramas de cordas, na interseção com as categorias monoidais. Estudamos a história da disciplina, a linguagem dos diagramas e as primeiras noções de Teoria das Categorias. Foi o primeiro estudo com viés categórico na UFPA.",
-    eventos: ["IV Encontro de Matemática Pura e Aplicada da UEPA (comunicação oral, novembro de 2026)", "IV Semana da Matemática do ICEN/UFPA (pôster, novembro de 2026)"],
+    eventos: ["IV Encontro de Matemática Pura e Aplicada da UEPA (comunicação oral, 3º lugar na modalidade, novembro de 2026)", "IV Semana da Matemática do ICEN/UFPA (pôster, novembro de 2026)"],
     foto: "assets/fotos/deivianny-irere.jpg",
     legenda: "Deivianny apresentando no encontro do Projeto Irerê, dezembro de 2026",
     links: [["Slides (Projeto Irerê)", "materiais/orientacao/deivianny/algebra-linear-grafica-irere.pdf"], ["Slides (IV EMPA)", "materiais/orientacao/deivianny/introducao-alg-iv-empa.pdf"]],
