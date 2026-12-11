@@ -21,6 +21,7 @@ const PERFIL = {
 
 const COLABORADORES = [
   ["Marcelo M. Alves", "UFPR", "https://sites.google.com/view/marcelo-muniz-alves/p%C3%A1gina-inicial", "assets/fotos/colab/marcelo.jpg"],
+  ["Eduardo Ochs", "UFF", "https://angg.twu.net/", "assets/fotos/colab/eduardo.jpg"],
   ["Eliezer Batista", "UFSC", "http://mtm.ufsc.br/~ebatista/", "assets/fotos/colab/eliezer.jpg"],
   ["Paulinho Demeneghi", "UFSC", "", "assets/fotos/colab/paulinho.jpg"],
   ["Felipe Augusto Tasca", "IFPR", "https://scholar.google.com/citations?user=sn4f53MAAAAJ&hl=pt-BR", "assets/fotos/colab/felipe.jpg"],
