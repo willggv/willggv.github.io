@@ -195,7 +195,8 @@
 
   // Recomendações
   const slug = (s) => "r-" + s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
-  $("#recs").innerHTML = RECOMENDACOES.map((r) => `<details class="rec" id="${slug(r.sec)}"><summary><h2>${esc(r.sec)} <small>${r.itens.length}</small></h2>${r.txt ? `<p>${esc(r.txt)}</p>` : ""}</summary><ul>${r.itens.map(([n, u]) => `<li>${lk(n, u)}</li>`).join("")}</ul></details>`).join("");
+  const ab = (x, y) => x.localeCompare(y, "pt", { sensitivity: "base" });
+  $("#recs").innerHTML = [...RECOMENDACOES].sort((x, y) => ab(x.sec, y.sec)).map((r) => `<details class="rec" id="${slug(r.sec)}"><summary><h2>${esc(r.sec)} <small>${r.itens.length}</small></h2>${r.txt ? `<p>${esc(r.txt)}</p>` : ""}</summary><ul>${[...r.itens].sort((x, y) => ab(x[0], y[0])).map(([n, u]) => `<li>${lk(n, u)}</li>`).join("")}</ul></details>`).join("");
   document.addEventListener("click", (e) => {
     const ir = e.target.closest("[data-ir]");
     if (ir) {

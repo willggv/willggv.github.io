@@ -113,7 +113,7 @@ td .lks{margin:0}
 .indice{display:flex;gap:8px;padding:4px 0 18px;overflow-x:auto}
 .indice a{flex:none;padding:8px 14px;border-radius:20px;border:1px solid var(--linha);background:var(--bg2);text-decoration:none;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
 @media(min-width:900px){.indice{flex-wrap:wrap}}
-.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:18px 44px;align-items:start}
+.recs{display:grid;grid-template-columns:1fr;gap:14px}
 .rec{margin:0}
 .rec h2{font-size:21px;border-bottom:1px dashed var(--mute);padding-bottom:8px}
 .rec ul{list-style:none;margin:0;padding:0}
