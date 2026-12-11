@@ -169,7 +169,7 @@ const ORIENTANDOS = [
     eventos: ["IV Encontro de Matemática Pura e Aplicada da UEPA (comunicação oral, 3º lugar na modalidade, novembro de 2026)", "IV Semana da Matemática do ICEN/UFPA (pôster, novembro de 2026)"],
     foto: "assets/fotos/deivianny-irere.jpg",
     legenda: "Deivianny apresentando no encontro do Projeto Irerê, dezembro de 2026",
-    links: [["Slides (Projeto Irerê)", "materiais/orientacao/deivianny/algebra-linear-grafica-irere.pdf"], ["Slides (IV EMPA)", "materiais/orientacao/deivianny/introducao-alg-iv-empa.pdf"]],
+    links: [["Slides (Projeto Irerê)", "materiais/orientacao/deivianny/algebra-linear-grafica-irere.pdf"]],
   },
 ];
 
