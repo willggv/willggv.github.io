@@ -177,7 +177,7 @@
     $("#mapa-br").addEventListener("keydown", (e) => { const g = e.target.closest(".pt"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); abre(g.dataset.k); } });
     $("#lugares-lista").addEventListener("mouseover", (e) => { const li = e.target.closest("[data-k]"); if (li) abre(li.dataset.k); });
   }
-  const itemProj = (ano, tit, url, meta, corpo, links) => `<li class="item">
+  const itemProj = (ano, tit, url, meta, corpo, links) => [tit, `<li class="item">
       <span class="ano">${ano}</span>
       <div>
         <p class="tit">${url ? `<a href="${esc(url)}">${esc(tit)}</a>` : esc(tit)}</p>
@@ -185,7 +185,7 @@
         ${corpo}
         ${links.length ? `<div class="lks">${links.map(([r, u]) => lk(r, u)).join("")}</div>` : ""}
       </div>
-    </li>`;
+    </li>`];
   const sub = (tit, n, html) => `<details class="abstract sub-proj"><summary>${tit} (${n})</summary>${html}</details>`;
   const projs = [
     itemProj("2026", "Projeto Irerê", irere.url, "Estudos dirigidos · 2026/2", `<p class="txt-proj">${esc(irere.txt)}</p>`, [["irere.org", irere.url], ["IC da Deivianny", "#orientacao"]]),
@@ -195,7 +195,7 @@
       + sub("Textos de divulgação", TEXTOS.length, `<div class="textos">${TEXTOS.map((t) => `<details class="txt"><summary><span class="serie">${esc(t.serie)}</span> ${esc(t.titulo)}</summary><div class="corpo">${t.html}</div></details>`).join("")}</div>`), [["lemmagrp.com", lemma.url]]),
     itemProj("2024", "ACERMAT", "", "UTFPR · projeto de extensão · 2024 a 2025", `<p class="txt-proj">${esc(acermat.txt)}</p>`, []),
   ];
-  $("#proj-trab").innerHTML = `<details class="grupo" id="t-projetos" open><summary><h2>Projetos <small>${projs.length}</small></h2></summary><ul class="lista">${projs.join("")}</ul></details>`;
+  $("#proj-trab").innerHTML = `<details class="grupo" id="t-projetos" open><summary><h2>Projetos <small>${projs.length}</small></h2></summary><ul class="lista">${projs.sort((x, y) => x[0].localeCompare(y[0], "pt")).map((x) => x[1]).join("")}</ul></details>`;
   const irProjetos = () => setTimeout(() => document.getElementById("t-projetos")?.scrollIntoView({ block: "start" }), 60);
 
   // Aulas
