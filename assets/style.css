@@ -248,3 +248,6 @@ details.grupo>summary:hover h2,details.rec>summary:hover h2{text-decoration:unde
 .orientando h3{margin:2px 0 4px;font-size:22px}
 .orientando .tema{margin:0 0 8px;font-weight:700}
 .orientando p{margin:0 0 8px}
+.txt-proj{margin:4px 0 8px;font-size:16px}
+.sub-proj{margin:8px 0}
+.sub-proj .lista{margin-top:6px}

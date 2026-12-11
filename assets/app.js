@@ -176,33 +176,25 @@
     $("#mapa-br").addEventListener("keydown", (e) => { const g = e.target.closest(".pt"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); abre(g.dataset.k); } });
     $("#lugares-lista").addEventListener("mouseover", (e) => { const li = e.target.closest("[data-k]"); if (li) abre(li.dataset.k); });
   }
-  $("#proj-trab").innerHTML = `
-    <article class="projeto">
-      <h2><a href="${esc(quad.url)}">Quadrivium: a Curry–Howard Atlas</a></h2>
-      <p class="meta">Projeto de Valeria de Paiva (Topos Institute) · atlas aberto, licença CC BY 4.0</p>
-      ${QUADRIVIUM.map((p) => `<p>${esc(p)}</p>`).join("")}
-      <p class="lks"><a href="${esc(quad.url)}">Site do atlas</a><a href="https://vcvpaiva.github.io/">Valeria de Paiva</a><a href="https://logic-forall.blogspot.com/">Logic forAll</a></p>
-    </article>
-    <article class="projeto">
-      <h2><a href="${esc(irere.url)}">Projeto Irerê</a></h2>
-      <p class="meta">Estudos dirigidos · 2026/2</p>
-      <p>${esc(irere.txt)}</p>
-      <p class="lks"><a href="${esc(irere.url)}">irere.org</a><a href="#orientacao">IC da Deivianny</a></p>
-    </article>
-    <article class="projeto">
-      <h2>ACERMAT</h2>
-      <p class="meta">UTFPR · projeto de extensão</p>
-      <p>${esc(acermat.txt)}</p>
-    </article>
-    <article class="projeto">
-      <h2><a href="${esc(lemma.url)}">LEMMA</a></h2>
-      <p class="meta">Com Yuri Ximenes Lecca · pesquisa e divulgação</p>
-      ${LEMMA_TXT.map((p) => `<p>${esc(p)}</p>`).join("")}
-      <h3>Artigos com o Yuri <small>${yuri.length}</small></h3>
-      <ul class="lista">${yuri.map((t) => itemTrab(t, false, false)).join("")}</ul>
-      <h3>Textos de divulgação <small>${TEXTOS.length}</small></h3>
-      <div class="textos">${TEXTOS.map((t) => `<details class="txt"><summary><span class="serie">${esc(t.serie)}</span> ${esc(t.titulo)}</summary><div class="corpo">${t.html}</div></details>`).join("")}</div>
-    </article>`;
+  const itemProj = (ano, tit, url, meta, corpo, links) => `<li class="item">
+      <span class="ano">${ano}</span>
+      <div>
+        <p class="tit">${url ? `<a href="${esc(url)}">${esc(tit)}</a>` : esc(tit)}</p>
+        <p class="meta">${esc(meta)}</p>
+        ${corpo}
+        ${links.length ? `<div class="lks">${links.map(([r, u]) => lk(r, u)).join("")}</div>` : ""}
+      </div>
+    </li>`;
+  const sub = (tit, n, html) => `<details class="abstract sub-proj"><summary>${tit} (${n})</summary>${html}</details>`;
+  const projs = [
+    itemProj("2026", "Projeto Irerê", irere.url, "Estudos dirigidos · 2026/2", `<p class="txt-proj">${esc(irere.txt)}</p>`, [["irere.org", irere.url], ["IC da Deivianny", "#orientacao"]]),
+    itemProj("2026", "Quadrivium: a Curry–Howard Atlas", quad.url, "Projeto de Valeria de Paiva (Topos Institute) · atlas aberto, CC BY 4.0", QUADRIVIUM.map((p) => `<p class="txt-proj">${esc(p)}</p>`).join(""), [["Site do atlas", quad.url], ["Valeria de Paiva", "https://vcvpaiva.github.io/"], ["Logic forAll", "https://logic-forall.blogspot.com/"]]),
+    itemProj("2026", "LEMMA", lemma.url, "Com Yuri Ximenes Lecca · pesquisa e divulgação", LEMMA_TXT.map((p) => `<p class="txt-proj">${esc(p)}</p>`).join("")
+      + sub("Artigos com o Yuri", yuri.length, `<ul class="lista">${yuri.map((t) => itemTrab(t, false, false)).join("")}</ul>`)
+      + sub("Textos de divulgação", TEXTOS.length, `<div class="textos">${TEXTOS.map((t) => `<details class="txt"><summary><span class="serie">${esc(t.serie)}</span> ${esc(t.titulo)}</summary><div class="corpo">${t.html}</div></details>`).join("")}</div>`), [["lemmagrp.com", lemma.url]]),
+    itemProj("2024", "ACERMAT", "", "UTFPR · projeto de extensão · 2024 a 2025", `<p class="txt-proj">${esc(acermat.txt)}</p>`, []),
+  ];
+  $("#proj-trab").innerHTML = `<details class="grupo" id="t-projetos" open><summary><h2>Projetos <small>${projs.length}</small></h2></summary><ul class="lista">${projs.join("")}</ul></details>`;
   const irProjetos = () => setTimeout(() => document.getElementById("t-projetos")?.scrollIntoView({ block: "start" }), 60);
 
   // Aulas
