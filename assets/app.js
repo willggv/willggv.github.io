@@ -70,7 +70,7 @@
   $("#en-palestras").innerHTML = TRABALHOS.filter((t) => ["palestra", "minicurso"].includes(t.tipo) && t.ano >= 2025).sort((a, b) => b.ano - a.ano).map(itemEn).join("");
 
   // Pesquisa
-  $("#colab").innerHTML = COLABORADORES.map(([n, i, u]) => `<li>${lk(n, u)}<span>${esc(i)}</span></li>`).join("");
+  $("#colab").innerHTML = [...COLABORADORES].sort((x, y) => x[0].localeCompare(y[0], "pt")).map(([n, i, u]) => `<li>${lk(n, u)}<span>${esc(i)}</span></li>`).join("");
 
   // Mapas interativos (hospedados no GitHub Pages)
   const MAPAS = [["Mapa I", "mapa/"], ["Mapa II", "https://willggv.github.io/willggv9.github.io/"]];

@@ -24,8 +24,14 @@ const COLABORADORES = [
   ["Paulinho Demeneghi", "UFSC", ""],
   ["Felipe Augusto Tasca", "IFPR", ""],
   ["Lilian C. Brambilla", "UTFPR Curitiba", "https://arxiv.org/search/?searchtype=author&query=Brambila%2C+L+C"],
-  ["Victor Marín", "Universidad del Tolima", "https://scholar.google.com/citations?user=2dMjFagAAAAJ&hl=es"],
+  ["Victor Marín", "Universidad del Tolima, Colômbia", "https://scholar.google.com/citations?user=2dMjFagAAAAJ&hl=es"],
   ["Yuri Ximenes Lecca", "LEMMA", "https://ximenesyuri.com"],
+  ["Arthur R. Alves Neto", "", "https://arxiv.org/search/?searchtype=author&query=Alves+Neto%2C+A+R"],
+  ["Fran", "", ""],
+  ["Javier Méndez", "UFSC", ""],
+  ["Paolo Saracco", "Università di Torino", "https://paolo.saracco.web.ulb.be"],
+  ["Rafael Haag Petasny", "", ""],
+  ["William Hautekiet", "ULB, Bélgica", "https://arxiv.org/search/?searchtype=author&query=Hautekiet%2C+W"],
   ["Wesley G. Lautenschlaeger", "UFRGS", "https://www.researchgate.net/profile/Wesley-Lautenschlaeger"],
 ];
 
