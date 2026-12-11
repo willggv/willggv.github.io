@@ -20,21 +20,21 @@ const PERFIL = {
 };
 
 const COLABORADORES = [
-  ["Marcelo M. Alves", "UFPR", "https://sites.google.com/view/marcelo-muniz-alves/p%C3%A1gina-inicial"],
-  ["Eliezer Batista", "UFSC", "http://mtm.ufsc.br/~ebatista/"],
-  ["Paulinho Demeneghi", "UFSC", ""],
-  ["Felipe Augusto Tasca", "IFPR", ""],
-  ["Lilian C. Brambilla", "UTFPR Curitiba", "https://arxiv.org/search/?searchtype=author&query=Brambila%2C+L+C"],
-  ["Victor Marín", "Universidad del Tolima, Colômbia", "https://scholar.google.com/citations?user=2dMjFagAAAAJ&hl=es"],
-  ["Yuri Ximenes Lecca", "LEMMA", "https://ximenesyuri.com"],
-  ["Arthur R. Alves Neto", "UFSC", "https://arxiv.org/search/?searchtype=author&query=Alves+Neto%2C+A+R"],
+  ["Marcelo M. Alves", "UFPR", "https://sites.google.com/view/marcelo-muniz-alves/p%C3%A1gina-inicial", "assets/fotos/colab/marcelo.jpg"],
+  ["Eliezer Batista", "UFSC", "http://mtm.ufsc.br/~ebatista/", "assets/fotos/colab/eliezer.jpg"],
+  ["Paulinho Demeneghi", "UFSC", "", "assets/fotos/colab/paulinho.jpg"],
+  ["Felipe Augusto Tasca", "IFPR", "https://scholar.google.com/citations?user=sn4f53MAAAAJ&hl=pt-BR", "assets/fotos/colab/felipe.jpg"],
+  ["Lilian C. Brambilla", "UTFPR Curitiba", "https://arxiv.org/search/?searchtype=author&query=Brambila%2C+L+C", "assets/fotos/colab/lilian.jpg"],
+  ["Victor Marín", "Universidad del Tolima, Colômbia", "https://scholar.google.com/citations?user=2dMjFagAAAAJ&hl=es", "assets/fotos/colab/victor.jpg"],
+  ["Yuri Ximenes Lecca", "LEMMA", "https://ximenesyuri.com", "assets/fotos/colab/yuri.jpg"],
+  ["Arthur R. Alves Neto", "UFSC", "https://arxiv.org/search/?searchtype=author&query=Alves+Neto%2C+A+R", "assets/fotos/colab/arthur.jpg"],
   ["Fran", "UFSC", ""],
-  ["Javier Méndez", "FURG", ""],
-  ["Paolo Saracco", "Università di Torino", "https://paolo.saracco.web.ulb.be"],
+  ["Javier Méndez", "FURG", "https://www.researchgate.net/profile/Javier-Mendez-Alfonso", "assets/fotos/colab/javier.jpg"],
+  ["Paolo Saracco", "Università di Torino", "https://paolo.saracco.web.ulb.be", "assets/fotos/colab/paolo.jpg"],
   ["Rafael Haag Petasny", "UFRGS", ""],
   ["William Hautekiet", "ULB, Bélgica", "https://arxiv.org/search/?searchtype=author&query=Hautekiet%2C+W"],
-  ["Valeria de Paiva", "Topos Institute", "https://vcvpaiva.github.io/"],
-  ["Wesley G. Lautenschlaeger", "UFRGS", "https://www.researchgate.net/profile/Wesley-Lautenschlaeger"],
+  ["Valeria de Paiva", "Topos Institute", "https://vcvpaiva.github.io/", "assets/fotos/colab/valeria.jpg"],
+  ["Wesley G. Lautenschlaeger", "UFRGS", "https://www.researchgate.net/profile/Wesley-Lautenschlaeger", "assets/fotos/colab/wesley.jpg"],
 ];
 
 // tipo: artigo | livro | tese | posdoc | banca | minicurso | seminario | palestra
