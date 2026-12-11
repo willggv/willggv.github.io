@@ -42,7 +42,7 @@
   $("#recentes").innerHTML = datados.sort((a, b) => b.ano - a.ano).slice(0, 5).map((t) => itemTrab(t, true)).join("");
 
   // Projetos (Pesquisa): os de colaboração ficam em Trabalhos › Projetos
-  const PROJ_TRAB = ["LEMMA", "Quadrivium", "ACERMAT"];
+  const PROJ_TRAB = ["LEMMA", "Quadrivium", "ACERMAT", "Projeto Irerê"];
   $("#projetos").innerHTML = PROJETOS.filter((p) => !PROJ_TRAB.some((n) => p.nome.startsWith(n))).map((p) => `<article class="cartao"><h2>${lk(p.nome, p.url)}</h2><p>${esc(p.txt)}</p></article>`).join("");
 
   // Trajetória
@@ -72,7 +72,18 @@
   document.querySelectorAll(".email-o").forEach((a) => { a.textContent = PERFIL.email; a.href = "mailto:" + PERFIL.email; });
   if (ORIENTANDOS.length) {
     $("#orientandos-bloco").hidden = false;
-    $("#orientandos").innerHTML = ORIENTANDOS.map((o) => `<li class="item"><span class="ano">${esc(o.nivel)}</span><div><p class="tit">${lk(o.nome, o.link)}</p><p class="meta">${esc([o.tema, o.ano].filter(Boolean).join(" · "))}</p></div></li>`).join("");
+    $("#orientandos").innerHTML = ORIENTANDOS.map((o) => `<li class="orientando">
+      ${o.foto ? `<figure><img src="${esc(o.foto)}" alt="${esc(o.legenda || o.nome)}" loading="lazy"><figcaption>${esc(o.legenda || "")}</figcaption></figure>` : ""}
+      <div>
+        <p class="rot">${esc(o.nivel)} · ${esc(o.inst)} · ${esc(o.ano)}</p>
+        <h3>${esc(o.nome)}</h3>
+        <p class="tema">${esc(o.tema)}</p>
+        ${o.papel ? `<p class="nota">${esc(o.papel)}</p>` : ""}
+        ${o.txt ? `<p>${esc(o.txt)}</p>` : ""}
+        ${o.eventos?.length ? `<ul class="temas">${o.eventos.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}
+        ${o.links?.length ? `<div class="lks">${o.links.map(([r, u]) => lk(r, u)).join("")}</div>` : ""}
+      </div>
+    </li>`).join("");
   }
 
   // English
@@ -136,6 +147,7 @@
   const yuri = TRABALHOS.filter((t) => t.tipo === "artigo" && /Yuri/.test(t.com));
   const quad = PROJETOS.find((p) => p.nome.startsWith("Quadrivium"));
   const lemma = PROJETOS.find((p) => p.nome === "LEMMA");
+  const irere = PROJETOS.find((p) => p.nome === "Projeto Irerê");
   const acermat = PROJETOS.find((p) => p.nome.startsWith("ACERMAT"));
 
   // Mapa do Brasil: por onde passei
@@ -170,6 +182,12 @@
       <p class="meta">Projeto de Valeria de Paiva (Topos Institute) · atlas aberto, licença CC BY 4.0</p>
       ${QUADRIVIUM.map((p) => `<p>${esc(p)}</p>`).join("")}
       <p class="lks"><a href="${esc(quad.url)}">Site do atlas</a><a href="https://vcvpaiva.github.io/">Valeria de Paiva</a><a href="https://logic-forall.blogspot.com/">Logic forAll</a></p>
+    </article>
+    <article class="projeto">
+      <h2><a href="${esc(irere.url)}">Projeto Irerê</a></h2>
+      <p class="meta">Estudos dirigidos · 2026/2</p>
+      <p>${esc(irere.txt)}</p>
+      <p class="lks"><a href="${esc(irere.url)}">irere.org</a><a href="#orientacao">IC da Deivianny</a></p>
     </article>
     <article class="projeto">
       <h2>ACERMAT</h2>

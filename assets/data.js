@@ -157,11 +157,26 @@ const FERRAMENTAS = [
 
 // Orientandos (IC, TCC, mestrado). Deixe a lista vazia para esconder o bloco.
 // Exemplo: { nome: "Fulana de Tal", nivel: "IC", ano: "2026", tema: "Ações parciais em conjuntos", link: "" },
-const ORIENTANDOS = [];
+const ORIENTANDOS = [
+  {
+    nivel: "Iniciação científica",
+    nome: "Deivianny Coelho dos Santos",
+    inst: "UFPA",
+    ano: "2026",
+    tema: "Fundamentos de Álgebra Linear Gráfica e Introdução à Teoria de Categorias",
+    papel: "Coorientação, com o Prof. Oscar Armando Hernández Morales (UFPA), no PIBIC/UFPA e no Projeto Irerê.",
+    txt: "A Álgebra Linear Gráfica descreve a Álgebra Linear com diagramas de cordas, na interseção com as categorias monoidais. Estudamos a história da disciplina, a linguagem dos diagramas e as primeiras noções de Teoria das Categorias. Foi o primeiro estudo com viés categórico na UFPA.",
+    eventos: ["IV Encontro de Matemática Pura e Aplicada da UEPA (comunicação oral, novembro de 2026)", "IV Semana da Matemática do ICEN/UFPA (pôster, novembro de 2026)"],
+    foto: "assets/fotos/deivianny-irere.jpg",
+    legenda: "Deivianny apresentando no encontro do Projeto Irerê, dezembro de 2026",
+    links: [["Slides (Projeto Irerê)", "materiais/orientacao/deivianny/algebra-linear-grafica-irere.pdf"], ["Slides (IV EMPA)", "materiais/orientacao/deivianny/introducao-alg-iv-empa.pdf"]],
+  },
+];
 
 // Projetos e grupos dos quais participo
 const PROJETOS = [
   { nome: "LEMMA", url: "https://lemmagrp.com/", txt: "Colaboro com Yuri Ximenes Lecca no LEMMA, um grupo de pesquisa, debate e colaboração em provas, tipos, lógica, matemática e programação. Participo com pesquisa e escrevendo textos de divulgação." },
+  { nome: "Projeto Irerê", url: "https://irere.org", txt: "O Irerê é um projeto de estudos dirigidos: pós-graduandos e pesquisadores orientam graduandos no estudo de um tópico de matemática, com encontros semanais e um material final (notas, vídeo, software ou visualização). Em 2026/2 foram 38 participantes. Participei orientando Deivianny Coelho (UFPA) em Álgebra Linear Gráfica." },
   { nome: "Quadrivium: a Curry–Howard Atlas", url: "https://vcvpaiva.github.io/quadrivium/", txt: "Participo do projeto Quadrivium, coordenado pela professora Valeria de Paiva: um atlas aberto da correspondência de Curry–Howard. Cada entrada toma uma lógica e registra suas quatro facetas (a lógica, a teoria de tipos, a álgebra e a categoria) e quão forte é a conexão entre cada par delas." },
   { nome: "Álgebra, Geometria e Topologia (CNPq)", url: "http://dgp.cnpq.br/dgp/espelhogrupo/8269290370363257", txt: "Grupo de pesquisa certificado no Diretório de Grupos do CNPq." },
   { nome: "ACERMAT (UTFPR)", url: "", txt: "Projeto de extensão de formação de professores e Recursos Educacionais Abertos. Escrevo roteiros e gravo videoaulas de Geometria Analítica para o canal da UTFPR no YouTube." },
@@ -192,6 +207,7 @@ const TRAJETORIA = [
 const DIARIO = {
   2026: [
     "Posse como professor adjunto na UTFPR Curitiba.",
+    "Coorientação da iniciação científica de Deivianny Coelho (UFPA), em Álgebra Linear Gráfica, no Projeto Irerê.",
     "Participação no projeto Quadrivium (Curry–Howard Atlas), de Valeria de Paiva, e artigos com Yuri Ximenes Lecca no LEMMA.",
     "Professor substituto na UFPR (Resolução de Problemas; Introdução à Geometria Analítica e Álgebra Linear) e na UNESPAR Paranaguá (Desenho Geométrico, Geometria Analítica, Estatística e Fundamentos de Matemática).",
     "Orientação de 2 TCCs e supervisão de 7 estagiários na UNESPAR.",
