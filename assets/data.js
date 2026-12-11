@@ -72,7 +72,7 @@ const TRABALHOS = [
   { tipo: "banca", ano: 2022, titulo: "Banca de Álgebra, Iniciação Científica", com: "foto: Kevyan", onde: "J3M UFPR 2022", links: [["Cronograma", "http://www.petmatematica.ufpr.br/j3m/arquivos/2022/Cronograma%20Detalhado%20Definitivo.pdf"], ["Foto", "https://drive.google.com/file/d/1-7QWT6FZyDutEqvYNbP3INjx5Do0PM6o/view?usp=sharing"], ["Kevyan", "https://www.researchgate.net/profile/Kevyan-De-Moraes"]] },
   { tipo: "banca", ano: 2021, titulo: "Teorema de reconstrução de Tannaka e sua aplicação para álgebras de Hopf", com: "Matheus Wallace Silva Carvalho", onde: "Mestrado, UFSC, 12/2021", links: [["Dissertação", "https://repositorio.ufsc.br/handle/123456789/231070"]] },
 
-  { tipo: "minicurso", ano: 2026, titulo: "O cubo mágico e a teoria de grupos", com: "", onde: "IX SEMAT 2026", links: [["Evento", "https://semat.netlify.app/#sobre"], ["Slides", "https://drive.google.com/file/d/1bl8oTWovGGS0fE0mm5nYmHB3x_Jlf6SE/view?usp=sharing"], ["Vídeo", "https://youtu.be/2wtdEihijS8"]] },
+  { tipo: "minicurso", ano: 2026, titulo: "O cubo mágico e a teoria de grupos", com: "", onde: "IX SEMAT 2026, UFPA Cametá", links: [["Evento", "https://semat.netlify.app/#sobre"], ["Slides", "https://drive.google.com/file/d/1bl8oTWovGGS0fE0mm5nYmHB3x_Jlf6SE/view?usp=sharing"], ["Vídeo", "https://youtu.be/2wtdEihijS8"]] },
   { tipo: "minicurso", ano: 2026, titulo: "Introdução às representações parciais", com: "com Arthur Rezende", onde: "Verão 2026, PPGM-UFPR", links: [["Evento", "http://www.mat.ufpr.br/verao/2026.html"], ["Notas de aula", "https://drive.google.com/drive/folders/1E0la4UX_RZ28ANGT3TJ_OsRpVqXM8bck?usp=sharing"], ["Vídeos", "https://youtube.com/playlist?list=PL05Ty2HWAoJbl9WWXp4Z37yO1FAPxIvVw"], ["Arthur Rezende", "https://scholar.google.com.br/scholar?hl=pt-BR&as_sdt=0%2C5&q=+%22Arthur+Rezende+Alves+Neto%22&btnG="]] },
   { tipo: "minicurso", ano: 2025, titulo: "Visualizando Categorias e Álgebras de Hopf: Uma Abordagem com Diagramas de Cordas", com: "", onde: "Escola em Teoria das Categorias 2025", links: [["Evento", "https://sites.google.com/view/escolacategorias2025/p%C3%A1gina-inicial"], ["Notas de aula", "https://drive.google.com/file/d/183JHnHqcQhZ__btTCmR0QoA-VjXxqFMR/view?usp=sharing"], ["Vídeos", "https://youtube.com/playlist?list=PLPEurVi3QVIn5-qm8nSxgrah2zYosBacZ"]] },
   { tipo: "minicurso", ano: 2025, titulo: "O cubo mágico e teoria de grupos", com: "", onde: "V Gaussemana UTFPR 2025", links: [["Evento", "https://www.instagram.com/gaussemana.utfpr/"], ["Slides", "https://drive.google.com/file/d/1cn6SJ_toMLCskPSPvg7Voy69EIJkJTXn/view?usp=sharing"]] },
@@ -267,18 +267,22 @@ const RESUMOS_RASCUNHO = {
   "From the Bernoulli partial shift to Kpar(G)": "Do shift parcial de Bernoulli à álgebra parcial de grupo Kpar(G)."
 };
 
-// Mapa "Por onde passei": regex procura no campo "onde" dos trabalhos; extra = o que mais fiz ali.
+// Mapa "Por onde passei": regex procura no campo "onde" das palestras e minicursos;
+// trabalho = onde trabalhei ou estudei; nota = observação curta.
+const REGIOES = ["Norte", "Nordeste", "Centro-Oeste", "Sudeste", "Sul"];
 const LUGARES = [
-  { cidade: "Curitiba", uf: "PR", lat: -25.43, lon: -49.27, chave: /UFPR|UTFPR|PPGM|Curitiba|PET/, extra: "Doutorado e pós-doutorados na UFPR; professor na UFPR e na UTFPR." },
-  { cidade: "Florianópolis", uf: "SC", lat: -27.60, lon: -48.55, chave: /UFSC/, extra: "Bacharelado e mestrado na UFSC; professor substituto." },
-  { cidade: "Paranaguá", uf: "PR", lat: -25.52, lon: -48.51, chave: /UNESPAR/, extra: "Professor substituto na UNESPAR." },
-  { cidade: "São Paulo", uf: "SP", lat: -23.56, lon: -46.73, chave: /USP(?!.*Carlos)|IME-SP/, extra: "" },
-  { cidade: "São Carlos", uf: "SP", lat: -22.01, lon: -47.89, chave: /São Carlos/, extra: "" },
-  { cidade: "Belo Horizonte", uf: "MG", lat: -19.87, lon: -43.96, chave: /UFMG/, extra: "" },
-  { cidade: "Juiz de Fora", uf: "MG", lat: -21.76, lon: -43.35, chave: /UFJF/, extra: "" },
-  { cidade: "Porto Alegre", uf: "RS", lat: -30.03, lon: -51.22, chave: /UFRGS/, extra: "" },
+  { cidade: "Cametá", uf: "PA", regiao: "Norte", lat: -2.24, lon: -49.50, chave: /SEMAT|UFPA/, nota: "UFPA, campus Cametá" },
+  { cidade: "Recife", uf: "PE", regiao: "Nordeste", lat: -8.05, lon: -34.95, chave: /^$/, palestra: true, nota: "I Encontro Categórico, on-line, organizado pela UFPE" },
+  { cidade: "São Paulo", uf: "SP", regiao: "Sudeste", lat: -23.56, lon: -46.73, chave: /USP(?!.*Carlos)|IME-SP/ },
+  { cidade: "São Carlos", uf: "SP", regiao: "Sudeste", lat: -22.01, lon: -47.89, chave: /São Carlos/ },
+  { cidade: "Belo Horizonte", uf: "MG", regiao: "Sudeste", lat: -19.87, lon: -43.96, chave: /UFMG/ },
+  { cidade: "Juiz de Fora", uf: "MG", regiao: "Sudeste", lat: -21.76, lon: -43.35, chave: /UFJF/ },
+  { cidade: "Curitiba", uf: "PR", regiao: "Sul", lat: -25.43, lon: -49.27, chave: /UFPR|UTFPR|PPGM|Curitiba|PET/, trabalho: true, nota: "UFPR e UTFPR" },
+  { cidade: "Paranaguá", uf: "PR", regiao: "Sul", lat: -25.52, lon: -48.51, chave: /UNESPAR/, trabalho: true, nota: "UNESPAR" },
+  { cidade: "Florianópolis", uf: "SC", regiao: "Sul", lat: -27.60, lon: -48.55, chave: /UFSC/, trabalho: true, nota: "UFSC" },
+  { cidade: "Porto Alegre", uf: "RS", regiao: "Sul", lat: -30.03, lon: -51.22, chave: /UFRGS/ },
 ];
-const LUGARES_FORA = [["Cidade do México", /México/]];
+const LUGARES_FORA = [{ cidade: "Cidade do México", pais: "México", chave: /México/, nota: "CATA 25-O" }];
 
 // Trabalhos › Projetos
 const QUADRIVIUM = [

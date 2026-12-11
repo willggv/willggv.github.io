@@ -142,21 +142,27 @@
   {
     const X = (lon) => (lon + 74) * BRASIL.k * BRASIL.s, Y = (lat) => (5.5 - lat) * BRASIL.s;
     const fala = TRABALHOS.filter((t) => ["palestra", "minicurso", "seminario"].includes(t.tipo));
-    const L = LUGARES.map((l) => ({ ...l, itens: fala.filter((t) => l.chave.test(t.onde)) }));
-    const raio = (n) => 7 + Math.sqrt(n) * 4;
-    const pts = L.map((l, k) => `<g class="pt" data-k="${k}" tabindex="0" role="button" aria-label="${esc(l.cidade)}"><circle cx="${X(l.lon).toFixed(1)}" cy="${Y(l.lat).toFixed(1)}" r="${raio(l.itens.length).toFixed(1)}"/><title>${esc(l.cidade)} · ${l.itens.length} palestra(s) e minicurso(s)</title></g>`).join("");
-    $("#mapa-br").innerHTML = `<svg viewBox="0 0 ${BRASIL.w} ${BRASIL.h}" role="img" aria-label="Mapa do Brasil com as cidades onde estive"><g class="uf">${BRASIL.estados.map(([u, d]) => `<path d="${d}"><title>${u}</title></path>`).join("")}</g>${pts}</svg>`;
-    const fora = LUGARES_FORA.map(([c, re]) => [c, fala.filter((t) => re.test(t.onde))]).filter(([, l]) => l.length);
-    $("#lugares-lista").innerHTML = L.map((l, k) => `<li data-k="${k}"><details><summary><strong>${esc(l.cidade)}</strong> <span class="uf-s">${l.uf}</span> <small>${l.itens.length}</small></summary>${l.extra ? `<p class="nota">${esc(l.extra)}</p>` : ""}<ul>${l.itens.sort((a, b) => b.ano - a.ano).map((t) => `<li><span class="ano">${t.ano}</span> ${esc(t.titulo)} <span class="nota">· ${esc(t.onde)}</span></li>`).join("")}</ul></details></li>`).join("")
-      + fora.map(([c, l]) => `<li><details><summary><strong>${esc(c)}</strong> <span class="uf-s">fora do Brasil</span> <small>${l.length}</small></summary><ul>${l.map((t) => `<li><span class="ano">${t.ano}</span> ${esc(t.titulo)} <span class="nota">· ${esc(t.onde)}</span></li>`).join("")}</ul></details></li>`).join("");
+    const papeis = (l) => {
+      const it = fala.filter((t) => l.chave.test(t.onde));
+      return [l.trabalho && "trabalho", (l.palestra || it.some((t) => t.tipo !== "minicurso")) && "palestra", it.some((t) => t.tipo === "minicurso") && "minicurso"].filter(Boolean);
+    };
+    const L = LUGARES.map((l) => ({ ...l, papeis: papeis(l) }));
+    const pts = L.map((l, k) => `<g class="pt" data-k="${k}" tabindex="0" role="button" aria-label="${esc(l.cidade)}"><circle cx="${X(l.lon).toFixed(1)}" cy="${Y(l.lat).toFixed(1)}" r="9"/><title>${esc(l.cidade)} (${l.uf})</title></g>`).join("");
+    $("#mapa-br").innerHTML = `<svg viewBox="0 0 ${BRASIL.w} ${BRASIL.h}" role="img" aria-label="Mapa do Brasil com os lugares onde trabalhei, palestrei ou dei minicursos"><g class="uf">${BRASIL.estados.map(([u, d]) => `<path d="${d}"><title>${u}</title></path>`).join("")}</g>${pts}</svg>`;
+    const tags = (p) => p.map((x) => `<span class="tag">${x}</span>`).join("");
+    const item = (l, k) => `<li${k != null ? ` data-k="${k}"` : ""}><strong>${esc(l.cidade)}</strong> <span class="uf-s">${esc(l.uf || l.pais)}</span>${l.nota ? ` <span class="nota">· ${esc(l.nota)}</span>` : ""} ${tags(l.papeis)}</li>`;
+    $("#lugares-lista").innerHTML = REGIOES.map((r) => {
+      const g = L.map((l, k) => [l, k]).filter(([l]) => l.regiao === r);
+      return g.length ? `<li class="reg"><h3>${r}</h3><ul>${g.map(([l, k]) => item(l, k)).join("")}</ul></li>` : "";
+    }).join("") + `<li class="reg"><h3>Fora do Brasil</h3><ul>${LUGARES_FORA.map((l) => item({ ...l, papeis: papeis(l) })).join("")}</ul></li>`;
     const abre = (k) => {
-      document.querySelectorAll("#lugares-lista > li").forEach((li) => { const on = li.dataset.k === String(k); li.classList.toggle("on", on); if (on) li.querySelector("details").open = true; });
+      document.querySelectorAll("#lugares-lista [data-k]").forEach((li) => li.classList.toggle("on", li.dataset.k === String(k)));
       document.querySelectorAll("#mapa-br .pt").forEach((g) => g.classList.toggle("on", g.dataset.k === String(k)));
     };
     $("#mapa-br").addEventListener("click", (e) => { const g = e.target.closest(".pt"); if (g) abre(g.dataset.k); });
     $("#mapa-br").addEventListener("mouseover", (e) => { const g = e.target.closest(".pt"); if (g) document.querySelectorAll("#mapa-br .pt").forEach((x) => x.classList.toggle("on", x === g)); });
     $("#mapa-br").addEventListener("keydown", (e) => { const g = e.target.closest(".pt"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); abre(g.dataset.k); } });
-    $("#lugares-lista").addEventListener("mouseover", (e) => { const li = e.target.closest("#lugares-lista > li"); if (li && li.dataset.k) document.querySelectorAll("#mapa-br .pt").forEach((x) => x.classList.toggle("on", x.dataset.k === li.dataset.k)); });
+    $("#lugares-lista").addEventListener("mouseover", (e) => { const li = e.target.closest("[data-k]"); if (li) abre(li.dataset.k); });
   }
   $("#proj-trab").innerHTML = `
     <article class="projeto">
