@@ -126,16 +126,13 @@ const TRABALHOS = [
 const AULAS = [
   { nome: "Cálculo 1", vezes: "UTFPR 2025, 2024 · UFPR 2022 (1A, para Matemática; e híbrida)", notas: "https://drive.google.com/drive/folders/1btTQUHrEyT6AfGAyHeFo9QpvCJHahK-E?usp=share_link", videos: "https://youtube.com/playlist?list=PL05Ty2HWAoJYlEC_LoID6dqXIpsrsjsXp" },
   { nome: "Pré-Cálculo", vezes: "UTFPR 2025, 2024", notas: "https://drive.google.com/drive/folders/1r-BJ1ASF2Xgc-RrJQp4TpzoNqp3GHh2i?usp=sharing", videos: "" },
-  { nome: "Álgebra Linear", vezes: "UTFPR 2025, 2024", notas: "https://drive.google.com/drive/folders/1CRUn-Zv18dgTSjW5Q5oKS7zQ5OKdUrkg?usp=sharing", videos: "" },
-  { nome: "Álgebra Linear (UFPR, híbrida)", vezes: "UFPR 2022 · remota em 2021", notas: "https://drive.google.com/drive/folders/1V_ZRffBOTobE-cYg2n7nc5JC09jUDNlD?usp=sharing", videos: "https://youtube.com/playlist?list=PL05Ty2HWAoJZyfjVPXX6CAGaryLyEm8ul", extra: ["Sala virtual 2021", "https://ufprvirtual.ufpr.br/course/view.php?id=17033"] },
+  { nome: "Álgebra Linear", vezes: "UTFPR 2025, 2024 · UFPR 2022 (híbrida), 2021 (remota)", notas: "https://drive.google.com/drive/folders/1CRUn-Zv18dgTSjW5Q5oKS7zQ5OKdUrkg?usp=sharing", videos: "https://youtube.com/playlist?list=PL05Ty2HWAoJZyfjVPXX6CAGaryLyEm8ul", extra: ["Notas de aula (UFPR)", "https://drive.google.com/drive/folders/1V_ZRffBOTobE-cYg2n7nc5JC09jUDNlD?usp=sharing"] },
   { nome: "Geometria Analítica", site: "https://willggv.github.io/GA-DAMAT/", vezes: "UTFPR 2024 · UFPR 2022 (com Álgebra Linear), 2021", notas: "https://drive.google.com/drive/folders/1sIYgXTO0KCtB9rgPNeo_Y1yrr2mzBXUR?usp=drive_link", videos: "" },
   { nome: "Cálculo 2A", vezes: "UFPR 2022", notas: "https://drive.google.com/drive/folders/1bM3RFANkTflYggyANl6xgxbPy-IvbYD6?usp=sharing", videos: "" },
   { nome: "Fundamentos da matemática elementar II", vezes: "UFPR 2022 (presencial e híbrida)", notas: "https://drive.google.com/drive/folders/1bdL_S5d1LJOyTJIVvr-ok-voKgYVKY8Y?usp=sharing", videos: "https://youtube.com/playlist?list=PL05Ty2HWAoJa_hv2s4g6NQvkzUTvZ-DdP" },
   { nome: "Funções", vezes: "UFPR 2022", notas: "https://drive.google.com/drive/folders/1osjTWYqVmRpRfONQE1rdrLulhmiTtOQ7?usp=sharing", videos: "" },
   { nome: "Geometria Euclidiana", vezes: "UFPR 2021 (remota)", notas: "https://drive.google.com/drive/folders/1MKpFzUb-Gpqlc4gNBcbfte0wLzFFmUpp?usp=sharing", videos: "https://youtube.com/playlist?list=PL05Ty2HWAoJaApej_VR0wfvk13ffy1d9K" },
-  { nome: "Complementos de matemática para computação", vezes: "UFPR 2021 (remota)", notas: "", videos: "", extra: ["Sala virtual", "https://ufprvirtual.ufpr.br/course/view.php?id=18740"] },
   { nome: "Tópicos 1", vezes: "UTFPR 2025 (material da Profa. Angelita)", notas: "", videos: "" },
-  { nome: "Disciplinas na UFSC", vezes: "2015 e 2016: Cálculo A, Cálculo Diferencial e Integral, Cálculo IV, Geometria Analítica, Matemática I, Matemática para Administração", notas: "", videos: "", extra: ["Página antiga", "http://mtm.ufsc.br/~will/#"] },
 ];
 
 const RECOMENDACOES = [
