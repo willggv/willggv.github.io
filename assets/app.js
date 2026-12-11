@@ -31,6 +31,7 @@
         <p class="tit">${comTag ? `<span class="tag">${esc(ROTULO[t.tipo])}</span>` : ""}${esc(t.titulo)}</p>
         <p class="meta">${esc([t.com, t.onde].filter(Boolean).join(" · "))}</p>
         ${resumoDe(t) ? `<details class="abstract"${abrir ? " open" : ""}><summary>${t.tipo === "artigo" && !/^O artigo/.test(t.resumo) ? "Abstract" : "Resumo"}</summary><p>${esc(resumoDe(t))}</p></details>` : ""}
+        ${t.lista?.length ? `<details class="abstract"><summary>Trabalhos avaliados (${t.lista.length})</summary><ul class="temas">${t.lista.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}
         ${t.links.length ? `<div class="lks">${t.links.map(([r, u]) => lk(r, u)).join("")}</div>` : ""}
       </div>
     </li>`;
