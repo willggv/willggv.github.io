@@ -7,13 +7,14 @@ const PERFIL = {
   email: "willianvelasco@protonmail.com",
   ingles: "https://sites.google.com/site/willianvelascoen/",
   links: [
+    ["DAMAT, UTFPR Curitiba", "https://utfpr.curitiba.br/damat/"],
     ["Lattes", "http://buscatextual.cnpq.br/buscatextual/visualizacv.do?id=K4464752H8"],
     ["Google Scholar", "https://scholar.google.com.br/citations?user=gNtOvr4AAAAJ&hl=pt-BR&oi=ao"],
     ["ORCID", "https://orcid.org/0009-0000-3594-9476"],
     ["ResearchGate", "https://www.researchgate.net/profile/Willian-Velasco"],
     ["LinkedIn", "https://www.linkedin.com/in/willian-velasco-58726a16/"],
     ["YouTube (aulas)", "https://www.youtube.com/@willianvelasco/playlists"],
-    ["Currículo resumido (PDF)", "https://drive.google.com/file/d/11IerqlUekRdnS1JW35UZ8_nsNSmQit5O/view?usp=drive_link"],
+    ["Currículo resumido (PDF)", "curriculo-resumido.pdf"],
     ["Linha do tempo acadêmica", "https://drive.google.com/file/d/1gcD2-WEVbUirA9twvHFeEjqWshdJ_qLb/view?usp=drive_link"],
   ],
 };

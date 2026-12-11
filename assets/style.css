@@ -174,3 +174,7 @@ details.grupo>summary:hover h2,details.rec>summary:hover h2{text-decoration:unde
 .lista .subt{list-style:none;border:0;padding:0}
 .subt h3{margin:22px 0 4px;font-size:19px;color:var(--mute);font-weight:400}
 .subt h3 small{font-size:14px}
+.vinculo{border-left:4px solid var(--ink);padding:6px 0 6px 18px;margin:0 0 26px}
+.vinculo p{margin:0;text-indent:0}
+.vinculo .rot{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.vinculo .inst{font-size:22px;line-height:1.35;margin:2px 0 4px}
