@@ -39,8 +39,6 @@
   // Saudações
   $("#email2").textContent = PERFIL.email;
   $("#perfis").innerHTML = PERFIL.links.map(([r, u]) => `<li><a href="${esc(u)}">${esc(r)}</a></li>`).join("");
-  const datados = TRABALHOS.filter((t) => t.ano && ["artigo", "palestra", "minicurso"].includes(t.tipo));
-  $("#recentes").innerHTML = datados.sort((a, b) => b.ano - a.ano).slice(0, 5).map((t) => itemTrab(t, true)).join("");
 
   // Projetos (Pesquisa): os de colaboração ficam em Trabalhos › Projetos
   const PROJ_TRAB = ["LEMMA", "Quadrivium", "ACERMAT", "Projeto Irerê"];
