@@ -1,112 +1,271 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-gb" lang="en" xmlns:og="http://opengraphprotocol.org/schema/" xmlns:fb="http://www.facebook.com/2008/fbml" itemscope itemtype="http://schema.org/Map">
-
+<html lang="pt-BR">
 <head>
-<title>OII Network Visualisation Example</title>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,height=device-height,initial-scale=1,user-scalable=no" />
-<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
-
-
-<!--[if IE]><script type="text/javascript" src="js/excanvas.js"></script><![endif]--> <!-- js/default.js -->
-  <script src="js/jquery/jquery.min.js" type="text/javascript"></script>
-  <script src="js/sigma/sigma.min.js" type="text/javascript" language="javascript"></script>
-    <script src="js/sigma/sigma.parseJson.js" type="text/javascript" language="javascript"></script>
-  <script src="js/fancybox/jquery.fancybox.pack.js" type="text/javascript" language="javascript"></script>
-  <script src="js/main.js" type="text/javascript" language="javascript"></script>
-
-  <link rel="stylesheet" type="text/css" href="js/fancybox/jquery.fancybox.css"/>
-  <link rel="stylesheet" href="css/style.css" type="text/css" media="screen" />
-  <link rel="stylesheet" media="screen and (max-height: 770px)" href="css/tablet.css" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Willian Velasco</title>
+<meta name="claude:search" content="Página acadêmica pessoal de um professor de matemática, com pesquisa, trabalhos, aulas e recomendações. O visitante navega por abas e busca em todo o conteúdo de uma vez. Visual escuro e monocromático em Lato, com barra preta, faixa cinza com o título de cada seção e uma foto em preto e branco na capa. Também chamada de homepage acadêmica ou site de professor.">
+<meta name="description" content="Willian Velasco, matemático. Pesquisa em ações parciais, categorias inversas e álgebras de Hopf. Trabalhos, aulas e recomendações.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap">
+<link rel="stylesheet" href="assets/style.css">
 </head>
-
-
 <body>
-  <div class="sigma-parent">
-    <div class="sigma-expand" id="sigma-canvas"></div>
+<header class="top">
+  <div class="bar">
+    <a class="marca" href="#inicio">Willian Velasco</a>
+    <nav class="abas" aria-label="Seções">
+      <a href="#inicio">Saudações</a>
+      <a href="#pesquisa">Pesquisa</a>
+      <a href="#trabalhos">Trabalhos</a>
+      <a href="#aulas">Aulas</a>
+      <a href="#orientacao">Orientação</a>
+      <a href="#trajetoria">Trajetória</a>
+      <a href="#recomendacoes">Recomendações</a>
+      <a class="en" href="#en" lang="en">English</a>
+    </nav>
+    <label class="busca">
+      <span class="sr">Buscar no site</span>
+      <input id="q" type="search" placeholder="Buscar em todo o site…" autocomplete="off">
+    </label>
   </div>
-<div id="mainpanel">
-  <div class="col">
-		<div id="maintitle"></div>
-    <div id="title"></div>
-    <div id="titletext"></div>
-    <div class="info cf">
-      <dl>
-        <dt class="moreinformation"></dt>
-        <dd class="line"><a href="#information" class="line fb">More about this visualisation</a></dd>
-      </dl>
-    </div>
-<div id="legend">
-	<div class="box">
-		<h2>Legend:</h2>
-		<dl>
-		<dt class="node"></dt>
-		<dd></dd>
-		<dt class="edge"></dt>
-		<dd></dd>
-		<dt class="colours"></dt>
-		<dd></dd>		
-		</dl>
-	</div>
-</div> 
-    <div class="b1">
-    <form>
-      <div id="search" class="cf"><h2>Search:</h2>
-        <input type="text" name="search" value="Search by name" class="empty"/><div class="state"></div>
-        <div class="results"></div>
-      </div>
-      <div class="cf" id="attributeselect"><h2>Group Selector:</h2>
-        <div class="select">Select Group</div>
-	<div class="list cf"></div>
-      </div>
-    </form>
-    </div>
-  </div>
-  <div id="information">
-  </div>
-</div>
-	<div id="zoom">
-  		<div class="z" rel="in"></div> <div class="z" rel="out"></div> <div class="z" rel="center"></div>
-	</div>
-	<div id="copyright">
-		<a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/3.0/"><img alt="Creative Commons License" style="border-width:0" src="images/CC.png" /></a></div>
-	</div>
-<div id="attributepane">
-<div class="text">
-	<div title="Close" class="left-close returntext"><div class="c cf"><span>Return to the full network</span></div></div>	
-<div class="headertext">
-	<span>Information Pane</span>
-</div>	
-  <div class="nodeattributes">
-    <div class="name"></div>
-	<div class="data"></div>
-    <div class="p">Connections:</div>
-    <div class="link">
-      <ul>
-      </ul>
-    </div>
-  </div>
-	</div>
-</div>
-<div id="developercontainer">
-	<a href="http://www.oii.ox.ac.uk" title="Oxford Internet Institute"><div id="oii"><span>OII</span></div></a>
-	<a href="http://jisc.ac.uk" title="JISC"><div id="jisc"><span>JISC</span></div></a>	
-</div>
-<script type="text/javascript">
+</header>
 
-  var _gaq = _gaq || [];
-  _gaq.push(['_setAccount', 'UA-21293169-4']);
-  _gaq.push(['_setDomainName', 'none']);
-  _gaq.push(['_setAllowLinker', true]);
-  _gaq.push(['_trackPageview']);
+<main>
+  <!-- RESULTADOS DA BUSCA -->
+  <section id="v-busca" class="view" hidden>
+    <div class="faixa"><h1>Busca</h1></div>
+    <div class="band">
+    <h2>Resultados para “<span id="qtxt"></span>”</h2>
+    <p class="nota" id="qcount"></p>
+    <ul class="lista" id="qres"></ul>
+    </div>
+  </section>
 
-  (function() {
-    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
-    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
-    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
-  })();
+  <!-- SAUDAÇÕES -->
+  <section id="v-inicio" class="view">
+    <div class="faixa"><h1>Saudações</h1></div>
+    <div class="band capa">
+      <article class="bio">
+        <p>Olá, sejam bem-vindos. Aqui vocês encontrarão meus trabalhos, meus textos e minhas recomendações.</p>
+        <p>Sou um cientista matemático e atuo no ensino e pesquisa da matemática, em diferentes níveis.</p>
+        <p>Com mais detalhes, sou Bacharel em Matemática e Computação Científica e Mestre em Matemática Pura, ambas as titulações na Universidade Federal de Santa Catarina. Doutor pelo Programa de Pós-Graduação em Matemática da UFPR (e com dois períodos de um ano de Pós) com foco em Ações parciais no contexto algébrico e categórico.</p>
+        <p>Atuei como professor substituto nas instituições federais: UFSC (15-16), UFPR (21-22), UTFPR Curitiba (24-25), UFPR (26) e UNESPAR Paranaguá (26). Atualmente, sou professor adjunto na UTFPR Curitiba (26 - atual).</p>
+        <p>Minha linha de pesquisa de interesse é o estudo das ações parciais, seja no contexto de grupos, álgebras (de Hopf clássicas e fracas), ou categorias. Também no desdobramento em representações parciais de tal teoria. Outro tema que me desperta interesse é geometria diferencial (simplética e de Poisson); em especial a utilização de grupóides e algebróides.</p>
+        <div class="atalhos">
+          <a class="btn forte" href="#trabalhos">Artigos e palestras</a>
+          <a class="btn" href="#aulas">Notas de aula</a>
+          <a class="btn" href="#recomendacoes">Recomendações</a>
+        </div>
+      </article>
+      <aside class="lado">
+        <figure class="foto">
+          <img src="assets/willian-e-godel.jpg" width="900" height="1095" alt="Willian, sorrindo, de camisa xadrez e gravata, segurando o cachorro Gödel, que usa uma gravata-borboleta xadrez">
+          <figcaption>Willian e Gödel</figcaption>
+        </figure>
+        <h2>Mais informações em</h2>
+        <ul class="perfis" id="perfis"></ul>
+        <p class="email">Contato: <a id="email" href="#"></a></p>
+      </aside>
+    </div>
 
-</script>
+    <div class="band recentes">
+      <h2>Recentes</h2>
+      <ul class="lista" id="recentes"></ul>
+      <p><a href="#trabalhos">Ver todos os trabalhos →</a></p>
+    </div>
+  </section>
+
+  <!-- PESQUISA -->
+  <section id="v-pesquisa" class="view" hidden>
+    <div class="faixa"><h1>Pesquisa</h1></div>
+    <div class="band">
+    <div class="grid2">
+      <article class="texto">
+        <p>O conceito abstrato de grupos e o papel que as ações de grupo desempenham são estudos, hoje em dia, bem estabelecidos e com aplicações em vários campos da matemática. Pensando em ações como funções, podemos relaxar algumas de suas exigências de definição e assim somos levados a uma generalização de tal teoria. Temos assim, com mais alguns ajustes, as ações parciais.</p>
+        <p>A teoria das ações parciais foi desenvolvida por Ruy Exel no universo das álgebras de operadores e C*-álgebras na década de 1990. Alguns anos após, com o auxílio de Mikhailo Dokuchaev, uma versão mais algébrica foi estabelecida. Desde então grupos de algebristas em todo o país tem feito avanços, descobertas e muita pesquisa tem sido feita neste sentido.</p>
+        <p>Ações parciais de grupo formam um campo teórico (em teoria de representações, álgebra de operadores e afins) que engloba as ações de grupo usuais. Assim como estas, ações parciais induzem a definição de uma álgebra de grupo, aqui chamada de álgebra parcial de grupo.</p>
+        <p>Um dos meus interesses é (re)interpretar as estruturas álgebricas envolvidas na definição de tal álgebra parcial do ponto de vista categórico. Em particular, com o auxílio de categorias que permitem traduzir a ideia de bijeções parciais (intimamente ligadas com a teoria de ações parciais) -- as chamadas categorias inversas. Também pesquiso versões 2/bi-categóricas deste estudo.</p>
+      </article>
+      <aside class="cartao">
+        <h2>Colaboradores</h2>
+        <ul class="colab" id="colab"></ul>
+      </aside>
+    </div>
+
+    <h2 class="sec">Panorama de pesquisa</h2>
+    <p class="larg">No quadro abaixo você pode explorar a interação entre pesquisadores diretamente relacionados com minha pesquisa. Tal mapa foi gerado (com o auxílio da Dra. J. G.) por coleta de dados no Scopus na área de matemática em Dezembro de 2020. Com os termos: partial action and Hopf algebra; inverse semigroup, groupoid, groupoid algebra, étale groupoid, Mcalister triples, P-theorem, universal groupoid, partial action, inverse category, category action, ordered groupoid, groupoid action, algebroid. Explore!</p>
+    <div class="mapas" id="mapas"></div>
+    <h2 class="sec">Projetos e grupos</h2>
+    <div class="niveis" id="projetos"></div>
+    <p class="larg">Aprenda a realizar este tipo de análise com o prof. Fabio Goulveia em <a href="https://www.youtube.com/channel/UCoshhaYYVMuXUQplMu42kLg">seu canal do youtube</a>. Você também pode utilizar os sites: <a href="https://www.connectedpapers.com/">connectedpapers.com</a> ou <a href="https://www.researchrabbit.ai/">researchrabbit.ai</a>.</p>
+    </div>
+  </section>
+
+  <!-- TRABALHOS -->
+  <section id="v-trabalhos" class="view" hidden>
+    <div class="faixa"><h1>Trabalhos</h1></div>
+    <div class="band">
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo"></div>
+    <div id="trab"></div>
+    <p class="nota">Programas e modelos que uso nas palestras estão em <a href="#aulas">Aulas</a>, na parte “Programa e template”.</p>
+    </div>
+  </section>
+
+  <!-- AULAS -->
+  <section id="v-aulas" class="view" hidden>
+    <div class="faixa"><h1>Aulas</h1></div>
+    <div class="band">
+    <nav class="indice" aria-label="Partes da página">
+      <a href="#aulas" data-alvo="a-notas">Notas de aula e vídeos</a>
+      <a href="#aulas" data-alvo="a-filosofia">Minha filosofia de aulas</a>
+      <a href="#aulas" data-alvo="a-ferramentas">Programa e template</a>
+    </nav>
+    <h2 class="sec" id="a-notas">Lista para acesso rápido das notas de aula utilizadas</h2>
+    <p class="nota">Cuidado, pois existem erros! Cada disciplina aparece uma vez, com o material e as turmas em que foi dada. Vídeos também estão no <a href="https://www.youtube.com/@willianvelasco/playlists">canal do YouTube</a>.</p>
+    <table class="aulas stack">
+      <thead><tr><th>Disciplina</th><th>Quando</th><th>Material</th></tr></thead>
+      <tbody id="aulas-lista"></tbody>
+    </table>
+
+    <article class="texto" id="a-filosofia">
+      <h2 class="sec">Minha filosofia de aulas</h2>
+      <p>Aqui você encontrará mais detalhes sobre minha filosofia de aulas, cursos presentes e passados.</p>
+      <p>Atuar no ensino -- a nível de Graduação e, futuramente na, Pós-Graduação -- é uma das minhas atividades ao longo de cada semestre letivo. Aliada a esta tarefa desenvolvo pesquisa. Também colaboro com divulgação de ciência e planejamento de eventos da minha área e afins.</p>
+      <p>Ensinar é uma atividade que considero fundamental e a qual tenho muito carinho em desenvolver. O meu compromisso é de retornar parte do conhecimento que adquiri ao longo de minha formação e colaborar na formação de futuros matemáticos e outros profissionais que façam uso de matemática. Em particular, no universo da matemática, incentivar novos pesquisadores e professores. Dedico-me a tornar o conteúdo o mais convidativo possível e (tentar) cativar o máximo de estudantes.</p>
+      <p>Eu me comprometo a fazer o meu melhor preparando as aulas e o semestre com antecedência. Também prezo para que as aulas aconteçam em um ambiente de respeito e harmonia. Destaco ainda o seguintes pontos que levo em consideração no desenvolvimento dos cursos: motivação dos conceitos a serem estudados; muito exemplos computacionais e teóricos; uma boa didática (i.e. a organização no quadro, clareza na explicação, discussão de diversos exemplos e letra legível); escolha de uma material de referência claro e adequado ao nível do curso e também indicação de materiais complementares (livros, notas de aula ou vídeos); estimular a participação dos estudantes, legitimando suas perguntas, dúvidas, comentários e sugestões; correlação com outras áreas da matemática.</p>
+      <p>Uma vez que o meu comprometimento é grande, espero que os estudantes se comportem de forma semelhante. Ou seja, compareçam ativamente às aulas, pratiquem os problemas e exercícios propostos, interajam entre si e com os monitores e que busquem sempre esclarecer as dúvidas.</p>
+      <p>Por fim, o momento das provas não deve ser temido. Ele é apenas uma formalização dos trâmites burocráticos inerentes ao ensino. As provas serão sempre baseadas nas listas de exercícios e no material de sala de aula. Usualmente as provas serão formadas por quatro questões com dois, ou três, itens cada. Um exemplo, com mais detalhes, é o seguinte: uma questão similar a algum exercício da lista; outro exercício seria um exemplo tratado em sala; um exercício teórico e de demonstração; um exercício "inédito".</p>
+      <p class="nota">(Esses preceitos foram inspirados na exposição do professor <a href="https://sites.google.com/view/cristian-ortiz/teaching">Cristian Ortiz</a>.)</p>
+    </article>
+
+    <h2 class="sec" id="a-ferramentas">Programa e template para as aulas e palestras</h2>
+    <ul class="ferr" id="ferr"></ul>
+    </div>
+  </section>
+
+  <!-- ORIENTAÇÃO -->
+  <section id="v-orientacao" class="view" hidden>
+    <div class="faixa"><h1>Orientação</h1></div>
+    <div class="band">
+    <p class="larg">Esta seção é para estudantes que querem fazer Iniciação Científica, TCC ou mestrado comigo. Aqui estão os níveis de orientação, os temas que posso propor, materiais para começar e como entrar em contato.</p>
+
+    <div class="niveis">
+      <article class="cartao">
+        <h2>Iniciação Científica</h2>
+        <p>Para quem está no meio da graduação e quer conhecer pesquisa em matemática. Começamos com leituras guiadas e seminários semanais, e o objetivo é apresentar um trabalho em eventos como a J3M ou a Gaussemana.</p>
+        <p class="nota">Pré-requisitos: Álgebra Linear e vontade de ler textos em inglês. Álgebra (grupos) ajuda bastante.</p>
+      </article>
+      <article class="cartao">
+        <h2>TCC</h2>
+        <p>Para quem está terminando a graduação. Escolhemos juntos um tema que fecha num texto bem escrito em LaTeX e numa apresentação, de preferência a partir de uma IC ou de um minicurso que você já tenha feito.</p>
+        <p class="nota">Pré-requisitos: Estruturas Algébricas (grupos e anéis) ou Topologia, conforme o tema.</p>
+      </article>
+      <article class="cartao">
+        <h2>Mestrado</h2>
+        <p>Para quem quer seguir na pesquisa em álgebra e teoria das categorias. Orientação ou coorientação conforme o programa de pós-graduação, com temas ligados às ações parciais e às suas versões categóricas.</p>
+        <p class="nota">Pré-requisitos: boa base em álgebra; noções de categorias são bem-vindas.</p>
+      </article>
+    </div>
+
+    <h2 class="sec">Temas que posso propor</h2>
+    <ul class="temas">
+      <li><strong>Ações parciais de grupos</strong> em conjuntos e em álgebras, e a álgebra parcial de um grupo.</li>
+      <li><strong>Representações parciais</strong> e sua relação com ações parciais.</li>
+      <li><strong>Semigrupos inversos, grupoides e categorias inversas</strong>, incluindo teoremas do tipo P-theorem.</li>
+      <li><strong>Diagramas de cordas</strong> como linguagem para categorias monoidais e álgebras de Hopf.</li>
+      <li><strong>Grupos no dia a dia</strong>, como o cubo mágico e simetrias, para uma primeira IC.</li>
+      <li><strong>Geometria diferencial</strong>, em especial grupoides e algebroides em geometria simplética e de Poisson.</li>
+    </ul>
+
+    <h2 class="sec">Materiais para começar</h2>
+    <p class="nota">Notas e vídeos dos meus minicursos, que servem como primeira leitura em cada tema.</p>
+    <ul class="lista" id="inicio-mat"></ul>
+
+    <div id="orientandos-bloco" hidden>
+      <h2 class="sec">Orientandos</h2>
+      <ul class="lista" id="orientandos"></ul>
+    </div>
+
+    <h2 class="sec">Como entrar em contato</h2>
+    <p class="larg">Mande um e-mail para <a class="email-o" href="#"></a> com o nível que você procura (IC, TCC ou mestrado), seu curso e período, as disciplinas que já cursou e o tema que mais chamou sua atenção. Vale também contar por que você se interessou.</p>
+    </div>
+  </section>
+
+  <!-- ENGLISH -->
+  <section id="v-en" class="view" lang="en" hidden>
+    <div class="faixa"><h1>Welcome</h1></div>
+    <div class="band capa">
+      <article class="bio">
+        <h2>About me</h2>
+        <p>I am a mathematician working in research and teaching at several levels. I hold a Bachelor's degree in Mathematics and Scientific Computing and a Master's degree in Pure Mathematics, both from the Federal University of Santa Catarina (UFSC), and a PhD from the Graduate Program in Mathematics at the Federal University of Paraná (UFPR), followed by two one-year postdoctoral periods there, focused on partial actions in algebraic and categorical settings.</p>
+        <p>From 2015 to 2026 I was a substitute professor at UFSC, UFPR, UTFPR Curitiba and UNESPAR Paranaguá. I am currently an adjunct professor at the Federal University of Technology, Paraná (UTFPR), in Curitiba.</p>
+        <h2>Research</h2>
+        <p>My main research topic is partial actions of groups, algebras (classical and weak Hopf algebras) and categories, together with partial representations. Partial actions generalize group actions by letting each map be defined only on part of the space, and they give rise to the partial group algebra.</p>
+        <p>I study these structures from a categorical point of view, using inverse categories to capture partial bijections, as well as their 2- and bicategorical versions. Recent work deals with inverse semigroupoids, ordered globalizations, P-theorems and Morita equivalence of inverse categories. I am also interested in differential geometry, especially groupoids and algebroids in symplectic and Poisson geometry.</p>
+        <div class="atalhos">
+          <a class="btn forte" href="#trabalhos">All works (in Portuguese)</a>
+          <a class="btn" href="#aulas">Lecture notes</a>
+        </div>
+      </article>
+      <aside class="lado">
+        <figure class="foto">
+          <img src="assets/willian-e-godel.jpg" width="900" height="1095" alt="Willian, smiling, in a checked shirt and tie, holding his dog Gödel, who wears a checked bow tie">
+          <figcaption>Willian and Gödel</figcaption>
+        </figure>
+        <h2>Contact and profiles</h2>
+        <ul class="perfis" id="perfis-en"></ul>
+        <p class="email">Email: <a class="email-o" href="#"></a></p>
+      </aside>
+    </div>
+    <div class="band recentes">
+      <h2>Papers</h2>
+      <ul class="lista" id="en-artigos"></ul>
+      <h2 class="sec">Recent talks and short courses</h2>
+      <ul class="lista" id="en-palestras"></ul>
+      <p><a href="#trabalhos">See the full list of works, theses and books →</a></p>
+    </div>
+  </section>
+
+  <!-- TRAJETÓRIA -->
+  <section id="v-trajetoria" class="view" hidden>
+    <div class="faixa"><h1>Trajetória</h1></div>
+    <div class="band">
+    <nav class="indice" aria-label="Partes da página">
+      <a href="#trajetoria" data-alvo="t-linha">Linha do tempo</a>
+      <a href="#trajetoria" data-alvo="t-diario">Diário de atividades anuais</a>
+      <a href="#trajetoria" data-alvo="t-futuros">Projetos futuros</a>
+    </nav>
+    <h2 class="sec" id="t-linha">Linha do tempo</h2>
+    <ol class="linha" id="linha"></ol>
+
+    <h2 class="sec" id="t-diario">Diário de atividades anuais</h2>
+    <p class="nota">Uma prestação de contas do que fiz a cada ano, do ponto de vista profissional. Escolha o ano.</p>
+    <div class="filtros" id="anos" role="group" aria-label="Escolher o ano"></div>
+    <div id="diario"></div>
+
+    <h2 class="sec" id="t-futuros">Projetos futuros</h2>
+    <div class="niveis" id="futuros"></div>
+    </div>
+  </section>
+
+  <!-- RECOMENDAÇÕES -->
+  <section id="v-recomendacoes" class="view" hidden>
+    <div class="faixa"><h1>Recomendações</h1></div>
+    <div class="band">
+    <p class="nota">Profissionais que admiro, blogs, revistas e outros produtos/mídias que consumo.</p>
+    <nav class="indice scroll" id="indice" aria-label="Seções de recomendações"></nav>
+    <div class="recs" id="recs"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="band rodape">
+  <p>Willian Velasco · <span id="email2"></span></p>
+  <p><a href="#inicio">Início</a> · <a href="#en" lang="en">English</a></p>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>

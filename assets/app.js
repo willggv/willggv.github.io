@@ -1,0 +1,166 @@
+{
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const tipoLink = (r) => (/^slides|^quadro/i.test(r) ? "slides" : /^v[ií]deo/i.test(r) ? "video" : "");
+  const lk = (r, u) => (u ? `<a href="${esc(u)}" data-k="${tipoLink(r)}">${esc(r)}</a>` : `<span>${esc(r)}</span>`);
+
+  const TIPOS = {
+    artigo: "Artigos", palestra: "Palestras", minicurso: "Minicursos",
+    seminario: "Seminários", livro: "Livros", tese: "Teses e dissertações",
+    posdoc: "Pós-doutorado", banca: "Bancas",
+  };
+  const ROTULO = { artigo: "Artigo", palestra: "Palestra", minicurso: "Minicurso", seminario: "Seminário", livro: "Livro", tese: "Tese", posdoc: "Pós-doc", banca: "Banca" };
+  const ORDEM = ["artigo", "livro", "tese", "posdoc", "banca", "minicurso", "seminario", "palestra"];
+
+  const itemTrab = (t, comTag) => `<li class="item">
+      <span class="ano">${t.ano ?? "—"}</span>
+      <div>
+        <p class="tit">${comTag ? `<span class="tag">${esc(ROTULO[t.tipo])}</span>` : ""}${esc(t.titulo)}</p>
+        <p class="meta">${esc([t.com, t.onde].filter(Boolean).join(" · "))}</p>
+        ${t.links.length ? `<div class="lks">${t.links.map(([r, u]) => lk(r, u)).join("")}</div>` : ""}
+      </div>
+    </li>`;
+
+  // Saudações
+  $("#email").textContent = PERFIL.email;
+  $("#email").href = "mailto:" + PERFIL.email;
+  $("#email2").textContent = PERFIL.email;
+  $("#perfis").innerHTML = PERFIL.links.map(([r, u]) => `<li><a href="${esc(u)}">${esc(r)}</a></li>`).join("");
+  const datados = TRABALHOS.filter((t) => t.ano && ["artigo", "palestra", "minicurso"].includes(t.tipo));
+  $("#recentes").innerHTML = datados.sort((a, b) => b.ano - a.ano).slice(0, 5).map((t) => itemTrab(t, true)).join("");
+
+  // Projetos (Pesquisa)
+  $("#projetos").innerHTML = PROJETOS.map((p) => `<article class="cartao"><h2>${lk(p.nome, p.url)}</h2><p>${esc(p.txt)}</p></article>`).join("");
+
+  // Trajetória
+  $("#linha").innerHTML = TRAJETORIA.map(([a, t]) => `<li><span class="ano">${esc(a)}</span><p>${esc(t)}</p></li>`).join("");
+  const anosD = [...new Set([...Object.keys(DIARIO), ...TRABALHOS.filter((t) => t.ano).map((t) => String(t.ano))])].sort((a, b) => b - a);
+  let anoSel = anosD[0];
+  const desenhaDiario = () => {
+    $("#anos").innerHTML = anosD.map((a) => `<button type="button" data-a="${a}" aria-pressed="${a === anoSel}">${a}</button>`).join("");
+    const doAno = TRABALHOS.filter((t) => String(t.ano) === anoSel);
+    const grupos = ORDEM.map((k) => [k, doAno.filter((t) => t.tipo === k)]).filter(([, l]) => l.length);
+    const dest = DIARIO[anoSel] || [];
+    $("#diario").innerHTML = `<div class="diario">
+      ${dest.length ? `<div class="cartao"><h2>Destaques de ${anoSel}</h2><ul class="temas">${dest.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></div>` : ""}
+      <p class="resumo">${grupos.map(([k, l]) => `<span><strong>${l.length}</strong> ${esc(l.length > 1 ? TIPOS[k].toLowerCase() : ROTULO[k].toLowerCase())}</span>`).join("")}</p>
+      ${grupos.map(([k, l]) => `<section class="grupo"><h2>${TIPOS[k]} <small>${l.length}</small></h2><ul class="lista">${l.map((t) => itemTrab(t, false)).join("")}</ul></section>`).join("")}
+    </div>`;
+  };
+  $("#anos").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; anoSel = b.dataset.a; desenhaDiario(); });
+  $("#futuros").innerHTML = FUTUROS.map((f) => `<article class="cartao"><h2>${esc(f.area)}</h2><p>${esc(f.txt)}</p></article>`).join("");
+
+  // Orientação
+  document.querySelectorAll(".email-o").forEach((a) => { a.textContent = PERFIL.email; a.href = "mailto:" + PERFIL.email; });
+  const comNotas = TRABALHOS.filter((t) => t.tipo === "minicurso" && t.links.some(([r]) => /^notas|^v[ií]deo|^slides/i.test(r)));
+  $("#inicio-mat").innerHTML = comNotas.map((t) => itemTrab({ ...t, links: t.links.filter(([r]) => !/^evento|arthur/i.test(r)) }, false)).join("");
+  if (ORIENTANDOS.length) {
+    $("#orientandos-bloco").hidden = false;
+    $("#orientandos").innerHTML = ORIENTANDOS.map((o) => `<li class="item"><span class="ano">${esc(o.nivel)}</span><div><p class="tit">${lk(o.nome, o.link)}</p><p class="meta">${esc([o.tema, o.ano].filter(Boolean).join(" · "))}</p></div></li>`).join("");
+  }
+
+  // English
+  const EN_LINKS = { "Currículo resumido (PDF)": "Short CV (PDF)", "Linha do tempo acadêmica": "Academic timeline", "YouTube (aulas)": "YouTube (lectures)" };
+  $("#perfis-en").innerHTML = PERFIL.links.map(([r, u]) => `<li><a href="${esc(u)}">${esc(EN_LINKS[r] || r)}</a></li>`).join("");
+  const itemEn = (t) => `<li class="item"><span class="ano">${t.ano ?? "—"}</span><div><p class="tit">${esc(t.titulo)}</p><p class="meta">${esc([t.com.replace(/^com /, "with "), t.onde.replace("em breve", "forthcoming")].filter(Boolean).join(" · "))}</p>${t.links.length ? `<div class="lks">${t.links.map(([r, u]) => lk(r.replace("Vídeo", "Video").replace("Evento", "Event").replace("Notas de aula", "Notes").replace("Vídeos", "Videos"), u)).join("")}</div>` : ""}</div></li>`;
+  $("#en-artigos").innerHTML = TRABALHOS.filter((t) => t.tipo === "artigo").map(itemEn).join("");
+  $("#en-palestras").innerHTML = TRABALHOS.filter((t) => ["palestra", "minicurso"].includes(t.tipo) && t.ano >= 2025).sort((a, b) => b.ano - a.ano).map(itemEn).join("");
+
+  // Pesquisa
+  $("#colab").innerHTML = COLABORADORES.map(([n, i, u]) => `<li>${lk(n, u)}<span>${esc(i)}</span></li>`).join("");
+
+  // Mapas interativos (hospedados no GitHub Pages)
+  const MAPAS = [["Mapa I", "mapa/"], ["Mapa II", "https://willggv.github.io/willggv9.github.io/"]];
+  $("#mapas").innerHTML = MAPAS.map(([n, u]) => `<figure class="mapa"><iframe src="${esc(u)}" title="${esc(n)}: panorama de pesquisa" loading="lazy"></iframe><figcaption>${esc(n)} · <a href="${esc(u)}">abrir em tela cheia</a></figcaption></figure>`).join("");
+  $("#ferr").innerHTML = FERRAMENTAS.map(([n, u, d]) => `<li>${lk(n, u)} <span>${esc(d)}</span></li>`).join("");
+
+  // Trabalhos, com filtro por tipo
+  let filtro = "todos";
+  try { filtro = localStorage.getItem("wv-filtro") || "todos"; } catch (e) {}
+  const contar = (k) => TRABALHOS.filter((t) => t.tipo === k).length;
+  const temMaterial = (t) => t.links.some(([r]) => /^slides|^v[ií]deo|^notas|^quadro/i.test(r));
+  const desenhaTrab = () => {
+    $("#filtros").innerHTML = [["todos", `Tudo (${TRABALHOS.length})`], ["material", `Com slides, notas ou vídeos (${TRABALHOS.filter(temMaterial).length})`], ...ORDEM.map((k) => [k, `${TIPOS[k]} (${contar(k)})`])]
+      .map(([k, r]) => `<button type="button" data-f="${k}" aria-pressed="${k === filtro}">${esc(r)}</button>`).join("");
+    const tipos = filtro === "todos" || filtro === "material" ? ORDEM : [filtro];
+    $("#trab").innerHTML = tipos.map((k) => {
+      const lst = TRABALHOS.filter((t) => t.tipo === k && (filtro !== "material" || temMaterial(t))).sort((a, b) => (b.ano ?? 0) - (a.ano ?? 0));
+      if (!lst.length) return "";
+      return `<section class="grupo" id="g-${k}"><h2>${TIPOS[k]} <small>${lst.length}</small></h2><ul class="lista">${lst.map((t) => itemTrab(t, false)).join("")}</ul></section>`;
+    }).join("");
+  };
+  $("#filtros").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    filtro = b.dataset.f;
+    try { localStorage.setItem("wv-filtro", filtro); } catch (e2) {}
+    desenhaTrab();
+  });
+  desenhaTrab();
+  desenhaDiario();
+
+  // Aulas
+  $("#aulas-lista").innerHTML = AULAS.map((a) => {
+    const m = [["Notas de aula", a.notas], ["Vídeos", a.videos], a.extra || ["", ""]].filter(([, u]) => u);
+    return `<tr><td data-l="Disciplina">${esc(a.nome)}</td><td data-l="Quando">${esc(a.vezes)}</td><td data-l="Material">${m.length ? `<div class="lks">${m.map(([r, u]) => lk(r, u)).join("")}</div>` : ""}</td></tr>`;
+  }).join("");
+
+  // Recomendações
+  const slug = (s) => "r-" + s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  $("#indice").innerHTML = RECOMENDACOES.map((r) => `<a href="#recomendacoes" data-alvo="${slug(r.sec)}">${esc(r.sec)}</a>`).join("");
+  $("#recs").innerHTML = RECOMENDACOES.map((r) => `<section class="rec" id="${slug(r.sec)}"><h2>${esc(r.sec)}</h2><ul>${r.itens.map(([n, u]) => `<li>${lk(n, u)}</li>`).join("")}</ul></section>`).join("");
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".indice")) return;
+    const a = e.target.closest("a");
+    if (!a) return;
+    e.preventDefault();
+    document.getElementById(a.dataset.alvo)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // Busca em todo o site
+  const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const INDICE = [
+    ...TRABALHOS.map((t) => ({ txt: [t.titulo, t.com, t.onde, t.ano].join(" "), html: itemTrab(t, true) })),
+    ...AULAS.map((a) => ({ txt: "aula " + a.nome + " " + a.vezes, html: `<li class="item"><span class="ano">Aula</span><div><p class="tit">${esc(a.nome)}</p><p class="meta">${esc(a.vezes)}</p><div class="lks">${[["Notas de aula", a.notas], ["Vídeos", a.videos], a.extra || ["", ""]].filter(([, u]) => u).map(([r, u]) => lk(r, u)).join("")}</div></div></li>` })),
+    ...RECOMENDACOES.flatMap((r) => r.itens.map(([n, u]) => ({ txt: n + " " + r.sec, html: `<li class="item"><span class="ano">Dica</span><div><p class="tit">${lk(n, u)}</p><p class="meta">Recomendações · ${esc(r.sec)}</p></div></li>` }))),
+    ...COLABORADORES.map(([n, i, u]) => ({ txt: n + " " + i + " colaborador", html: `<li class="item"><span class="ano">Pessoa</span><div><p class="tit">${lk(n, u)}</p><p class="meta">Colaborador · ${esc(i)}</p></div></li>` })),
+  ].map((x) => ({ ...x, n: norm(x.txt) }));
+
+  const q = $("#q");
+  let antes = "inicio";
+  const buscar = () => {
+    const termos = norm(q.value).split(/\s+/).filter(Boolean);
+    if (!termos.length) { mostra(antes); return; }
+    const res = INDICE.filter((x) => termos.every((t) => x.n.includes(t)));
+    $("#qtxt").textContent = q.value.trim();
+    $("#qcount").textContent = res.length ? `${res.length} resultado${res.length > 1 ? "s" : ""}` : "Nada encontrado. Tente outra palavra, como “Hopf”, “Cálculo” ou “2025”.";
+    $("#qres").innerHTML = res.map((x) => x.html).join("");
+    mostra("busca", true);
+  };
+  q.addEventListener("input", buscar);
+  q.addEventListener("keydown", (e) => { if (e.key === "Escape") { q.value = ""; buscar(); } });
+
+  // Navegação por #hash
+  const VIEWS = ["inicio", "pesquisa", "trabalhos", "aulas", "orientacao", "trajetoria", "recomendacoes", "en"];
+  function mostra(v, busca) {
+    if (!busca) antes = v;
+    document.querySelectorAll(".view").forEach((s) => (s.hidden = s.id !== "v-" + v));
+    document.querySelectorAll(".abas a").forEach((a) => {
+      if (a.getAttribute("href") === "#" + v) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+  }
+  const rota = () => {
+    const h = location.hash.slice(1);
+    const v = VIEWS.includes(h) ? h : "inicio";
+    if (q.value) { q.value = ""; }
+    mostra(v);
+    window.scrollTo(0, 0);
+  };
+  window.addEventListener("hashchange", rota);
+  document.querySelector(".abas").addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (a && a.getAttribute("href") === location.hash) rota();
+  });
+  rota();
+}
