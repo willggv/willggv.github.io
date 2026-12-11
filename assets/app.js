@@ -12,6 +12,12 @@
   const ROTULO = { artigo: "Artigo", palestra: "Palestra", minicurso: "Minicurso", seminario: "Seminário", livro: "Livro", tese: "Tese", posdoc: "Pós-doc", banca: "Banca" };
   const ORDEM = ["artigo", "livro", "tese", "posdoc", "banca", "minicurso", "seminario", "palestra"];
 
+  const STATUS = [["publicado", "Publicados e aceitos"], ["preprint", "Manuscritos disponíveis on-line"], ["elaboracao", "Em elaboração"]];
+  const statusDe = (t) => t.status || (t.ano ? "preprint" : "elaboracao");
+  const blocosArt = (l, abrir) => STATUS.map(([k, tit]) => {
+    const g = l.filter((t) => statusDe(t) === k);
+    return g.length ? `<li class="subt"><h3>${tit} <small>${g.length}</small></h3></li>` + g.map((t) => itemTrab(t, false, abrir)).join("") : "";
+  }).join("");
   const resumoDe = (t) => t.resumo || (typeof RESUMOS !== "undefined" && t.tipo !== "artigo" ? RESUMOS[t.titulo] : "");
   const itemTrab = (t, comTag, abrir) => `<li class="item">
       <span class="ano">${t.ano ?? "—"}</span>
@@ -72,8 +78,7 @@
 
   // Pesquisa
   const arts = TRABALHOS.filter((t) => t.tipo === "artigo");
-  const blocoArt = (tit, l) => `<li class="subt"><h3>${tit} <small>${l.length}</small></h3></li>` + l.map((t) => itemTrab(t, false, true)).join("");
-  $("#pesq-artigos").innerHTML = blocoArt("Publicados, aceitos e preprints", arts.filter((t) => t.ano)) + blocoArt("Em preparação", arts.filter((t) => !t.ano));
+  $("#pesq-artigos").innerHTML = blocosArt(arts, true);
   const iniciais = (n) => n.split(/\s+/).filter((p) => /^[A-ZÀ-Ú]/.test(p)).map((p) => p[0]).filter((_, k, a) => k === 0 || k === a.length - 1).join("");
   const tom = (n) => [...n].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
   $("#colab").innerHTML = [...COLABORADORES].sort((x, y) => x[0].localeCompare(y[0], "pt")).map(([n, i, u, f]) => {
@@ -99,8 +104,8 @@
     $("#trab").innerHTML = tipos.map((k) => {
       const lst = TRABALHOS.filter((t) => t.tipo === k && (filtro !== "material" || temMaterial(t))).sort((a, b) => (b.ano ?? 0) - (a.ano ?? 0));
       if (!lst.length) return "";
-      const aberto = tipos.length === 1 || lst.length <= 6;
-      return `<details class="grupo" id="g-${k}"${aberto ? " open" : ""}><summary><h2>${TIPOS[k]} <small>${lst.length}</small></h2></summary><ul class="lista">${lst.map((t) => itemTrab(t, false, t.tipo === "artigo")).join("")}</ul></details>`;
+      const aberto = tipos.length === 1 || k === "artigo" || lst.length <= 6;
+      return `<details class="grupo" id="g-${k}"${aberto ? " open" : ""}><summary><h2>${TIPOS[k]} <small>${lst.length}</small></h2></summary><ul class="lista">${k === "artigo" ? blocosArt(lst, true) : lst.map((t) => itemTrab(t, false)).join("")}</ul></details>`;
     }).join("");
   };
   const filtra = (f) => {
@@ -139,17 +144,7 @@
       <h3>Textos de divulgação <small>${TEXTOS.length}</small></h3>
       <div class="textos">${TEXTOS.map((t) => `<details class="txt"><summary><span class="serie">${esc(t.serie)}</span> ${esc(t.titulo)}</summary><div class="corpo">${t.html}</div></details>`).join("")}</div>
     </article>`;
-  const guia = (qual) => {
-    const proj = qual === "proj";
-    $("#guia-prod").setAttribute("aria-selected", !proj);
-    $("#guia-proj").setAttribute("aria-selected", proj);
-    $("#painel-prod").hidden = proj;
-    $("#painel-proj").hidden = !proj;
-  };
-  $("#guia-prod").addEventListener("click", () => guia("prod"));
-  $("#guia-proj").addEventListener("click", () => guia("proj"));
-  document.addEventListener("click", (e) => { if (e.target.closest("[data-filtro]")) guia("prod"); });
-  if (location.hash === "#projetos") { guia("proj"); history.replaceState(null, "", "#trabalhos"); }
+  const irProjetos = () => setTimeout(() => document.getElementById("t-projetos")?.scrollIntoView({ block: "start" }), 60);
 
   // Aulas
   $("#aulas-lista").innerHTML = AULAS.map((a) => {
@@ -210,7 +205,7 @@
   }
   const rota = () => {
     const h = location.hash.slice(1);
-    if (h === "projetos") { location.hash = "#trabalhos"; guia("proj"); return; }
+    if (h === "projetos") { history.replaceState(null, "", "#trabalhos"); mostra("trabalhos"); irProjetos(); return; }
     const v = VIEWS.includes(h) ? h : "inicio";
     if (q.value) { q.value = ""; }
     mostra(v);

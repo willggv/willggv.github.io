@@ -54,9 +54,11 @@
   <ul id="projetos"></ul>
 
   <h2>Artigos</h2>
-  <h3>Publicados, aceitos e preprints</h3>
+  <h3>Publicados e aceitos</h3>
+  <ul id="pub"></ul>
+  <h3>Manuscritos disponíveis on-line</h3>
   <ul id="artigos"></ul>
-  <h3>Em preparação</h3>
+  <h3>Em elaboração</h3>
   <ul id="prep"></ul>
 
   <h2>Livros</h2>
@@ -97,7 +99,8 @@
   $("#projetos").innerHTML = PROJETOS.map((p) => li("", p.nome, p.txt.split(". ")[0].replace(/\.$/, ""))).join("");
 
   const arts = por("artigo");
-  $("#artigos").innerHTML = arts.filter((t) => t.ano).map((t) => li(t.ano, t.titulo, meta(t))).join("");
+  $("#pub").innerHTML = arts.filter((t) => t.status === "publicado").map((t) => li(t.ano, t.titulo, meta(t))).join("");
+  $("#artigos").innerHTML = arts.filter((t) => t.ano && t.status !== "publicado").map((t) => li(t.ano, t.titulo, meta(t))).join("");
   $("#prep").innerHTML = arts.filter((t) => !t.ano).map((t) => li("", t.titulo, t.com)).join("");
   $("#livros").innerHTML = por("livro").map((t) => li(t.ano ?? "", t.titulo, meta(t))).join("");
   $("#minicursos").innerHTML = por("minicurso").map((t) => li(t.ano, t.titulo, meta(t))).join("");
