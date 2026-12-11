@@ -1,0 +1,271 @@
+{
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const tipoLink = (r) => (/^slides|^quadro/i.test(r) ? "slides" : /^v[ií]deo/i.test(r) ? "video" : "");
+  const lk = (r, u) => (u ? `<a href="${esc(u)}" data-k="${tipoLink(r)}">${esc(r)}</a>` : `<span>${esc(r)}</span>`);
+
+  const TIPOS = {
+    artigo: "Artigos", palestra: "Palestras", minicurso: "Minicursos",
+    seminario: "Seminários", livro: "Livros", tese: "Teses e dissertações",
+    posdoc: "Pós-doutorado", banca: "Bancas",
+  };
+  const ROTULO = { artigo: "Artigo", palestra: "Palestra", minicurso: "Minicurso", seminario: "Seminário", livro: "Livro", tese: "Tese", posdoc: "Pós-doc", banca: "Banca" };
+  const ORDEM = ["artigo", "livro", "tese", "posdoc", "banca", "minicurso", "seminario", "palestra"];
+
+  const STATUS = [["publicado", "Publicados e aceitos"], ["preprint", "Manuscritos disponíveis on-line"], ["elaboracao", "Em elaboração"]];
+  const statusDe = (t) => t.status || (t.ano ? "preprint" : "elaboracao");
+  const blocosArt = (l, abrir) => STATUS.map(([k, tit]) => {
+    const g = l.filter((t) => statusDe(t) === k);
+    return g.length ? `<li class="subt"><h3>${tit} <small>${g.length}</small></h3></li>` + g.map((t) => itemTrab(t, false, abrir)).join("") : "";
+  }).join("");
+  const NIVEIS = [["ic", "Iniciação científica"], ["tcc", "Trabalhos de conclusão de curso"], ["mestrado", "Mestrado"]];
+  const nivelDe = (t) => (/inicia/i.test(t.titulo + t.onde) ? "ic" : /mestrado/i.test(t.onde) ? "mestrado" : "tcc");
+  const blocosBanca = (l) => NIVEIS.map(([k, tit]) => {
+    const g = l.filter((t) => nivelDe(t) === k);
+    return g.length ? `<li class="subt"><h3>${tit} <small>${g.length}</small></h3></li>` + g.map((t) => itemTrab(t, false)).join("") : "";
+  }).join("");
+  const resumoDe = (t) => t.resumo || (typeof RESUMOS !== "undefined" && t.tipo !== "artigo" ? RESUMOS[t.titulo] : "");
+  const itemTrab = (t, comTag, abrir) => `<li class="item">
+      <span class="ano">${t.ano ?? "—"}</span>
+      <div>
+        <p class="tit">${comTag ? `<span class="tag">${esc(ROTULO[t.tipo])}</span>` : ""}${esc(t.titulo)}</p>
+        <p class="meta">${esc([t.com, t.onde].filter(Boolean).join(" · "))}</p>
+        ${resumoDe(t) ? `<details class="abstract"${abrir ? " open" : ""}><summary>${t.tipo === "artigo" && !/^O artigo/.test(t.resumo) ? "Abstract" : "Resumo"}</summary><p>${esc(resumoDe(t))}</p></details>` : ""}
+        ${t.lista?.length ? `<details class="abstract"><summary>Trabalhos avaliados (${t.lista.length})</summary><ul class="temas">${t.lista.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}
+        ${t.links.length ? `<div class="lks">${t.links.map(([r, u]) => lk(r, u)).join("")}</div>` : ""}
+      </div>
+    </li>`;
+
+  // Saudações
+  $("#email2").textContent = PERFIL.email;
+  $("#perfis").innerHTML = PERFIL.links.map(([r, u]) => `<li><a href="${esc(u)}">${esc(r)}</a></li>`).join("");
+
+  // Projetos (Pesquisa): os de colaboração ficam em Trabalhos › Projetos
+  const PROJ_TRAB = ["LEMMA", "Quadrivium", "ACERMAT", "Projeto Irerê"];
+  $("#projetos").innerHTML = PROJETOS.filter((p) => !PROJ_TRAB.some((n) => p.nome.startsWith(n))).map((p) => `<article class="cartao"><h2>${lk(p.nome, p.url)}</h2><p>${esc(p.txt)}</p></article>`).join("");
+
+  // Trajetória
+  $("#linha").innerHTML = TRAJETORIA.map(([a, t]) => `<li><span class="ano">${esc(a)}</span><p>${esc(t)}</p></li>`).join("");
+  const anosD = [...new Set([...Object.keys(DIARIO), ...TRABALHOS.filter((t) => t.ano).map((t) => String(t.ano))])].sort((a, b) => b - a);
+  let anoSel = anosD[0];
+  const desenhaDiario = () => {
+    $("#anos").innerHTML = anosD.map((a) => `<button type="button" data-a="${a}" aria-pressed="${a === anoSel}">${a}</button>`).join("");
+    const doAno = TRABALHOS.filter((t) => String(t.ano) === anoSel);
+    const grupos = ORDEM.map((k) => [k, doAno.filter((t) => t.tipo === k)]).filter(([, l]) => l.length);
+    const dest = DIARIO[anoSel] || [];
+    $("#diario").innerHTML = `<div class="diario">
+      ${dest.length ? `<div class="cartao"><h2>Destaques de ${anoSel}</h2><ul class="temas">${dest.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></div>` : ""}
+      <p class="resumo">${grupos.map(([k, l]) => `<span><strong>${l.length}</strong> ${esc(l.length > 1 ? TIPOS[k].toLowerCase() : ROTULO[k].toLowerCase())}</span>`).join("")}</p>
+      ${grupos.map(([k, l]) => `<section class="grupo"><h2>${TIPOS[k]} <small>${l.length}</small></h2><ul class="lista">${l.map((t) => itemTrab(t, false)).join("")}</ul></section>`).join("")}
+    </div>`;
+  };
+  $("#anos").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; anoSel = b.dataset.a; desenhaDiario(); });
+  $("#futuros").innerHTML = FUTUROS.map((f) => `<article class="cartao"><h2>${esc(f.area)}</h2><p>${esc(f.txt)}</p></article>`).join("");
+
+  // Orientação
+  $("#copiar").addEventListener("click", async (e) => {
+    try { await navigator.clipboard.writeText(PERFIL.email); e.target.textContent = "Copiado!"; }
+    catch (err) { e.target.textContent = PERFIL.email; }
+    setTimeout(() => (e.target.textContent = "Copiar e-mail"), 2000);
+  });
+  document.querySelectorAll(".email-o").forEach((a) => { a.textContent = PERFIL.email; a.href = "mailto:" + PERFIL.email; });
+  if (ORIENTANDOS.length) {
+    $("#orientandos-bloco").hidden = false;
+    $("#orientandos").innerHTML = ORIENTANDOS.map((o) => `<li class="orientando">
+      ${o.foto ? `<figure><img src="${esc(o.foto)}" alt="${esc(o.legenda || o.nome)}" loading="lazy"><figcaption>${esc(o.legenda || "")}</figcaption></figure>` : ""}
+      <div>
+        <p class="rot">${esc(o.nivel)} · ${esc(o.inst)} · ${esc(o.ano)}</p>
+        <h3>${esc(o.nome)}</h3>
+        <p class="tema">${esc(o.tema)}</p>
+        ${o.papel ? `<p class="nota">${esc(o.papel)}</p>` : ""}
+        ${o.txt ? `<p>${esc(o.txt)}</p>` : ""}
+        ${o.eventos?.length ? `<ul class="temas">${o.eventos.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}
+        ${o.links?.length ? `<div class="lks">${o.links.map(([r, u]) => lk(r, u)).join("")}</div>` : ""}
+      </div>
+    </li>`).join("");
+  }
+
+  // English
+  const EN_LINKS = { "Currículo resumido (PDF)": "Short CV (PDF)", "Linha do tempo acadêmica": "Academic timeline", "YouTube (aulas)": "YouTube (lectures)" };
+  $("#perfis-en").innerHTML = PERFIL.links.map(([r, u]) => `<li><a href="${esc(u)}">${esc(EN_LINKS[r] || r)}</a></li>`).join("");
+  const itemEn = (t) => `<li class="item"><span class="ano">${t.ano ?? "—"}</span><div><p class="tit">${esc(t.titulo)}</p><p class="meta">${esc([t.com.replace(/^com /, "with "), t.onde.replace("em breve", "forthcoming")].filter(Boolean).join(" · "))}</p>${t.links.length ? `<div class="lks">${t.links.map(([r, u]) => lk(r.replace("Vídeo", "Video").replace("Evento", "Event").replace("Notas de aula", "Notes").replace("Vídeos", "Videos"), u)).join("")}</div>` : ""}</div></li>`;
+  $("#en-artigos").innerHTML = TRABALHOS.filter((t) => t.tipo === "artigo").map(itemEn).join("");
+  $("#en-palestras").innerHTML = TRABALHOS.filter((t) => ["palestra", "minicurso"].includes(t.tipo) && t.ano >= 2025).sort((a, b) => b.ano - a.ano).map(itemEn).join("");
+
+  // Pesquisa
+  const arts = TRABALHOS.filter((t) => t.tipo === "artigo");
+  $("#pesq-artigos").innerHTML = blocosArt(arts, true);
+  const iniciais = (n) => n.split(/\s+/).filter((p) => /^[A-ZÀ-Ú]/.test(p)).map((p) => p[0]).filter((_, k, a) => k === 0 || k === a.length - 1).join("");
+  const tom = (n) => [...n].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+  $("#colab").innerHTML = [...COLABORADORES].sort((x, y) => x[0].localeCompare(y[0], "pt")).map(([n, i, u, f]) => {
+    const av = f ? `<img src="${esc(f)}" alt="" loading="lazy">` : `<span class="ini" style="--h:${tom(n)}">${esc(iniciais(n))}</span>`;
+    const nome = u ? `<a href="${esc(u)}">${esc(n)}</a>` : esc(n);
+    return `<li class="pessoa"><div class="av">${av}</div><div><p class="nome">${nome}</p><p class="inst">${esc(i)}</p></div></li>`;
+  }).join("");
+
+  // Mapas interativos (hospedados no GitHub Pages)
+  const MAPAS = [["Mapa I", "mapa/"], ["Mapa II", "https://willggv.github.io/willggv9.github.io/"]];
+  const REPOS = [["Repositório do Mapa I", "https://github.com/willggv/willggv.github.io/tree/main/mapa"], ["Repositório do Mapa II", "https://github.com/willggv/willggv9.github.io"]];
+  $("#mapas-botoes").innerHTML = MAPAS.map(([n, u]) => `<a class="btn forte" href="${esc(u)}" target="_blank" rel="noopener">Abrir ${esc(n)} ↗</a>`).join("") + REPOS.map(([n, u]) => `<a class="btn" href="${esc(u)}">${esc(n)}</a>`).join("");
+  $("#mapas").innerHTML = MAPAS.map(([n, u]) => `<figure class="mapa"><iframe src="${esc(u)}" title="${esc(n)}: panorama de pesquisa" loading="lazy"></iframe><figcaption>${esc(n)} · <a href="${esc(u)}">abrir em tela cheia</a></figcaption></figure>`).join("");
+  $("#ferr").innerHTML = FERRAMENTAS.map(([n, u, d]) => `<li>${lk(n, u)} <span>${esc(d)}</span></li>`).join("");
+
+  // Trabalhos, com filtro por tipo
+  let filtro = "todos";
+  try { filtro = localStorage.getItem("wv-filtro") || "todos"; } catch (e) {}
+  const contar = (k) => TRABALHOS.filter((t) => t.tipo === k).length;
+  const temMaterial = (t) => t.links.some(([r]) => /^slides|^v[ií]deo|^notas|^quadro/i.test(r));
+  const desenhaTrab = () => {
+    $("#filtros").innerHTML = [["todos", `Tudo (${TRABALHOS.length})`], ["material", `Com slides, notas ou vídeos (${TRABALHOS.filter(temMaterial).length})`], ...ORDEM.map((k) => [k, `${TIPOS[k]} (${contar(k)})`])]
+      .map(([k, r]) => `<button type="button" data-f="${k}" aria-pressed="${k === filtro}">${esc(r)}</button>`).join("");
+    const tipos = filtro === "todos" || filtro === "material" ? ORDEM : [filtro];
+    $("#trab").innerHTML = tipos.map((k) => {
+      const lst = TRABALHOS.filter((t) => t.tipo === k && (filtro !== "material" || temMaterial(t))).sort((a, b) => (b.ano ?? 0) - (a.ano ?? 0));
+      if (!lst.length) return "";
+      const aberto = tipos.length === 1 || k === "artigo" || lst.length <= 6;
+      return `<details class="grupo" id="g-${k}"${aberto ? " open" : ""}><summary><h2>${TIPOS[k]} <small>${lst.length}</small></h2></summary><ul class="lista">${k === "artigo" ? blocosArt(lst, true) : k === "banca" ? blocosBanca(lst) : lst.map((t) => itemTrab(t, false)).join("")}</ul></details>`;
+    }).join("");
+  };
+  const filtra = (f) => {
+    filtro = f;
+    try { localStorage.setItem("wv-filtro", filtro); } catch (e2) {}
+    desenhaTrab();
+  };
+  $("#filtros").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (b) filtra(b.dataset.f);
+  });
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-filtro]");
+    if (a) filtra(a.dataset.filtro);
+  });
+  desenhaTrab();
+  desenhaDiario();
+
+  // Trabalhos › Projetos
+  const yuri = TRABALHOS.filter((t) => t.tipo === "artigo" && /Yuri/.test(t.com));
+  const quad = PROJETOS.find((p) => p.nome.startsWith("Quadrivium"));
+  const lemma = PROJETOS.find((p) => p.nome === "LEMMA");
+  const irere = PROJETOS.find((p) => p.nome === "Projeto Irerê");
+  const acermat = PROJETOS.find((p) => p.nome.startsWith("ACERMAT"));
+
+  // Mapa do Brasil: por onde passei
+  {
+    const X = (lon) => (lon + 74) * BRASIL.k * BRASIL.s, Y = (lat) => (5.5 - lat) * BRASIL.s;
+    const fala = TRABALHOS.filter((t) => ["palestra", "minicurso", "seminario"].includes(t.tipo));
+    const papeis = (l) => {
+      const it = fala.filter((t) => l.chave.test(t.onde));
+      return [l.trabalho && "trabalho", (l.palestra || it.some((t) => t.tipo !== "minicurso")) && "palestra", it.some((t) => t.tipo === "minicurso") && "minicurso"].filter(Boolean);
+    };
+    const L = LUGARES.map((l) => ({ ...l, papeis: papeis(l) }));
+    const pts = L.map((l, k) => `<g class="pt" data-k="${k}" tabindex="0" role="button" aria-label="${esc(l.cidade)}"><circle cx="${X(l.lon).toFixed(1)}" cy="${Y(l.lat).toFixed(1)}" r="9"/><title>${esc(l.cidade)} (${l.uf})</title></g>`).join("");
+    $("#mapa-br").innerHTML = `<svg viewBox="0 0 ${BRASIL.w} ${BRASIL.h}" role="img" aria-label="Mapa do Brasil com os lugares onde trabalhei, palestrei ou dei minicursos"><g class="uf">${BRASIL.estados.map(([u, d]) => `<path d="${d}"><title>${u}</title></path>`).join("")}</g>${pts}</svg>`;
+    const tags = (p) => p.map((x) => `<span class="tag">${x}</span>`).join("");
+    const item = (l, k) => `<li${k != null ? ` data-k="${k}"` : ""}><strong>${esc(l.cidade)}</strong> <span class="uf-s">${esc(l.uf || l.pais)}</span>${l.nota ? ` <span class="nota">· ${esc(l.nota)}</span>` : ""} ${tags(l.papeis)}</li>`;
+    $("#lugares-lista").innerHTML = REGIOES.map((r) => {
+      const g = L.map((l, k) => [l, k]).filter(([l]) => l.regiao === r);
+      return g.length ? `<li class="reg"><h3>${r}</h3><ul>${g.map(([l, k]) => item(l, k)).join("")}</ul></li>` : "";
+    }).join("") + `<li class="reg"><h3>Fora do Brasil</h3><ul>${LUGARES_FORA.map((l) => item({ ...l, papeis: papeis(l) })).join("")}</ul></li>`;
+    const abre = (k) => {
+      document.querySelectorAll("#lugares-lista [data-k]").forEach((li) => li.classList.toggle("on", li.dataset.k === String(k)));
+      document.querySelectorAll("#mapa-br .pt").forEach((g) => g.classList.toggle("on", g.dataset.k === String(k)));
+    };
+    $("#mapa-br").addEventListener("click", (e) => { const g = e.target.closest(".pt"); if (g) abre(g.dataset.k); });
+    $("#mapa-br").addEventListener("mouseover", (e) => { const g = e.target.closest(".pt"); if (g) document.querySelectorAll("#mapa-br .pt").forEach((x) => x.classList.toggle("on", x === g)); });
+    $("#mapa-br").addEventListener("keydown", (e) => { const g = e.target.closest(".pt"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); abre(g.dataset.k); } });
+    $("#lugares-lista").addEventListener("mouseover", (e) => { const li = e.target.closest("[data-k]"); if (li) abre(li.dataset.k); });
+  }
+  const itemProj = (ano, tit, url, meta, corpo, links) => [tit, `<li class="item">
+      <span class="ano">${ano}</span>
+      <div>
+        <p class="tit">${url ? `<a href="${esc(url)}">${esc(tit)}</a>` : esc(tit)}</p>
+        <p class="meta">${esc(meta)}</p>
+        ${corpo}
+        ${links.length ? `<div class="lks">${links.map(([r, u]) => lk(r, u)).join("")}</div>` : ""}
+      </div>
+    </li>`];
+  const sub = (tit, n, html) => `<details class="abstract sub-proj"><summary>${tit} (${n})</summary>${html}</details>`;
+  const projs = [
+    itemProj("2026", "Projeto Irerê", irere.url, "Estudos dirigidos · 2026/2", `<p class="txt-proj">${esc(irere.txt)}</p>`, [["irere.org", irere.url], ["IC da Deivianny", "#orientacao"], ["Diagramas de receita", "materiais/orientacao/deivianny/diagrama-de-receita.html"]]),
+    itemProj("2026", "Quadrivium: a Curry–Howard Atlas", quad.url, "Projeto de Valeria de Paiva (Topos Institute) · atlas aberto, CC BY 4.0", QUADRIVIUM.map((p) => `<p class="txt-proj">${esc(p)}</p>`).join(""), [["Site do atlas", quad.url], ["Valeria de Paiva", "https://vcvpaiva.github.io/"], ["Logic forAll", "https://logic-forall.blogspot.com/"]]),
+    itemProj("2026", "LEMMA", lemma.url, "Com Yuri Ximenes Lecca · pesquisa e divulgação", LEMMA_TXT.map((p) => `<p class="txt-proj">${esc(p)}</p>`).join("")
+      + sub("Artigos com o Yuri", yuri.length, `<ul class="lista">${yuri.map((t) => itemTrab(t, false, false)).join("")}</ul>`)
+      + sub("Textos de divulgação", TEXTOS.length, `<div class="textos">${TEXTOS.map((t) => `<details class="txt"><summary><span class="serie">${esc(t.serie)}</span> ${esc(t.titulo)}</summary><div class="corpo">${t.html}</div></details>`).join("")}</div>`), [["lemmagrp.com", lemma.url]]),
+    itemProj("2024", "ACERMAT", "", "UTFPR · projeto de extensão · 2024 a 2025", `<p class="txt-proj">${esc(acermat.txt)}</p>`, []),
+  ];
+  $("#proj-trab").innerHTML = `<details class="grupo" id="t-projetos" open><summary><h2>Projetos <small>${projs.length}</small></h2></summary><ul class="lista">${projs.sort((x, y) => x[0].localeCompare(y[0], "pt")).map((x) => x[1]).join("")}</ul></details>`;
+  const irProjetos = () => setTimeout(() => document.getElementById("t-projetos")?.scrollIntoView({ block: "start" }), 60);
+
+  // Aulas
+  $("#aulas-lista").innerHTML = [...AULAS].sort((x, y) => x.nome.localeCompare(y.nome, "pt")).map((a) => {
+    const m = [["Site interativo", a.site], ["Notas de aula", a.notas], ["Vídeos", a.videos], a.extra || ["", ""]].filter(([, u]) => u);
+    return `<tr><td data-l="Disciplina">${esc(a.nome)}</td><td data-l="Onde">${esc(a.vezes)}</td><td data-l="Material">${m.length ? `<div class="lks">${m.map(([r, u]) => lk(r, u)).join("")}</div>` : ""}${a.materiais ? `<details class="mat"><summary>Materiais (${a.materiais.length})</summary><ul>${a.materiais.map(([r, u]) => `<li>${lk(r, u)}</li>`).join("")}</ul></details>` : ""}</td></tr>`;
+  }).join("");
+
+  // Recomendações
+  const slug = (s) => "r-" + s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const ab = (x, y) => x.localeCompare(y, "pt", { sensitivity: "base" });
+  $("#recs").innerHTML = [...RECOMENDACOES].sort((x, y) => ab(x.sec, y.sec)).map((r) => `<details class="rec" id="${slug(r.sec)}"><summary><h2>${esc(r.sec)} <small>${r.itens.length}</small></h2>${r.txt ? `<p>${esc(r.txt)}</p>` : ""}</summary><ul>${[...r.itens].sort((x, y) => ab(x[0], y[0])).map(([n, u]) => `<li>${lk(n, u)}</li>`).join("")}</ul></details>`).join("");
+  document.addEventListener("click", (e) => {
+    const ir = e.target.closest("[data-ir]");
+    if (ir) {
+      e.preventDefault();
+      location.hash = ir.getAttribute("href");
+      setTimeout(() => document.getElementById(ir.dataset.ir)?.scrollIntoView({ block: "start" }), 50);
+      return;
+    }
+    if (!e.target.closest(".indice")) return;
+    const a = e.target.closest("a");
+    if (!a) return;
+    e.preventDefault();
+    document.getElementById(a.dataset.alvo)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // Busca em todo o site
+  const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const INDICE = [
+    ...TRABALHOS.map((t) => ({ txt: [t.titulo, t.com, t.onde, t.ano].join(" "), html: itemTrab(t, true) })),
+    ...AULAS.map((a) => ({ txt: "aula " + a.nome + " " + a.vezes, html: `<li class="item"><span class="ano">Aula</span><div><p class="tit">${esc(a.nome)}</p><p class="meta">${esc(a.vezes)}</p><div class="lks">${[["Site interativo", a.site], ["Notas de aula", a.notas], ["Vídeos", a.videos], a.extra || ["", ""]].filter(([, u]) => u).map(([r, u]) => lk(r, u)).join("")}</div></div></li>` })),
+    ...RECOMENDACOES.flatMap((r) => r.itens.map(([n, u]) => ({ txt: n + " " + r.sec, html: `<li class="item"><span class="ano">Dica</span><div><p class="tit">${lk(n, u)}</p><p class="meta">Recomendações · ${esc(r.sec)}</p></div></li>` }))),
+    ...COLABORADORES.map(([n, i, u]) => ({ txt: n + " " + i + " colaborador", html: `<li class="item"><span class="ano">Pessoa</span><div><p class="tit">${lk(n, u)}</p><p class="meta">Colaborador · ${esc(i)}</p></div></li>` })),
+  ].map((x) => ({ ...x, n: norm(x.txt) }));
+
+  const q = $("#q");
+  let antes = "inicio";
+  const buscar = () => {
+    const termos = norm(q.value).split(/\s+/).filter(Boolean);
+    if (!termos.length) { mostra(antes); return; }
+    const res = INDICE.filter((x) => termos.every((t) => x.n.includes(t)));
+    $("#qtxt").textContent = q.value.trim();
+    $("#qcount").textContent = res.length ? `${res.length} resultado${res.length > 1 ? "s" : ""}` : "Nada encontrado. Tente outra palavra, como “Hopf”, “Cálculo” ou “2025”.";
+    $("#qres").innerHTML = res.map((x) => x.html).join("");
+    mostra("busca", true);
+  };
+  q.addEventListener("input", buscar);
+  q.addEventListener("keydown", (e) => { if (e.key === "Escape") { q.value = ""; buscar(); } });
+
+  // Navegação por #hash
+  const VIEWS = ["inicio", "pesquisa", "trabalhos", "aulas", "orientacao", "trajetoria", "recomendacoes", "en"];
+  function mostra(v, busca) {
+    if (!busca) antes = v;
+    document.querySelectorAll(".view").forEach((s) => (s.hidden = s.id !== "v-" + v));
+    document.querySelectorAll(".abas a").forEach((a) => {
+      if (a.getAttribute("href") === "#" + v) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+  }
+  const rota = () => {
+    const h = location.hash.slice(1);
+    if (h === "projetos") { history.replaceState(null, "", "#trabalhos"); mostra("trabalhos"); irProjetos(); return; }
+    const v = VIEWS.includes(h) ? h : "inicio";
+    if (q.value) { q.value = ""; }
+    mostra(v);
+    window.scrollTo(0, 0);
+  };
+  window.addEventListener("hashchange", rota);
+  document.querySelector(".abas").addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (a && a.getAttribute("href") === location.hash) rota();
+  });
+  rota();
+}

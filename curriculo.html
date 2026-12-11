@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Currículo resumido · Willian Velasco</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  @page { size: A4; margin: 16mm 16mm 18mm; }
+  :root { --ink:#1b1d1e; --mute:#5b6164; --linha:#d5d8da; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: #fff; font: 10.5pt/1.45 Lato, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 190mm; margin: 0 auto; padding: 10mm 0; }
+  @media print { main { padding: 0; } a { color: inherit; text-decoration: none; } }
+  header { border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin-bottom: 6px; }
+  h1 { font-size: 21pt; margin: 0; letter-spacing: .01em; }
+  .cargo { margin: 2px 0 6px; font-size: 11.5pt; }
+  .contato { color: var(--mute); font-size: 9.5pt; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .contato a { color: inherit; }
+  h2 { font-size: 11.5pt; text-transform: uppercase; letter-spacing: .08em; margin: 14px 0 4px; padding-bottom: 2px; border-bottom: 1px solid var(--linha); break-after: avoid; }
+  h3 { font-size: 10pt; color: var(--mute); font-weight: 400; margin: 6px 0 2px; break-after: avoid; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: 22mm 1fr; gap: 0 8px; padding: 2px 0; break-inside: avoid; }
+  li.sub { display: block; }
+  li .a { color: var(--mute); font-variant-numeric: tabular-nums; }
+  li .t { font-weight: 700; }
+  li .m { color: var(--mute); }
+  p { margin: 2px 0 4px; }
+  footer { margin-top: 14px; color: var(--mute); font-size: 8.5pt; text-align: right; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Willian Goulart Gomes Velasco</h1>
+    <p class="cargo">Professor adjunto · Departamento Acadêmico de Matemática · UTFPR Curitiba</p>
+    <p class="contato" id="contato"></p>
+  </header>
+
+  <h2>Formação</h2>
+  <ul id="formacao"></ul>
+
+  <h2>Atuação profissional</h2>
+  <ul>
+    <li><span class="a">2026–</span><span><span class="t">Professor adjunto</span>, UTFPR Curitiba</span></li>
+    <li><span class="a">2026</span><span>Professor substituto, UFPR e UNESPAR Paranaguá</span></li>
+    <li><span class="a">2024–2026</span><span>Professor substituto, UTFPR Curitiba</span></li>
+    <li><span class="a">2021–2022</span><span>Professor substituto, UFPR</span></li>
+    <li><span class="a">2015–2016</span><span>Professor substituto, UFSC</span></li>
+  </ul>
+  <h3>Pós-doutorado</h3>
+  <ul id="posdoc"></ul>
+
+  <h2>Pesquisa</h2>
+  <p>Ações parciais de grupos, semigrupos inversos, grupoides, semigrupoides e categorias inversas, e suas álgebras; representações parciais; álgebras de Hopf; teoria das categorias; geometria diferencial (simplética e de Poisson), em especial grupoides e algebroides.</p>
+  <ul id="projetos"></ul>
+
+  <h2>Artigos</h2>
+  <h3>Publicados e aceitos</h3>
+  <ul id="pub"></ul>
+  <h3>Manuscritos disponíveis on-line</h3>
+  <ul id="artigos"></ul>
+  <h3>Em elaboração</h3>
+  <ul id="prep"></ul>
+
+  <h2>Livros</h2>
+  <ul id="livros"></ul>
+
+  <h2>Minicursos</h2>
+  <ul id="minicursos"></ul>
+
+  <h2>Palestras e seminários</h2>
+  <ul id="palestras"></ul>
+
+  <h2>Bancas</h2>
+  <ul id="bancas"></ul>
+
+  <footer id="rodape"></footer>
+</main>
+<script src="assets/data.js"></script>
+<script>
+{
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const por = (k) => TRABALHOS.filter((t) => t.tipo === k).sort((a, b) => (b.ano ?? 0) - (a.ano ?? 0));
+  const li = (a, t, m) => `<li><span class="a">${esc(a ?? "")}</span><span><span class="t">${esc(t)}</span>${m ? ` <span class="m">· ${esc(m)}</span>` : ""}</span></li>`;
+  const meta = (t) => [t.com, t.onde].filter(Boolean).join(" · ");
+
+  const site = "https://willggv.github.io";
+  const L = Object.fromEntries(PERFIL.links);
+  $("#contato").innerHTML = [
+    `<a href="mailto:${esc(PERFIL.email)}">${esc(PERFIL.email)}</a>`,
+    `<a href="${site}">willggv.github.io</a>`,
+    `<a href="${esc(L["Lattes"])}">Lattes</a>`,
+    `<a href="${esc(L["ORCID"])}">ORCID 0009-0000-3594-9476</a>`,
+  ].join("");
+
+  const forma = { 2021: "Doutorado em Matemática, UFPR", 2015: "Mestrado em Matemática Pura, UFSC", 2013: "Bacharelado em Matemática e Computação Científica, UFSC" };
+  $("#formacao").innerHTML = por("tese").map((t) => li(t.ano, forma[t.ano] || t.onde, `${t.titulo} · ${t.com.replace(/^(minha|meu) [^·]*· /, "")}`)).join("");
+  $("#posdoc").innerHTML = por("posdoc").map((t) => li(t.onde.replace(/^UFPR, /, "").replace(/ a /, "–"), t.titulo, "UFPR")).join("");
+  $("#projetos").innerHTML = PROJETOS.map((p) => li("", p.nome, p.txt.split(". ")[0].replace(/\.$/, ""))).join("");
+
+  const arts = por("artigo");
+  $("#pub").innerHTML = arts.filter((t) => t.status === "publicado").map((t) => li(t.ano, t.titulo, meta(t))).join("");
+  $("#artigos").innerHTML = arts.filter((t) => t.ano && t.status !== "publicado").map((t) => li(t.ano, t.titulo, meta(t))).join("");
+  $("#prep").innerHTML = arts.filter((t) => !t.ano).map((t) => li("", t.titulo, t.com)).join("");
+  $("#livros").innerHTML = por("livro").map((t) => li(t.ano ?? "", t.titulo, meta(t))).join("");
+  $("#minicursos").innerHTML = por("minicurso").map((t) => li(t.ano, t.titulo, meta(t))).join("");
+  $("#palestras").innerHTML = [...por("palestra"), ...por("seminario")].sort((a, b) => b.ano - a.ano).map((t) => li(t.ano, t.titulo, t.onde)).join("");
+  const niv = (t) => (/inicia/i.test(t.titulo + t.onde) ? 0 : /mestrado/i.test(t.onde) ? 2 : 1);
+  $("#bancas").innerHTML = [["Iniciação científica", 0], ["Trabalhos de conclusão de curso", 1], ["Mestrado", 2]].map(([n, k]) => {
+    const g = por("banca").filter((t) => niv(t) === k);
+    return g.length ? `<li class="sub"><h3>${n}</h3></li>` + g.map((t) => li(t.ano, t.titulo, meta(t))).join("") : "";
+  }).join("");
+
+  const meses = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  const d = new Date(document.lastModified);
+  $("#rodape").textContent = `Atualizado em ${meses[d.getMonth()]} de ${d.getFullYear()} · versão completa em willggv.github.io`;
+}
+</script>
+</body>
+</html>

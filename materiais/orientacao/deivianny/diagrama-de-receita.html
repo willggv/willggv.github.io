@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Diagrama de Receita</title>
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#0d0d0d;--sf:#161616;--sf2:#1e1e1e;--bd:#2e2e2e;--bd2:#404040;--tx:#ddd;--mt:#666;--ac:#1fb89a;--ac-t:#02201a;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--tx);font-family:'Inter',system-ui,sans-serif;display:flex;flex-direction:column;user-select:none}
+.bar{display:flex;align-items:center;gap:5px;padding:7px max(14px,env(safe-area-inset-left,0px));background:var(--sf);border-bottom:1px solid var(--bd);flex-shrink:0;flex-wrap:wrap}
+.bar a.volta{color:var(--mt);font-size:12px;text-decoration:none;margin-right:6px}
+.bar a.volta:hover{color:var(--tx)}
+button{padding:5px 12px;background:var(--sf2);border:1px solid var(--bd2);color:var(--tx);border-radius:5px;cursor:pointer;font-size:12px;font-family:inherit;transition:background .15s;white-space:nowrap}
+button:hover{background:#262626;border-color:#555}
+.ac{background:var(--ac)!important;border-color:var(--ac)!important;color:var(--ac-t)!important;font-weight:600}
+.ac:hover{background:#25cbb0!important}
+.sp{width:1px;height:18px;background:var(--bd2);flex-shrink:0}
+.ht{font-size:11px;color:var(--mt);margin-left:auto}
+.cw{flex:1;position:relative;overflow:hidden}
+#cv{width:100%;height:100%;display:block;background:var(--bg);cursor:grab}
+#cv.pan{cursor:grabbing}
+#cv.con{cursor:crosshair}
+.ov{position:absolute;display:none;z-index:50}
+.ov input{background:var(--sf2);border:1.5px solid var(--ac);color:var(--tx);padding:4px 8px;border-radius:5px;font-size:13px;font-family:'Inter',system-ui;outline:none;min-width:90px}
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;z-index:200;padding:20px}
+.mbox{background:#1a1a1a;border:1px solid #333;border-radius:8px;padding:16px;width:100%;max-width:580px;display:flex;flex-direction:column;gap:10px}
+.mbox-h{display:flex;justify-content:space-between;align-items:center}
+.mbox-h span{font-size:14px;font-weight:600;color:var(--tx)}
+#mta{flex:1;height:200px;background:#0a0a0a;border:1px solid #333;color:#bbb;font-size:11px;padding:8px;border-radius:4px;font-family:monospace;resize:vertical}
+.mbox-f{display:flex;gap:8px}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <a class="volta" href="../../../#orientacao">← Willian Velasco</a>
+  <button class="ac" id="b-ing">＋ Ingrediente</button>
+  <button id="b-prc">＋ Processo</button>
+  <button id="b-out">＋ Saída</button>
+  <div class="sp"></div>
+  <button id="b-del">✕ Remover</button>
+  <button id="b-exp">↓ Exportar SVG</button>
+  <div class="sp"></div>
+  <button id="b-ex">Exemplo</button>
+  <button id="b-clr">Limpar tudo</button>
+  <span class="ht">arrastar = mover &nbsp;·&nbsp; ● = conectar &nbsp;·&nbsp; duplo clique = renomear &nbsp;·&nbsp; Del = remover</span>
+</div>
+
+<div class="cw">
+  <svg id="cv" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M2 2L8 5L2 8" fill="none" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+      <marker id="ahac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M2 2L8 5L2 8" fill="none" stroke="#1fb89a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+    <g id="world">
+      <g id="ge"></g>
+      <g id="gn"></g>
+      <path id="dp" fill="none" stroke="#1fb89a" stroke-width="1.5" stroke-dasharray="6 3" visibility="hidden" pointer-events="none"/>
+    </g>
+  </svg>
+  <div class="ov" id="ov"><input id="oi" type="text" autocomplete="off"></div>
+</div>
+
+<div id="modal">
+  <div class="mbox">
+    <div class="mbox-h">
+      <span>SVG exportado — copie o código abaixo</span>
+      <button onclick="document.getElementById('modal').style.display='none'">✕</button>
+    </div>
+    <textarea id="mta" readonly spellcheck="false"></textarea>
+    <div class="mbox-f">
+      <button id="b-copy">Copiar SVG</button>
+      <button onclick="document.getElementById('modal').style.display='none'">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(()=>{
+const NS='http://www.w3.org/2000/svg';
+const COLS=[
+  {bg:'#1fb89a',fg:'#02201a'},{bg:'#5aaef5',fg:'#031c38'},
+  {bg:'#f5aa28',fg:'#3a2600'},{bg:'#e06840',fg:'#fff'},
+  {bg:'#8f82e0',fg:'#fff'},   {bg:'#72cc50',fg:'#122008'},
+  {bg:'#e05a99',fg:'#fff'},   {bg:'#f5d445',fg:'#2a1e00'},
+];
+const NW=100,NH=36;
+let nodes=[],edges=[],nid=1,eid=1,ci=0;
+let sel=null,drag=null,conn=null,pan=null,panX=0,panY=0;
+const cv=document.getElementById('cv');
+const world=document.getElementById('world');
+const dp=document.getElementById('dp');
+
+// SVG helpers
+function mk(tag,a={},t){
+  const e=document.createElementNS(NS,tag);
+  for(const[k,v]of Object.entries(a))e.setAttribute(k,v);
+  if(t!=null)e.textContent=t;return e;
+}
+function ni(){return'n'+(nid++)}
+function ei(){return'e'+(eid++)}
+
+// Geometry
+function gm(n){
+  if(n.type==='i'){
+    const tw=Math.max(55,n.label.length*7+10);
+    return{portR:{x:n.x+tw,y:n.y},portL:null,hx:n.x-4,hy:n.y-13,hw:tw+8,hh:26};
+  }
+  if(n.type==='o'){
+    const tw=Math.max(55,n.label.length*7+10);
+    return{portL:{x:n.x,y:n.y},portR:null,hx:n.x-4,hy:n.y-13,hw:tw+8,hh:26};
+  }
+  return{portL:{x:n.x,y:n.y+NH/2},portR:{x:n.x+NW,y:n.y+NH/2},hx:n.x,hy:n.y,hw:NW,hh:NH};
+}
+function gport(id,side){
+  const n=nodes.find(x=>x.id===id);if(!n)return null;
+  const g=gm(n);return side==='R'?g.portR:g.portL;
+}
+function bez(x1,y1,x2,y2){
+  const cx=(x1+x2)/2;return`M${x1},${y1} C${cx},${y1} ${cx},${y2} ${x2},${y2}`;
+}
+
+// Coord conversion
+function svgPt(ev){
+  const r=cv.getBoundingClientRect();
+  return{x:ev.clientX-r.left-panX,y:ev.clientY-r.top-panY};
+}
+function w2s(wx,wy){
+  const r=cv.getBoundingClientRect();
+  return{x:r.left+wx+panX,y:r.top+wy+panY};
+}
+function updateWorld(){
+  world.setAttribute('transform',`translate(${panX},${panY})`);
+}
+
+// Render
+function render(){renderEdges();renderNodes();}
+
+function renderEdges(){
+  const g=document.getElementById('ge');g.innerHTML='';
+  for(const e of edges){
+    const p1=gport(e.from,'R'),p2=gport(e.to,'L');
+    if(!p1||!p2)continue;
+    const isSel=sel&&sel.t==='e'&&sel.id===e.id;
+    const d=bez(p1.x,p1.y,p2.x,p2.y);
+    const grp=mk('g');
+    const hit=mk('path',{d,fill:'none',stroke:'transparent','stroke-width':'14',cursor:'pointer'});
+    hit.addEventListener('click',ev=>{ev.stopPropagation();doSel('e',e.id);});
+    hit.addEventListener('dblclick',ev=>{ev.stopPropagation();editEdgeLbl(e.id);});
+    const path=mk('path',{d,fill:'none',
+      stroke:isSel?'#1fb89a':'#999','stroke-width':isSel?'2':'1.5',
+      'marker-end':isSel?'url(#ahac)':'url(#ah)','pointer-events':'none'});
+    grp.append(hit,path);
+    if(e.label){
+      const mx=(p1.x+p2.x)/2,my=(p1.y+p2.y)/2;
+      const lw=e.label.length*6.5+10;
+      grp.append(
+        mk('rect',{x:mx-lw/2,y:my-18,width:lw,height:14,rx:'2',fill:'#0d0d0d','pointer-events':'none'}),
+        mk('text',{x:mx,y:my-8,'text-anchor':'middle',fill:isSel?'#1fb89a':'#888',
+          'font-size':'11','font-family':'Inter,system-ui','pointer-events':'none'},e.label)
+      );
+    }
+    g.appendChild(grp);
+  }
+}
+
+function renderNodes(){
+  const g=document.getElementById('gn');g.innerHTML='';
+  for(const n of nodes){
+    const isSel=sel&&sel.t==='n'&&sel.id===n.id;
+    const g2=gm(n);const grp=mk('g');
+    if(n.type==='i'||n.type==='o'){
+      grp.append(
+        mk('rect',{x:g2.hx,y:g2.hy,width:g2.hw,height:g2.hh,fill:'transparent',cursor:'move'}),
+        mk('text',{x:n.x,y:n.y,'dominant-baseline':'central',
+          'font-size':'13','font-family':'Inter,system-ui',
+          fill:isSel?'#1fb89a':(n.type==='o'?'#c0c0c0':'#ddd')},n.label)
+      );
+    }else{
+      const c=n.color||COLS[0];
+      grp.append(
+        mk('rect',{x:n.x,y:n.y,width:NW,height:NH,rx:'5',
+          fill:c.bg,stroke:isSel?'#fff':'none','stroke-width':'2'}),
+        mk('text',{x:n.x+NW/2,y:n.y+NH/2,'text-anchor':'middle','dominant-baseline':'central',
+          'font-size':'13','font-weight':'600','font-family':'Inter,system-ui',
+          fill:c.fg,'pointer-events':'none'},n.label)
+      );
+    }
+    // port dots
+    for(const side of['L','R']){
+      const p=side==='R'?g2.portR:g2.portL;if(!p)continue;
+      const isActive=conn&&conn.fromId===n.id&&side==='R';
+      const dot=mk('circle',{cx:p.x,cy:p.y,r:'4',
+        fill:isActive?'#1fb89a':'#363636',stroke:'#555','stroke-width':'1',cursor:'crosshair'});
+      dot.addEventListener('mouseenter',()=>{dot.setAttribute('fill','#1fb89a');dot.setAttribute('r','5');});
+      dot.addEventListener('mouseleave',()=>{dot.setAttribute('fill',isActive?'#1fb89a':'#363636');dot.setAttribute('r','4');});
+      dot.addEventListener('mousedown',ev=>{
+        ev.stopPropagation();ev.preventDefault();
+        if(side==='R'){
+          if(conn){cancelConn();return;}
+          conn={fromId:n.id};
+          const pp=gport(n.id,'R');if(pp)dp.setAttribute('d',bez(pp.x,pp.y,pp.x,pp.y));
+          dp.setAttribute('visibility','visible');
+          cv.classList.add('con');
+        }else if(conn&&conn.fromId!==n.id){
+          finishConn(n.id);
+        }
+      });
+      grp.appendChild(dot);
+    }
+    // node events
+    grp.addEventListener('mousedown',ev=>{
+      if(ev.target.tagName.toLowerCase()==='circle')return;
+      if(conn){conn.fromId!==n.id?finishConn(n.id):cancelConn();return;}
+      startDrag(n.id,ev);
+    });
+    grp.addEventListener('dblclick',ev=>{ev.stopPropagation();editNodeLbl(n.id);});
+    g.appendChild(grp);
+  }
+}
+
+// Selection
+function doSel(t,id){sel={t,id};render();}
+function clearSel(){sel=null;render();}
+
+// Drag
+function startDrag(id,ev){
+  const n=nodes.find(x=>x.id===id);if(!n)return;
+  sel={t:'n',id};
+  const sp=svgPt(ev);
+  drag={id,ox:sp.x-n.x,oy:sp.y-n.y};
+  ev.preventDefault();
+}
+
+// Connect
+function finishConn(toId){
+  if(!conn)return;
+  const newId=ei();
+  edges.push({id:newId,from:conn.fromId,to:toId,label:''});
+  cancelConn();render();
+  sel={t:'e',id:newId};
+  const e=edges.find(x=>x.id===newId);
+  const p1=gport(e.from,'R'),p2=gport(e.to,'L');
+  if(p1&&p2)openOv((p1.x+p2.x)/2,(p1.y+p2.y)/2,'',val=>{e.label=val;render();},true);
+}
+function cancelConn(){
+  conn=null;dp.setAttribute('visibility','hidden');cv.classList.remove('con');
+}
+
+// Label editing
+function editNodeLbl(id){
+  const n=nodes.find(x=>x.id===id);if(!n)return;
+  const wx=n.type==='p'?n.x+NW/2:n.x;
+  const wy=n.type==='p'?n.y+NH/2:n.y;
+  openOv(wx,wy,n.label,val=>{if(val.trim())n.label=val.trim();render();},false);
+}
+function editEdgeLbl(id){
+  const e=edges.find(x=>x.id===id);if(!e)return;
+  const p1=gport(e.from,'R'),p2=gport(e.to,'L');if(!p1||!p2)return;
+  openOv((p1.x+p2.x)/2,(p1.y+p2.y)/2,e.label,val=>{e.label=val.trim();render();},false);
+}
+function openOv(wx,wy,val,cb,isNew){
+  const sp=w2s(wx,wy);
+  const ov=document.getElementById('ov');
+  const inp=document.getElementById('oi');
+  ov.style.left=(sp.x-50)+'px';ov.style.top=(sp.y-16)+'px';ov.style.display='block';
+  inp.value=val;
+  inp.placeholder=isNew?'Rótulo (Enter para confirmar)':'Nome…';
+  inp.style.width=Math.max(100,(val.length||10)*9+30)+'px';
+  setTimeout(()=>{inp.focus();inp.select();},10);
+  function done(){
+    ov.style.display='none';
+    inp.onkeydown=null;inp.onblur=null;
+    cb(inp.value);
+  }
+  inp.onkeydown=ev=>{
+    if(ev.key==='Enter'){ev.preventDefault();done();}
+    if(ev.key==='Escape'){ov.style.display='none';inp.onkeydown=null;inp.onblur=null;}
+    ev.stopPropagation();
+  };
+  inp.onblur=done;
+}
+
+// Add nodes
+function addNode(type){
+  const id=ni();let n;
+  if(type==='i'){
+    const cnt=nodes.filter(x=>x.type==='i').length;
+    n={id,type:'i',label:'ingrediente',x:60,y:80+cnt*45};
+  }else if(type==='o'){
+    const r=cv.getBoundingClientRect();
+    n={id,type:'o',label:'resultado',x:Math.max(300,r.width*0.75-panX),y:r.height*0.4-panY};
+  }else{
+    const c=COLS[ci%COLS.length];ci++;
+    const r=cv.getBoundingClientRect();
+    const pc=nodes.filter(x=>x.type==='p').length;
+    n={id,type:'p',label:'Processo',
+      x:r.width/2-panX-NW/2+(pc%3-1)*140,
+      y:r.height/2-panY-NH/2+Math.floor(pc/3)*60,
+      color:c};
+  }
+  nodes.push(n);sel={t:'n',id};render();
+  setTimeout(()=>{
+    const nd=nodes.find(x=>x.id===id);if(!nd)return;
+    const wx=nd.type==='p'?nd.x+NW/2:nd.x;
+    const wy=nd.type==='p'?nd.y+NH/2:nd.y;
+    openOv(wx,wy,nd.label,val=>{if(val.trim())nd.label=val.trim();render();},false);
+  },30);
+}
+
+// Delete
+function del(){
+  if(!sel)return;
+  if(sel.t==='n'){
+    nodes=nodes.filter(x=>x.id!==sel.id);
+    edges=edges.filter(x=>x.from!==sel.id&&x.to!==sel.id);
+  }else{
+    edges=edges.filter(x=>x.id!==sel.id);
+  }
+  sel=null;render();
+}
+
+// Export
+function exportSVG(){
+  if(!nodes.length)return;
+  let minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;
+  for(const n of nodes){
+    const g=gm(n);
+    minX=Math.min(minX,g.hx);minY=Math.min(minY,g.hy);
+    maxX=Math.max(maxX,g.hx+g.hw);maxY=Math.max(maxY,g.hy+g.hh);
+  }
+  const pad=40,ox=minX-pad,oy=minY-pad,W=maxX-minX+pad*2,H=maxY-minY+pad*2;
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${ox} ${oy} ${W} ${H}" width="${W}" height="${H}">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 2L8 5L2 8" fill="none" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="${ox}" y="${oy}" width="${W}" height="${H}" fill="#0d0d0d"/>
+`;
+  for(const e of edges){
+    const p1=gport(e.from,'R'),p2=gport(e.to,'L');if(!p1||!p2)continue;
+    s+=`<path d="${bez(p1.x,p1.y,p2.x,p2.y)}" fill="none" stroke="#999" stroke-width="1.5" marker-end="url(#ah)"/>\n`;
+    if(e.label){
+      const mx=(p1.x+p2.x)/2,my=(p1.y+p2.y)/2,lw=e.label.length*6.5+10;
+      s+=`<rect x="${(mx-lw/2).toFixed(1)}" y="${(my-18).toFixed(1)}" width="${lw.toFixed(1)}" height="14" rx="2" fill="#0d0d0d"/>
+<text x="${mx.toFixed(1)}" y="${(my-8).toFixed(1)}" text-anchor="middle" fill="#888" font-size="11" font-family="Inter,sans-serif">${xe(e.label)}</text>\n`;
+    }
+  }
+  for(const n of nodes){
+    if(n.type==='i'||n.type==='o'){
+      s+=`<text x="${n.x}" y="${n.y}" dominant-baseline="central" font-size="13" font-family="Inter,sans-serif" fill="${n.type==='o'?'#c0c0c0':'#ddd'}">${xe(n.label)}</text>\n`;
+    }else{
+      const c=n.color||COLS[0];
+      s+=`<rect x="${n.x}" y="${n.y}" width="${NW}" height="${NH}" rx="5" fill="${c.bg}"/>
+<text x="${n.x+NW/2}" y="${n.y+NH/2}" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" font-family="Inter,sans-serif" fill="${c.fg}">${xe(n.label)}</text>\n`;
+    }
+  }
+  s+=`</svg>`;
+  document.getElementById('mta').value=s;
+  document.getElementById('modal').style.display='flex';
+}
+function xe(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+// Example: mousse de chocolate
+function loadExample(){
+  nodes=[
+    {id:'n1',type:'i',label:'ovo',x:60,y:120},
+    {id:'n2',type:'i',label:'ovo',x:60,y:235},
+    {id:'n3',type:'i',label:'açúcar',x:60,y:290},
+    {id:'n4',type:'i',label:'chocolate',x:60,y:355},
+    {id:'n5',type:'i',label:'manteiga',x:60,y:385},
+    {id:'n6',type:'p',label:'Separar',x:220,y:102,color:COLS[0]},
+    {id:'n7',type:'p',label:'Separar',x:220,y:217,color:COLS[0]},
+    {id:'n8',type:'p',label:'Bater',x:395,y:72,color:COLS[1]},
+    {id:'n9',type:'p',label:'Misturar',x:395,y:260,color:COLS[2]},
+    {id:'n10',type:'p',label:'Derreter',x:220,y:340,color:COLS[3]},
+    {id:'n11',type:'p',label:'Incorporar',x:545,y:245,color:COLS[4]},
+    {id:'n12',type:'p',label:'Envolver',x:690,y:142,color:COLS[5]},
+    {id:'n13',type:'o',label:'mousse de chocolate',x:825,y:160},
+  ];
+  nid=14;ci=6;
+  edges=[
+    {id:'e1',from:'n1',to:'n6',label:''},
+    {id:'e2',from:'n2',to:'n7',label:''},
+    {id:'e3',from:'n6',to:'n8',label:'clara'},
+    {id:'e4',from:'n6',to:'n9',label:'gema'},
+    {id:'e5',from:'n7',to:'n8',label:'clara'},
+    {id:'e6',from:'n7',to:'n9',label:'gema'},
+    {id:'e7',from:'n3',to:'n9',label:''},
+    {id:'e8',from:'n4',to:'n10',label:''},
+    {id:'e9',from:'n5',to:'n10',label:''},
+    {id:'e10',from:'n8',to:'n12',label:'neve firme'},
+    {id:'e11',from:'n9',to:'n11',label:'gemas cremosas'},
+    {id:'e12',from:'n10',to:'n11',label:'choc. derretido'},
+    {id:'e13',from:'n11',to:'n12',label:'creme denso'},
+    {id:'e14',from:'n12',to:'n13',label:''},
+  ];
+  eid=15;render();
+}
+
+// Canvas events
+cv.addEventListener('mousedown',ev=>{
+  if(ev.target===cv){
+    if(conn){cancelConn();return;}
+    clearSel();
+    pan={sx:ev.clientX,sy:ev.clientY,px:panX,py:panY};
+    cv.classList.add('pan');
+  }
+});
+document.addEventListener('mousemove',ev=>{
+  if(drag){
+    const sp=svgPt(ev);
+    const n=nodes.find(x=>x.id===drag.id);
+    if(n){n.x=sp.x-drag.ox;n.y=sp.y-drag.oy;render();}
+  }else if(pan){
+    panX=pan.px+(ev.clientX-pan.sx);
+    panY=pan.py+(ev.clientY-pan.sy);
+    updateWorld();
+  }else if(conn){
+    const sp=svgPt(ev);
+    const p=gport(conn.fromId,'R');
+    if(p)dp.setAttribute('d',bez(p.x,p.y,sp.x,sp.y));
+  }
+});
+document.addEventListener('mouseup',()=>{
+  drag=null;
+  if(pan){pan=null;cv.classList.remove('pan');}
+});
+
+// Keyboard
+document.addEventListener('keydown',ev=>{
+  if(document.activeElement.tagName==='INPUT')return;
+  if(ev.key==='Delete'||ev.key==='Backspace')del();
+  if(ev.key==='Escape'){cancelConn();clearSel();}
+});
+
+// Buttons
+document.getElementById('b-ing').onclick=()=>addNode('i');
+document.getElementById('b-prc').onclick=()=>addNode('p');
+document.getElementById('b-out').onclick=()=>addNode('o');
+document.getElementById('b-del').onclick=del;
+document.getElementById('b-exp').onclick=exportSVG;
+document.getElementById('b-ex').onclick=loadExample;
+document.getElementById('b-clr').onclick=()=>{nodes=[];edges=[];sel=null;nid=1;eid=1;ci=0;cancelConn();render();};
+document.getElementById('b-copy').onclick=()=>{
+  navigator.clipboard.writeText(document.getElementById('mta').value)
+    .catch(()=>{document.getElementById('mta').select();});
+};
+
+loadExample();
+})();
+</script>
+</body>
+</html>
