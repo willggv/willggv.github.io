@@ -171,3 +171,6 @@ details.grupo>summary:hover h2,details.rec>summary:hover h2{text-decoration:unde
 .abstract summary{cursor:pointer;color:var(--mute);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
 .abstract p{margin:6px 0 0;font-size:16px;line-height:1.55}
 .botoes{display:flex;gap:12px;flex-wrap:wrap}
+.lista .subt{list-style:none;border:0;padding:0}
+.subt h3{margin:22px 0 4px;font-size:19px;color:var(--mute);font-weight:400}
+.subt h3 small{font-size:14px}

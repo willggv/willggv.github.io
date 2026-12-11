@@ -69,7 +69,9 @@
   $("#en-palestras").innerHTML = TRABALHOS.filter((t) => ["palestra", "minicurso"].includes(t.tipo) && t.ano >= 2025).sort((a, b) => b.ano - a.ano).map(itemEn).join("");
 
   // Pesquisa
-  $("#pesq-artigos").innerHTML = TRABALHOS.filter((t) => t.tipo === "artigo").map((t) => itemTrab(t, false, true)).join("");
+  const arts = TRABALHOS.filter((t) => t.tipo === "artigo");
+  const blocoArt = (tit, l) => `<li class="subt"><h3>${tit} <small>${l.length}</small></h3></li>` + l.map((t) => itemTrab(t, false, true)).join("");
+  $("#pesq-artigos").innerHTML = blocoArt("Publicados, aceitos e preprints", arts.filter((t) => t.ano)) + blocoArt("Em preparação", arts.filter((t) => !t.ano));
   $("#colab").innerHTML = [...COLABORADORES].sort((x, y) => x[0].localeCompare(y[0], "pt")).map(([n, i, u]) => `<li>${lk(n, u)}<span>${esc(i)}</span></li>`).join("");
 
   // Mapas interativos (hospedados no GitHub Pages)
