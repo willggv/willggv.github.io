@@ -33,6 +33,7 @@ const COLABORADORES = [
   ["Paolo Saracco", "Università di Torino", "https://paolo.saracco.web.ulb.be"],
   ["Rafael Haag Petasny", "UFRGS", ""],
   ["William Hautekiet", "ULB, Bélgica", "https://arxiv.org/search/?searchtype=author&query=Hautekiet%2C+W"],
+  ["Valeria de Paiva", "Topos Institute", "https://vcvpaiva.github.io/"],
   ["Wesley G. Lautenschlaeger", "UFRGS", "https://www.researchgate.net/profile/Wesley-Lautenschlaeger"],
 ];
 
@@ -130,7 +131,7 @@ const AULAS = [
 ];
 
 const RECOMENDACOES = [
-  { sec: "Sites e blogs", txt: "Páginas pessoais e blogs de matemáticos que leio com frequência, com textos que vão da pesquisa à divulgação.", itens: [["Terry Tao", "https://terrytao.wordpress.com/"], ["Math3ma", "https://www.math3ma.com/"], ["Bartosz Milewski", "https://bartoszmilewski.com/"], ["Ravi Vakil", "http://math.stanford.edu/~vakil/"], ["Emily Riehl", "http://www.math.jhu.edu/~eriehl/"], ["Logic Matters", "https://www.logicmatters.net/blogfront/"], ["Expository papers, Keith Conrad", "https://kconrad.math.uconn.edu/blurbs/"], ["Eduardo Ochs", "http://angg.twu.net/math-b.html"], ["Visual Algebra, Matt Macauley", "https://www.math.clemson.edu/~macaule/visualalgebra.html"], ["John Baez", "https://johncarlosbaez.wordpress.com/"]] },
+  { sec: "Sites e blogs", txt: "Páginas pessoais e blogs de matemáticos que leio com frequência, com textos que vão da pesquisa à divulgação.", itens: [["Valeria de Paiva", "https://vcvpaiva.github.io/"], ["Logic forAll, blog de Valeria de Paiva", "https://logic-forall.blogspot.com/"], ["Terry Tao", "https://terrytao.wordpress.com/"], ["Math3ma", "https://www.math3ma.com/"], ["Bartosz Milewski", "https://bartoszmilewski.com/"], ["Ravi Vakil", "http://math.stanford.edu/~vakil/"], ["Emily Riehl", "http://www.math.jhu.edu/~eriehl/"], ["Logic Matters", "https://www.logicmatters.net/blogfront/"], ["Expository papers, Keith Conrad", "https://kconrad.math.uconn.edu/blurbs/"], ["Eduardo Ochs", "http://angg.twu.net/math-b.html"], ["Visual Algebra, Matt Macauley", "https://www.math.clemson.edu/~macaule/visualalgebra.html"], ["John Baez", "https://johncarlosbaez.wordpress.com/"]] },
   { sec: "Fóruns", txt: "Onde procuro respostas para dúvidas de matemática.", itens: [["Math StackExchange", "https://math.stackexchange.com/"], ["nLab", "https://ncatlab.org/nlab/show/HomePage"], ["The n-Category Café", "https://golem.ph.utexas.edu/category/"], ["#MathTwitter", "https://twitter.com/search?q=%23mathtwitter&src=typed_query&f=live"], ["MathOverflow", "https://mathoverflow.net/"]] },
   { sec: "Livros", txt: "Listas de livros de matemática montadas por comunidades e por amigos.", itens: [["Lista da comunidade no Goodreads", "https://www.goodreads.com/shelf/show/math"], ["Listas de geometria do Javier Alvarez", "https://www.amazon.com/gp/profile/amzn1.account.AGFU2LERVNSRI2OETJDC74D756BA?ref=idea_cp_gtp_vv_d"], ["Livros do Renan", "https://github.com/mezabarbarm"], ["Livros do Thiago", "https://sites.google.com/view/thiago-dasilva"]] },
   { sec: "Revistas", txt: "Revistas e sites de divulgação científica com boas reportagens sobre matemática.", itens: [["Quanta Magazine", "https://www.quantamagazine.org/category/mathematics-2/"], ["Nautilus", "http://nautil.us/"], ["Cantor's Paradise", "https://medium.com/cantors-paradise"], ["However, mathematics", "https://medium.com/however-mathematics"], ["Revista Piauí (vultos da ciência)", "http://piaui.folha.uol.com.br/"]] },
@@ -161,6 +162,7 @@ const ORIENTANDOS = [];
 // Projetos e grupos dos quais participo
 const PROJETOS = [
   { nome: "LEMMA", url: "https://lemmagrp.com/", txt: "Colaboro com Yuri Ximenes Lecca no LEMMA, um grupo de pesquisa, debate e colaboração em provas, tipos, lógica, matemática e programação. Participo com pesquisa e escrevendo textos de divulgação." },
+  { nome: "Quadrivium: a Curry–Howard Atlas", url: "https://vcvpaiva.github.io/quadrivium/", txt: "Participo do projeto Quadrivium, coordenado pela professora Valeria de Paiva: um atlas aberto da correspondência de Curry–Howard. Cada entrada toma uma lógica e registra suas quatro facetas (a lógica, a teoria de tipos, a álgebra e a categoria) e quão forte é a conexão entre cada par delas." },
   { nome: "Álgebra, Geometria e Topologia (CNPq)", url: "http://dgp.cnpq.br/dgp/espelhogrupo/8269290370363257", txt: "Grupo de pesquisa certificado no Diretório de Grupos do CNPq." },
   { nome: "ACERMAT (UTFPR)", url: "", txt: "Projeto de extensão de formação de professores e Recursos Educacionais Abertos. Escrevo roteiros e gravo videoaulas de Geometria Analítica para o canal da UTFPR no YouTube." },
 ];
@@ -189,6 +191,7 @@ const TRAJETORIA = [
 const DIARIO = {
   2026: [
     "Posse como professor adjunto na UTFPR Curitiba.",
+    "Participação no projeto Quadrivium (Curry–Howard Atlas), de Valeria de Paiva, e artigos com Yuri Ximenes Lecca no LEMMA.",
     "Professor substituto na UFPR (Resolução de Problemas; Introdução à Geometria Analítica e Álgebra Linear) e na UNESPAR Paranaguá (Desenho Geométrico, Geometria Analítica, Estatística e Fundamentos de Matemática).",
     "Orientação de 2 TCCs e supervisão de 7 estagiários na UNESPAR.",
     "Artigo “A P-theorem for Inverse Semigroupoids through Ordered Globalizations” aceito na Semigroup Forum.",
