@@ -113,6 +113,13 @@
   $("#indice").innerHTML = RECOMENDACOES.map((r) => `<a href="#recomendacoes" data-alvo="${slug(r.sec)}">${esc(r.sec)}</a>`).join("");
   $("#recs").innerHTML = RECOMENDACOES.map((r) => `<section class="rec" id="${slug(r.sec)}"><h2>${esc(r.sec)}</h2><ul>${r.itens.map(([n, u]) => `<li>${lk(n, u)}</li>`).join("")}</ul></section>`).join("");
   document.addEventListener("click", (e) => {
+    const ir = e.target.closest("[data-ir]");
+    if (ir) {
+      e.preventDefault();
+      location.hash = ir.getAttribute("href");
+      setTimeout(() => document.getElementById(ir.dataset.ir)?.scrollIntoView({ block: "start" }), 50);
+      return;
+    }
     if (!e.target.closest(".indice")) return;
     const a = e.target.closest("a");
     if (!a) return;

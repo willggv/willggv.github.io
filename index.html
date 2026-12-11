@@ -20,7 +20,6 @@
       <a href="#trabalhos">Trabalhos</a>
       <a href="#aulas">Aulas</a>
       <a href="#orientacao">Orientação</a>
-      <a href="#trajetoria">Trajetória</a>
       <a href="#recomendacoes">Recomendações</a>
       <a class="en" href="#en" lang="en">English</a>
     </nav>
@@ -68,6 +67,15 @@
       </aside>
     </div>
 
+    <div class="band">
+      <h2>Minha trajetória</h2>
+      <div class="niveis atalhos-traj">
+        <a class="cartao" href="#trajetoria" data-ir="t-linha"><strong>Linha do tempo</strong><span>Da graduação na UFSC, em 2008, até a UTFPR, em 2026.</span></a>
+        <a class="cartao" href="#trajetoria" data-ir="t-diario"><strong>Diário de atividades anuais</strong><span>O que fiz a cada ano, do ponto de vista profissional.</span></a>
+        <a class="cartao" href="#trajetoria" data-ir="t-futuros"><strong>Projetos futuros</strong><span>Para onde vão minha pesquisa, meu ensino e a extensão.</span></a>
+      </div>
+    </div>
+
     <div class="band recentes">
       <h2>Recentes</h2>
       <ul class="lista" id="recentes"></ul>
@@ -105,6 +113,10 @@
   <section id="v-trabalhos" class="view" hidden>
     <div class="faixa"><h1>Trabalhos</h1></div>
     <div class="band">
+    <div class="texto intro">
+      <p>Aqui reúno o que produzi ao longo da minha trajetória: artigos, livros, trabalhos de conclusão, relatórios de pós-doutorado, bancas, minicursos, seminários e palestras. Sempre que possível, cada item traz os slides, as notas de aula, os vídeos e o link do evento.</p>
+      <p>Use os filtros abaixo para ver só um tipo de trabalho, ou escolha “Com slides, notas ou vídeos” para ir direto ao material que você pode baixar ou assistir. A busca no topo da página também procura aqui.</p>
+    </div>
     <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo"></div>
     <div id="trab"></div>
     <p class="nota">Programas e modelos que uso nas palestras estão em <a href="#aulas">Aulas</a>, na parte “Programa e template”.</p>
@@ -115,9 +127,17 @@
   <section id="v-aulas" class="view" hidden>
     <div class="faixa"><h1>Aulas</h1></div>
     <div class="band">
+    <article class="texto" id="a-filosofia">
+      <p>Aqui você encontrará mais detalhes sobre minha filosofia de aulas, cursos presentes e passados.</p>
+      <p>Atuar no ensino -- a nível de Graduação e, futuramente na, Pós-Graduação -- é uma das minhas atividades ao longo de cada semestre letivo. Aliada a esta tarefa desenvolvo pesquisa. Também colaboro com divulgação de ciência e planejamento de eventos da minha área e afins.</p>
+      <p>Ensinar é uma atividade que considero fundamental e a qual tenho muito carinho em desenvolver. O meu compromisso é de retornar parte do conhecimento que adquiri ao longo de minha formação e colaborar na formação de futuros matemáticos e outros profissionais que façam uso de matemática. Em particular, no universo da matemática, incentivar novos pesquisadores e professores. Dedico-me a tornar o conteúdo o mais convidativo possível e (tentar) cativar o máximo de estudantes.</p>
+      <p>Eu me comprometo a fazer o meu melhor preparando as aulas e o semestre com antecedência. Também prezo para que as aulas aconteçam em um ambiente de respeito e harmonia. Destaco ainda o seguintes pontos que levo em consideração no desenvolvimento dos cursos: motivação dos conceitos a serem estudados; muito exemplos computacionais e teóricos; uma boa didática (i.e. a organização no quadro, clareza na explicação, discussão de diversos exemplos e letra legível); escolha de uma material de referência claro e adequado ao nível do curso e também indicação de materiais complementares (livros, notas de aula ou vídeos); estimular a participação dos estudantes, legitimando suas perguntas, dúvidas, comentários e sugestões; correlação com outras áreas da matemática.</p>
+      <p>Uma vez que o meu comprometimento é grande, espero que os estudantes se comportem de forma semelhante. Ou seja, compareçam ativamente às aulas, pratiquem os problemas e exercícios propostos, interajam entre si e com os monitores e que busquem sempre esclarecer as dúvidas.</p>
+      <p>Por fim, o momento das provas não deve ser temido. Ele é apenas uma formalização dos trâmites burocráticos inerentes ao ensino. As provas serão sempre baseadas nas listas de exercícios e no material de sala de aula. Usualmente as provas serão formadas por quatro questões com dois, ou três, itens cada. Um exemplo, com mais detalhes, é o seguinte: uma questão similar a algum exercício da lista; outro exercício seria um exemplo tratado em sala; um exercício teórico e de demonstração; um exercício "inédito".</p>
+      <p class="nota">(Esses preceitos foram inspirados na exposição do professor <a href="https://sites.google.com/view/cristian-ortiz/teaching">Cristian Ortiz</a>.)</p>
+    </article>
     <nav class="indice" aria-label="Partes da página">
       <a href="#aulas" data-alvo="a-notas">Notas de aula e vídeos</a>
-      <a href="#aulas" data-alvo="a-filosofia">Minha filosofia de aulas</a>
       <a href="#aulas" data-alvo="a-ferramentas">Programa e template</a>
     </nav>
     <h2 class="sec" id="a-notas">Lista para acesso rápido das notas de aula utilizadas</h2>
@@ -127,16 +147,6 @@
       <tbody id="aulas-lista"></tbody>
     </table>
 
-    <article class="texto" id="a-filosofia">
-      <h2 class="sec">Minha filosofia de aulas</h2>
-      <p>Aqui você encontrará mais detalhes sobre minha filosofia de aulas, cursos presentes e passados.</p>
-      <p>Atuar no ensino -- a nível de Graduação e, futuramente na, Pós-Graduação -- é uma das minhas atividades ao longo de cada semestre letivo. Aliada a esta tarefa desenvolvo pesquisa. Também colaboro com divulgação de ciência e planejamento de eventos da minha área e afins.</p>
-      <p>Ensinar é uma atividade que considero fundamental e a qual tenho muito carinho em desenvolver. O meu compromisso é de retornar parte do conhecimento que adquiri ao longo de minha formação e colaborar na formação de futuros matemáticos e outros profissionais que façam uso de matemática. Em particular, no universo da matemática, incentivar novos pesquisadores e professores. Dedico-me a tornar o conteúdo o mais convidativo possível e (tentar) cativar o máximo de estudantes.</p>
-      <p>Eu me comprometo a fazer o meu melhor preparando as aulas e o semestre com antecedência. Também prezo para que as aulas aconteçam em um ambiente de respeito e harmonia. Destaco ainda o seguintes pontos que levo em consideração no desenvolvimento dos cursos: motivação dos conceitos a serem estudados; muito exemplos computacionais e teóricos; uma boa didática (i.e. a organização no quadro, clareza na explicação, discussão de diversos exemplos e letra legível); escolha de uma material de referência claro e adequado ao nível do curso e também indicação de materiais complementares (livros, notas de aula ou vídeos); estimular a participação dos estudantes, legitimando suas perguntas, dúvidas, comentários e sugestões; correlação com outras áreas da matemática.</p>
-      <p>Uma vez que o meu comprometimento é grande, espero que os estudantes se comportem de forma semelhante. Ou seja, compareçam ativamente às aulas, pratiquem os problemas e exercícios propostos, interajam entre si e com os monitores e que busquem sempre esclarecer as dúvidas.</p>
-      <p>Por fim, o momento das provas não deve ser temido. Ele é apenas uma formalização dos trâmites burocráticos inerentes ao ensino. As provas serão sempre baseadas nas listas de exercícios e no material de sala de aula. Usualmente as provas serão formadas por quatro questões com dois, ou três, itens cada. Um exemplo, com mais detalhes, é o seguinte: uma questão similar a algum exercício da lista; outro exercício seria um exemplo tratado em sala; um exercício teórico e de demonstração; um exercício "inédito".</p>
-      <p class="nota">(Esses preceitos foram inspirados na exposição do professor <a href="https://sites.google.com/view/cristian-ortiz/teaching">Cristian Ortiz</a>.)</p>
-    </article>
 
     <h2 class="sec" id="a-ferramentas">Programa e template para as aulas e palestras</h2>
     <ul class="ferr" id="ferr"></ul>
@@ -252,7 +262,10 @@
   <section id="v-recomendacoes" class="view" hidden>
     <div class="faixa"><h1>Recomendações</h1></div>
     <div class="band">
-    <p class="nota">Profissionais que admiro, blogs, revistas e outros produtos/mídias que consumo.</p>
+    <div class="texto intro">
+      <p>Profissionais que admiro, blogs, revistas e outros produtos/mídias que consumo.</p>
+      <p>A lista começa pela matemática: sites, fóruns, livros, revistas, podcasts e canais que me ajudaram a estudar e ainda me inspiram. Depois vêm textos sobre o meio acadêmico, modelos de LaTeX e dicas de escrita e carreira. No fim, ficam coisas de fora da matemática, como quadrinhos, arte e algumas receitas, porque a vida não é só demonstração.</p>
+    </div>
     <nav class="indice scroll" id="indice" aria-label="Seções de recomendações"></nav>
     <div class="recs" id="recs"></div>
     </div>

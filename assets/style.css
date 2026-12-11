@@ -149,3 +149,10 @@ td .lks{margin:0}
 .contato .grande{font-size:clamp(20px,2.6vw,28px);font-weight:700;overflow-wrap:anywhere;text-decoration:none}
 .contato .grande:hover{text-decoration:underline}
 .copiar{font:inherit;font-size:15px;min-height:44px;padding:6px 16px;border-radius:22px;border:1px solid var(--ink);background:var(--ink);color:#111;cursor:pointer}
+
+.intro{max-width:78ch;margin-bottom:18px}
+.atalhos-traj .cartao{display:grid;gap:6px;text-decoration:none;transition:border-color .2s}
+.atalhos-traj .cartao:hover{border-color:var(--ink)}
+.atalhos-traj strong{font-size:20px}
+.atalhos-traj span{color:var(--mute);font-size:16px}
+.atalhos-traj strong::after{content:" →"}
