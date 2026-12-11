@@ -210,3 +210,23 @@ details.grupo>summary:hover h2,details.rec>summary:hover h2{text-decoration:unde
 .pessoa .nome a{text-decoration:none}
 .pessoa .nome a:hover{text-decoration:underline}
 .pessoa .inst{color:var(--mute);font-size:15px}
+
+/* mapas */
+.mapas-botoes{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 16px}
+.lugares{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:10px}
+@media(max-width:860px){.lugares{grid-template-columns:1fr}}
+.mapa-br svg{width:100%;height:auto;display:block}
+.mapa-br .uf path{fill:rgba(255,255,255,.07);stroke:rgba(255,255,255,.35);stroke-width:1.2;stroke-linejoin:round}
+.mapa-br .uf path:hover{fill:rgba(255,255,255,.12)}
+.mapa-br .pt{cursor:pointer;outline:none}
+.mapa-br .pt circle{fill:rgba(244,244,240,.75);stroke:#111;stroke-width:2;transition:fill .15s}
+.mapa-br .pt.on circle,.mapa-br .pt:hover circle,.mapa-br .pt:focus circle{fill:#fff;stroke:#f4f4f0;stroke-width:3}
+.lugares-lista{list-style:none;margin:0;padding:0}
+.lugares-lista>li{border-bottom:1px solid var(--linha);padding:8px 6px;border-radius:4px}
+.lugares-lista>li.on{background:rgba(255,255,255,.06)}
+.lugares-lista summary{cursor:pointer}
+.lugares-lista summary small{color:var(--mute);margin-left:4px}
+.lugares-lista .uf-s{color:var(--mute);font-size:14px}
+.lugares-lista ul{list-style:none;margin:6px 0 4px;padding:0}
+.lugares-lista ul li{font-size:15px;padding:3px 0}
+.lugares-lista .ano{color:var(--mute);margin-right:6px}

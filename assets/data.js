@@ -267,6 +267,19 @@ const RESUMOS_RASCUNHO = {
   "From the Bernoulli partial shift to Kpar(G)": "Do shift parcial de Bernoulli à álgebra parcial de grupo Kpar(G)."
 };
 
+// Mapa "Por onde passei": regex procura no campo "onde" dos trabalhos; extra = o que mais fiz ali.
+const LUGARES = [
+  { cidade: "Curitiba", uf: "PR", lat: -25.43, lon: -49.27, chave: /UFPR|UTFPR|PPGM|Curitiba|PET/, extra: "Doutorado e pós-doutorados na UFPR; professor na UFPR e na UTFPR." },
+  { cidade: "Florianópolis", uf: "SC", lat: -27.60, lon: -48.55, chave: /UFSC/, extra: "Bacharelado e mestrado na UFSC; professor substituto." },
+  { cidade: "Paranaguá", uf: "PR", lat: -25.52, lon: -48.51, chave: /UNESPAR/, extra: "Professor substituto na UNESPAR." },
+  { cidade: "São Paulo", uf: "SP", lat: -23.56, lon: -46.73, chave: /USP(?!.*Carlos)|IME-SP/, extra: "" },
+  { cidade: "São Carlos", uf: "SP", lat: -22.01, lon: -47.89, chave: /São Carlos/, extra: "" },
+  { cidade: "Belo Horizonte", uf: "MG", lat: -19.87, lon: -43.96, chave: /UFMG/, extra: "" },
+  { cidade: "Juiz de Fora", uf: "MG", lat: -21.76, lon: -43.35, chave: /UFJF/, extra: "" },
+  { cidade: "Porto Alegre", uf: "RS", lat: -30.03, lon: -51.22, chave: /UFRGS/, extra: "" },
+];
+const LUGARES_FORA = [["Cidade do México", /México/]];
+
 // Trabalhos › Projetos
 const QUADRIVIUM = [
   "A correspondência de Curry–Howard diz que provas são programas e proposições são tipos; a parte de Lawvere e Lambek acrescenta que ambos são morfismos e objetos de uma categoria adequada. Para a lógica intuicionista esse quadro é completo, e para a lógica linear é bem desenvolvido, mas para a maioria das lógicas ninguém registrou quais partes dele valem.",

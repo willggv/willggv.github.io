@@ -42,7 +42,7 @@
   $("#recentes").innerHTML = datados.sort((a, b) => b.ano - a.ano).slice(0, 5).map((t) => itemTrab(t, true)).join("");
 
   // Projetos (Pesquisa): os de colaboração ficam em Trabalhos › Projetos
-  const PROJ_TRAB = ["LEMMA", "Quadrivium"];
+  const PROJ_TRAB = ["LEMMA", "Quadrivium", "ACERMAT"];
   $("#projetos").innerHTML = PROJETOS.filter((p) => !PROJ_TRAB.some((n) => p.nome.startsWith(n))).map((p) => `<article class="cartao"><h2>${lk(p.nome, p.url)}</h2><p>${esc(p.txt)}</p></article>`).join("");
 
   // Trajetória
@@ -95,6 +95,8 @@
 
   // Mapas interativos (hospedados no GitHub Pages)
   const MAPAS = [["Mapa I", "mapa/"], ["Mapa II", "https://willggv.github.io/willggv9.github.io/"]];
+  const REPOS = [["Repositório do Mapa I", "https://github.com/willggv/willggv.github.io/tree/main/mapa"], ["Repositório do Mapa II", "https://github.com/willggv/willggv9.github.io"]];
+  $("#mapas-botoes").innerHTML = MAPAS.map(([n, u]) => `<a class="btn forte" href="${esc(u)}" target="_blank" rel="noopener">Abrir ${esc(n)} ↗</a>`).join("") + REPOS.map(([n, u]) => `<a class="btn" href="${esc(u)}">${esc(n)}</a>`).join("");
   $("#mapas").innerHTML = MAPAS.map(([n, u]) => `<figure class="mapa"><iframe src="${esc(u)}" title="${esc(n)}: panorama de pesquisa" loading="lazy"></iframe><figcaption>${esc(n)} · <a href="${esc(u)}">abrir em tela cheia</a></figcaption></figure>`).join("");
   $("#ferr").innerHTML = FERRAMENTAS.map(([n, u, d]) => `<li>${lk(n, u)} <span>${esc(d)}</span></li>`).join("");
 
@@ -134,12 +136,39 @@
   const yuri = TRABALHOS.filter((t) => t.tipo === "artigo" && /Yuri/.test(t.com));
   const quad = PROJETOS.find((p) => p.nome.startsWith("Quadrivium"));
   const lemma = PROJETOS.find((p) => p.nome === "LEMMA");
+  const acermat = PROJETOS.find((p) => p.nome.startsWith("ACERMAT"));
+
+  // Mapa do Brasil: por onde passei
+  {
+    const X = (lon) => (lon + 74) * BRASIL.k * BRASIL.s, Y = (lat) => (5.5 - lat) * BRASIL.s;
+    const fala = TRABALHOS.filter((t) => ["palestra", "minicurso", "seminario"].includes(t.tipo));
+    const L = LUGARES.map((l) => ({ ...l, itens: fala.filter((t) => l.chave.test(t.onde)) }));
+    const raio = (n) => 7 + Math.sqrt(n) * 4;
+    const pts = L.map((l, k) => `<g class="pt" data-k="${k}" tabindex="0" role="button" aria-label="${esc(l.cidade)}"><circle cx="${X(l.lon).toFixed(1)}" cy="${Y(l.lat).toFixed(1)}" r="${raio(l.itens.length).toFixed(1)}"/><title>${esc(l.cidade)} · ${l.itens.length} palestra(s) e minicurso(s)</title></g>`).join("");
+    $("#mapa-br").innerHTML = `<svg viewBox="0 0 ${BRASIL.w} ${BRASIL.h}" role="img" aria-label="Mapa do Brasil com as cidades onde estive"><g class="uf">${BRASIL.estados.map(([u, d]) => `<path d="${d}"><title>${u}</title></path>`).join("")}</g>${pts}</svg>`;
+    const fora = LUGARES_FORA.map(([c, re]) => [c, fala.filter((t) => re.test(t.onde))]).filter(([, l]) => l.length);
+    $("#lugares-lista").innerHTML = L.map((l, k) => `<li data-k="${k}"><details><summary><strong>${esc(l.cidade)}</strong> <span class="uf-s">${l.uf}</span> <small>${l.itens.length}</small></summary>${l.extra ? `<p class="nota">${esc(l.extra)}</p>` : ""}<ul>${l.itens.sort((a, b) => b.ano - a.ano).map((t) => `<li><span class="ano">${t.ano}</span> ${esc(t.titulo)} <span class="nota">· ${esc(t.onde)}</span></li>`).join("")}</ul></details></li>`).join("")
+      + fora.map(([c, l]) => `<li><details><summary><strong>${esc(c)}</strong> <span class="uf-s">fora do Brasil</span> <small>${l.length}</small></summary><ul>${l.map((t) => `<li><span class="ano">${t.ano}</span> ${esc(t.titulo)} <span class="nota">· ${esc(t.onde)}</span></li>`).join("")}</ul></details></li>`).join("");
+    const abre = (k) => {
+      document.querySelectorAll("#lugares-lista > li").forEach((li) => { const on = li.dataset.k === String(k); li.classList.toggle("on", on); if (on) li.querySelector("details").open = true; });
+      document.querySelectorAll("#mapa-br .pt").forEach((g) => g.classList.toggle("on", g.dataset.k === String(k)));
+    };
+    $("#mapa-br").addEventListener("click", (e) => { const g = e.target.closest(".pt"); if (g) abre(g.dataset.k); });
+    $("#mapa-br").addEventListener("mouseover", (e) => { const g = e.target.closest(".pt"); if (g) document.querySelectorAll("#mapa-br .pt").forEach((x) => x.classList.toggle("on", x === g)); });
+    $("#mapa-br").addEventListener("keydown", (e) => { const g = e.target.closest(".pt"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); abre(g.dataset.k); } });
+    $("#lugares-lista").addEventListener("mouseover", (e) => { const li = e.target.closest("#lugares-lista > li"); if (li && li.dataset.k) document.querySelectorAll("#mapa-br .pt").forEach((x) => x.classList.toggle("on", x.dataset.k === li.dataset.k)); });
+  }
   $("#proj-trab").innerHTML = `
     <article class="projeto">
       <h2><a href="${esc(quad.url)}">Quadrivium: a Curry–Howard Atlas</a></h2>
       <p class="meta">Projeto de Valeria de Paiva (Topos Institute) · atlas aberto, licença CC BY 4.0</p>
       ${QUADRIVIUM.map((p) => `<p>${esc(p)}</p>`).join("")}
       <p class="lks"><a href="${esc(quad.url)}">Site do atlas</a><a href="https://vcvpaiva.github.io/">Valeria de Paiva</a><a href="https://logic-forall.blogspot.com/">Logic forAll</a></p>
+    </article>
+    <article class="projeto">
+      <h2>ACERMAT</h2>
+      <p class="meta">UTFPR · projeto de extensão</p>
+      <p>${esc(acermat.txt)}</p>
     </article>
     <article class="projeto">
       <h2><a href="${esc(lemma.url)}">LEMMA</a></h2>
