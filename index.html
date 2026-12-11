@@ -92,18 +92,17 @@
   <section id="v-pesquisa" class="view" hidden>
     <div class="faixa"><h1>Pesquisa</h1></div>
     <div class="band">
-    <div class="grid2">
+    <div>
       <article class="texto">
         <p>O conceito abstrato de grupos e o papel que as ações de grupo desempenham são estudos, hoje em dia, bem estabelecidos e com aplicações em vários campos da matemática. Pensando em ações como funções, podemos relaxar algumas de suas exigências de definição e assim somos levados a uma generalização de tal teoria. Temos assim, com mais alguns ajustes, as ações parciais.</p>
         <p>A teoria das ações parciais foi desenvolvida por Ruy Exel no universo das álgebras de operadores e C*-álgebras na década de 1990. Alguns anos após, com o auxílio de Mikhailo Dokuchaev, uma versão mais algébrica foi estabelecida. Desde então grupos de algebristas em todo o país tem feito avanços, descobertas e muita pesquisa tem sido feita neste sentido.</p>
         <p>Ações parciais de grupo formam um campo teórico (em teoria de representações, álgebra de operadores e afins) que engloba as ações de grupo usuais. Assim como estas, ações parciais induzem a definição de uma álgebra de grupo, aqui chamada de álgebra parcial de grupo.</p>
         <p>Um dos meus interesses é (re)interpretar as estruturas álgebricas envolvidas na definição de tal álgebra parcial do ponto de vista categórico. Em particular, com o auxílio de categorias que permitem traduzir a ideia de bijeções parciais (intimamente ligadas com a teoria de ações parciais) -- as chamadas categorias inversas. Também pesquiso versões 2/bi-categóricas deste estudo.</p>
       </article>
-      <aside class="cartao">
-        <h2>Colaboradores</h2>
-        <ul class="colab" id="colab"></ul>
-      </aside>
     </div>
+
+    <h2 class="sec" id="p-colab">Colaboradores</h2>
+    <ul class="pessoas" id="colab"></ul>
 
     <h2 class="sec" id="p-artigos">Artigos publicados e em publicação</h2>
     <ul class="lista artigos" id="pesq-artigos"></ul>
@@ -125,9 +124,18 @@
       <p>Aqui reúno o que produzi ao longo da minha trajetória: artigos, livros, trabalhos de conclusão, relatórios de pós-doutorado, bancas, minicursos, seminários e palestras. Sempre que possível, cada item traz os slides, as notas de aula, os vídeos e o link do evento.</p>
       <p>Use os filtros abaixo para ver só um tipo de trabalho, ou escolha “Com slides, notas ou vídeos” para ir direto ao material que você pode baixar ou assistir. A busca no topo da página também procura aqui.</p>
     </div>
+    <div class="guias" role="tablist" aria-label="Partes de Trabalhos">
+      <button type="button" role="tab" id="guia-prod" aria-selected="true" aria-controls="painel-prod">Produção acadêmica</button>
+      <button type="button" role="tab" id="guia-proj" aria-selected="false" aria-controls="painel-proj">Projetos</button>
+    </div>
+    <div id="painel-prod" role="tabpanel" aria-labelledby="guia-prod">
     <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo"></div>
     <div id="trab"></div>
     <p class="nota">Programas e modelos que uso nas palestras estão em <a href="#aulas">Aulas</a>, na parte “Programa e template”.</p>
+    </div>
+    <div id="painel-proj" role="tabpanel" aria-labelledby="guia-proj" hidden>
+      <div id="proj-trab"></div>
+    </div>
     </div>
   </section>
 
@@ -285,6 +293,7 @@
 </footer>
 
 <script src="assets/data.js"></script>
+<script src="assets/textos.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

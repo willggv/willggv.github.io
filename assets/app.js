@@ -29,8 +29,9 @@
   const datados = TRABALHOS.filter((t) => t.ano && ["artigo", "palestra", "minicurso"].includes(t.tipo));
   $("#recentes").innerHTML = datados.sort((a, b) => b.ano - a.ano).slice(0, 5).map((t) => itemTrab(t, true)).join("");
 
-  // Projetos (Pesquisa)
-  $("#projetos").innerHTML = PROJETOS.map((p) => `<article class="cartao"><h2>${lk(p.nome, p.url)}</h2><p>${esc(p.txt)}</p></article>`).join("");
+  // Projetos (Pesquisa): os de colaboração ficam em Trabalhos › Projetos
+  const PROJ_TRAB = ["LEMMA", "Quadrivium"];
+  $("#projetos").innerHTML = PROJETOS.filter((p) => !PROJ_TRAB.some((n) => p.nome.startsWith(n))).map((p) => `<article class="cartao"><h2>${lk(p.nome, p.url)}</h2><p>${esc(p.txt)}</p></article>`).join("");
 
   // Trajetória
   $("#linha").innerHTML = TRAJETORIA.map(([a, t]) => `<li><span class="ano">${esc(a)}</span><p>${esc(t)}</p></li>`).join("");
@@ -73,7 +74,13 @@
   const arts = TRABALHOS.filter((t) => t.tipo === "artigo");
   const blocoArt = (tit, l) => `<li class="subt"><h3>${tit} <small>${l.length}</small></h3></li>` + l.map((t) => itemTrab(t, false, true)).join("");
   $("#pesq-artigos").innerHTML = blocoArt("Publicados, aceitos e preprints", arts.filter((t) => t.ano)) + blocoArt("Em preparação", arts.filter((t) => !t.ano));
-  $("#colab").innerHTML = [...COLABORADORES].sort((x, y) => x[0].localeCompare(y[0], "pt")).map(([n, i, u]) => `<li>${lk(n, u)}<span>${esc(i)}</span></li>`).join("");
+  const iniciais = (n) => n.split(/\s+/).filter((p) => /^[A-ZÀ-Ú]/.test(p)).map((p) => p[0]).filter((_, k, a) => k === 0 || k === a.length - 1).join("");
+  const tom = (n) => [...n].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+  $("#colab").innerHTML = [...COLABORADORES].sort((x, y) => x[0].localeCompare(y[0], "pt")).map(([n, i, u, f]) => {
+    const av = f ? `<img src="${esc(f)}" alt="" loading="lazy">` : `<span class="ini" style="--h:${tom(n)}">${esc(iniciais(n))}</span>`;
+    const nome = u ? `<a href="${esc(u)}">${esc(n)}</a>` : esc(n);
+    return `<li class="pessoa"><div class="av">${av}</div><div><p class="nome">${nome}</p><p class="inst">${esc(i)}</p></div></li>`;
+  }).join("");
 
   // Mapas interativos (hospedados no GitHub Pages)
   const MAPAS = [["Mapa I", "mapa/"], ["Mapa II", "https://willggv.github.io/willggv9.github.io/"]];
@@ -111,6 +118,38 @@
   });
   desenhaTrab();
   desenhaDiario();
+
+  // Trabalhos › Projetos
+  const yuri = TRABALHOS.filter((t) => t.tipo === "artigo" && /Yuri/.test(t.com));
+  const quad = PROJETOS.find((p) => p.nome.startsWith("Quadrivium"));
+  const lemma = PROJETOS.find((p) => p.nome === "LEMMA");
+  $("#proj-trab").innerHTML = `
+    <article class="projeto">
+      <h2><a href="${esc(quad.url)}">Quadrivium: a Curry–Howard Atlas</a></h2>
+      <p class="meta">Projeto de Valeria de Paiva (Topos Institute) · atlas aberto, licença CC BY 4.0</p>
+      ${QUADRIVIUM.map((p) => `<p>${esc(p)}</p>`).join("")}
+      <p class="lks"><a href="${esc(quad.url)}">Site do atlas</a><a href="https://vcvpaiva.github.io/">Valeria de Paiva</a><a href="https://logic-forall.blogspot.com/">Logic forAll</a></p>
+    </article>
+    <article class="projeto">
+      <h2><a href="${esc(lemma.url)}">LEMMA</a></h2>
+      <p class="meta">Com Yuri Ximenes Lecca · pesquisa e divulgação</p>
+      ${LEMMA_TXT.map((p) => `<p>${esc(p)}</p>`).join("")}
+      <h3>Artigos com o Yuri <small>${yuri.length}</small></h3>
+      <ul class="lista">${yuri.map((t) => itemTrab(t, false, false)).join("")}</ul>
+      <h3>Textos de divulgação <small>${TEXTOS.length}</small></h3>
+      <div class="textos">${TEXTOS.map((t) => `<details class="txt"><summary><span class="serie">${esc(t.serie)}</span> ${esc(t.titulo)}</summary><div class="corpo">${t.html}</div></details>`).join("")}</div>
+    </article>`;
+  const guia = (qual) => {
+    const proj = qual === "proj";
+    $("#guia-prod").setAttribute("aria-selected", !proj);
+    $("#guia-proj").setAttribute("aria-selected", proj);
+    $("#painel-prod").hidden = proj;
+    $("#painel-proj").hidden = !proj;
+  };
+  $("#guia-prod").addEventListener("click", () => guia("prod"));
+  $("#guia-proj").addEventListener("click", () => guia("proj"));
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-filtro]")) guia("prod"); });
+  if (location.hash === "#projetos") { guia("proj"); history.replaceState(null, "", "#trabalhos"); }
 
   // Aulas
   $("#aulas-lista").innerHTML = AULAS.map((a) => {
@@ -171,6 +210,7 @@
   }
   const rota = () => {
     const h = location.hash.slice(1);
+    if (h === "projetos") { location.hash = "#trabalhos"; guia("proj"); return; }
     const v = VIEWS.includes(h) ? h : "inicio";
     if (q.value) { q.value = ""; }
     mostra(v);

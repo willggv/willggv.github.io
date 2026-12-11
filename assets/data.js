@@ -265,3 +265,12 @@ const RESUMOS_RASCUNHO = {
   "From the Bernoulli partial shift to Kpar(G) and Kglob(G)": "Do shift parcial de Bernoulli às álgebras Kpar(G) e Kglob(G), e a relação entre elas.",
   "From the Bernoulli partial shift to Kpar(G)": "Do shift parcial de Bernoulli à álgebra parcial de grupo Kpar(G)."
 };
+
+// Trabalhos › Projetos
+const QUADRIVIUM = [
+  "A correspondência de Curry–Howard diz que provas são programas e proposições são tipos; a parte de Lawvere e Lambek acrescenta que ambos são morfismos e objetos de uma categoria adequada. Para a lógica intuicionista esse quadro é completo, e para a lógica linear é bem desenvolvido, mas para a maioria das lógicas ninguém registrou quais partes dele valem.",
+  "O Quadrivium é um atlas desses casos. Cada entrada toma uma lógica e registra suas quatro facetas, a lógica, a teoria de tipos, a álgebra e a categoria, junto com a força da conexão entre cada par delas (isomorfismo, equivalência, algebrizável, parcial, em aberto…). O atlas se liga à Encyclopedia of Proof Systems e ao banco de dados Categories, Algebras and Logics, e as notas de laboratório desenvolvem as questões mais difíceis que as entradas levantam.",
+];
+const LEMMA_TXT = [
+  "O LEMMA é um grupo de pesquisa, debate e colaboração em provas, tipos, lógica, matemática e programação, com uma comunidade aberta no Discord. Colaboro com Yuri Ximenes Lecca em artigos de pesquisa e escrevo textos de divulgação sobre o fazer científico: carreira, escrita, leitura, palestras, filosofia e história da matemática.",
+];
