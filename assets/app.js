@@ -18,6 +18,12 @@
     const g = l.filter((t) => statusDe(t) === k);
     return g.length ? `<li class="subt"><h3>${tit} <small>${g.length}</small></h3></li>` + g.map((t) => itemTrab(t, false, abrir)).join("") : "";
   }).join("");
+  const NIVEIS = [["ic", "Iniciação científica"], ["tcc", "Trabalhos de conclusão de curso"], ["mestrado", "Mestrado"]];
+  const nivelDe = (t) => (/inicia/i.test(t.titulo + t.onde) ? "ic" : /mestrado/i.test(t.onde) ? "mestrado" : "tcc");
+  const blocosBanca = (l) => NIVEIS.map(([k, tit]) => {
+    const g = l.filter((t) => nivelDe(t) === k);
+    return g.length ? `<li class="subt"><h3>${tit} <small>${g.length}</small></h3></li>` + g.map((t) => itemTrab(t, false)).join("") : "";
+  }).join("");
   const resumoDe = (t) => t.resumo || (typeof RESUMOS !== "undefined" && t.tipo !== "artigo" ? RESUMOS[t.titulo] : "");
   const itemTrab = (t, comTag, abrir) => `<li class="item">
       <span class="ano">${t.ano ?? "—"}</span>
@@ -105,7 +111,7 @@
       const lst = TRABALHOS.filter((t) => t.tipo === k && (filtro !== "material" || temMaterial(t))).sort((a, b) => (b.ano ?? 0) - (a.ano ?? 0));
       if (!lst.length) return "";
       const aberto = tipos.length === 1 || k === "artigo" || lst.length <= 6;
-      return `<details class="grupo" id="g-${k}"${aberto ? " open" : ""}><summary><h2>${TIPOS[k]} <small>${lst.length}</small></h2></summary><ul class="lista">${k === "artigo" ? blocosArt(lst, true) : lst.map((t) => itemTrab(t, false)).join("")}</ul></details>`;
+      return `<details class="grupo" id="g-${k}"${aberto ? " open" : ""}><summary><h2>${TIPOS[k]} <small>${lst.length}</small></h2></summary><ul class="lista">${k === "artigo" ? blocosArt(lst, true) : k === "banca" ? blocosBanca(lst) : lst.map((t) => itemTrab(t, false)).join("")}</ul></details>`;
     }).join("");
   };
   const filtra = (f) => {
