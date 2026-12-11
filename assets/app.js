@@ -201,7 +201,7 @@
   // Aulas
   $("#aulas-lista").innerHTML = [...AULAS].sort((x, y) => x.nome.localeCompare(y.nome, "pt")).map((a) => {
     const m = [["Site interativo", a.site], ["Notas de aula", a.notas], ["Vídeos", a.videos], a.extra || ["", ""]].filter(([, u]) => u);
-    return `<tr><td data-l="Disciplina">${esc(a.nome)}</td><td data-l="Quando">${esc(a.vezes)}</td><td data-l="Material">${m.length ? `<div class="lks">${m.map(([r, u]) => lk(r, u)).join("")}</div>` : ""}</td></tr>`;
+    return `<tr><td data-l="Disciplina">${esc(a.nome)}</td><td data-l="Onde">${esc(a.vezes)}</td><td data-l="Material">${m.length ? `<div class="lks">${m.map(([r, u]) => lk(r, u)).join("")}</div>` : ""}${a.materiais ? `<details class="mat"><summary>Materiais (${a.materiais.length})</summary><ul>${a.materiais.map(([r, u]) => `<li>${lk(r, u)}</li>`).join("")}</ul></details>` : ""}</td></tr>`;
   }).join("");
 
   // Recomendações

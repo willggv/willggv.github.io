@@ -251,3 +251,7 @@ details.grupo>summary:hover h2,details.rec>summary:hover h2{text-decoration:unde
 .txt-proj{margin:4px 0 8px;font-size:16px}
 .sub-proj{margin:8px 0}
 .sub-proj .lista{margin-top:6px}
+.aulas .mat,details.mat{margin-top:6px}
+details.mat summary{cursor:pointer;color:var(--mute);font-size:15px}
+details.mat ul{margin:6px 0 0;padding-left:18px}
+details.mat li{margin:2px 0}

@@ -32,6 +32,7 @@ const COLABORADORES = [
   ["Grasiela Martini", "UFRGS", "https://www.researchgate.net/profile/Grasiela-Martini", "assets/fotos/colab/grasiela.jpg"],
   ["Leonardo Duarte Silva", "UFRGS", "https://orcid.org/0000-0002-7007-6532", "assets/fotos/colab/leonardo.jpg"],
   ["Javier Méndez", "FURG", "https://www.researchgate.net/profile/Javier-Mendez-Alfonso", "assets/fotos/colab/javier.jpg"],
+  ["Mayck Moreira", "", "", "assets/fotos/colab/mayck.jpg"],
   ["Paolo Saracco", "Università di Torino", "https://paolo.saracco.web.ulb.be", "assets/fotos/colab/paolo.jpg"],
   ["Rafael Haag Petasny", "UFRGS", "", "assets/fotos/colab/rafael.jpg"],
   ["William Hautekiet", "ULB, Bélgica", "https://arxiv.org/search/?searchtype=author&query=Hautekiet%2C+W", "assets/fotos/colab/william.jpg"],
@@ -124,15 +125,17 @@ const TRABALHOS = [
 // Aulas agrupadas por disciplina: o material (notas, vídeos) aparece uma vez só,
 // com a lista de vezes em que a disciplina foi dada.
 const AULAS = [
-  { nome: "Cálculo 1", vezes: "UTFPR 2025, 2024 · UFPR 2022 (1A, para Matemática; e híbrida)", notas: "https://drive.google.com/drive/folders/1btTQUHrEyT6AfGAyHeFo9QpvCJHahK-E?usp=share_link", videos: "https://youtube.com/playlist?list=PL05Ty2HWAoJYlEC_LoID6dqXIpsrsjsXp" },
-  { nome: "Pré-Cálculo", vezes: "UTFPR 2025, 2024", notas: "https://drive.google.com/drive/folders/1r-BJ1ASF2Xgc-RrJQp4TpzoNqp3GHh2i?usp=sharing", videos: "" },
-  { nome: "Álgebra Linear", vezes: "UTFPR 2025, 2024 · UFPR 2022 (híbrida), 2021 (remota)", notas: "https://drive.google.com/drive/folders/1CRUn-Zv18dgTSjW5Q5oKS7zQ5OKdUrkg?usp=sharing", videos: "https://youtube.com/playlist?list=PL05Ty2HWAoJZyfjVPXX6CAGaryLyEm8ul" },
-  { nome: "Geometria Analítica", site: "https://willggv.github.io/GA-DAMAT/", vezes: "UTFPR 2024 · UFPR 2022 (com Álgebra Linear), 2021", notas: "https://drive.google.com/drive/folders/1sIYgXTO0KCtB9rgPNeo_Y1yrr2mzBXUR?usp=drive_link", videos: "" },
-  { nome: "Cálculo 2A", vezes: "UFPR 2022", notas: "https://drive.google.com/drive/folders/1bM3RFANkTflYggyANl6xgxbPy-IvbYD6?usp=sharing", videos: "" },
-  { nome: "Fundamentos da matemática elementar II", vezes: "UFPR 2022 (presencial e híbrida)", notas: "https://drive.google.com/drive/folders/1bdL_S5d1LJOyTJIVvr-ok-voKgYVKY8Y?usp=sharing", videos: "https://youtube.com/playlist?list=PL05Ty2HWAoJa_hv2s4g6NQvkzUTvZ-DdP" },
-  { nome: "Funções", vezes: "UFPR 2022", notas: "https://drive.google.com/drive/folders/1osjTWYqVmRpRfONQE1rdrLulhmiTtOQ7?usp=sharing", videos: "" },
-  { nome: "Geometria Euclidiana", vezes: "UFPR 2021 (remota)", notas: "https://drive.google.com/drive/folders/1MKpFzUb-Gpqlc4gNBcbfte0wLzFFmUpp?usp=sharing", videos: "https://youtube.com/playlist?list=PL05Ty2HWAoJaApej_VR0wfvk13ffy1d9K" },
-  { nome: "Tópicos 1", vezes: "UTFPR 2025 (material da Profa. Angelita)", notas: "", videos: "" },
+  { nome: "Cálculo 1", vezes: "UTFPR · UFPR", notas: "https://drive.google.com/drive/folders/1btTQUHrEyT6AfGAyHeFo9QpvCJHahK-E?usp=share_link", videos: "https://youtube.com/playlist?list=PL05Ty2HWAoJYlEC_LoID6dqXIpsrsjsXp" },
+  { nome: "Pré-Cálculo", vezes: "UTFPR", notas: "https://drive.google.com/drive/folders/1r-BJ1ASF2Xgc-RrJQp4TpzoNqp3GHh2i?usp=sharing", videos: "" },
+  { nome: "Álgebra Linear", vezes: "UTFPR · UFPR", notas: "https://drive.google.com/drive/folders/1CRUn-Zv18dgTSjW5Q5oKS7zQ5OKdUrkg?usp=sharing", videos: "https://youtube.com/playlist?list=PL05Ty2HWAoJZyfjVPXX6CAGaryLyEm8ul" },
+  { nome: "Geometria Analítica", site: "https://willggv.github.io/GA-DAMAT/", materiais: [["Principais equações", "materiais/aulas/geometria-analitica/equacoes.pdf"], ["Resumo de cônicas", "materiais/aulas/geometria-analitica/conicas.pdf"], ["Resumo de quádricas", "materiais/aulas/geometria-analitica/quadricas.pdf"], ["Coordenadas e complexos", "materiais/aulas/geometria-analitica/coordenadas-complexos.pdf"]], vezes: "UTFPR · UFPR", notas: "https://drive.google.com/drive/folders/1sIYgXTO0KCtB9rgPNeo_Y1yrr2mzBXUR?usp=drive_link", videos: "" },
+  { nome: "Geometria Analítica e Álgebra Linear", vezes: "UFPR · UTFPR", notas: "", videos: "", materiais: [["1. Sistemas lineares", "materiais/aulas/ga-al/1-sistemas-lineares.pdf"], ["2. Matrizes", "materiais/aulas/ga-al/2-matrizes.pdf"], ["3. Determinantes", "materiais/aulas/ga-al/3-determinantes.pdf"], ["4. Vetores", "materiais/aulas/ga-al/4-vetores.pdf"], ["5. Mudança de coordenadas", "materiais/aulas/ga-al/5-mudanca-coordenadas.pdf"], ["Resumo: mudança de coordenadas", "materiais/aulas/ga-al/5b-resumo-mudanca.pdf"], ["6. Autovalores e autovetores", "materiais/aulas/ga-al/6-autovalores-autovetores.pdf"], ["7. Cônicas", "materiais/aulas/ga-al/7-conicas.pdf"], ["8. Cônicas via autovalores", "materiais/aulas/ga-al/8-conicas-via-autovalores.pdf"]] },
+  { nome: "Resolução de problemas", vezes: "UFPR", notas: "", videos: "", materiais: [["Resolvendo problemas: Pólya e Tao", "materiais/aulas/resolucao-problemas/resolvendo-problemas.pdf"], ["Métodos de demonstração", "materiais/aulas/resolucao-problemas/demonstracoes.pdf"], ["Escrita de demonstrações", "materiais/aulas/resolucao-problemas/escrita.pdf"], ["Demonstrações com conjuntos", "materiais/aulas/resolucao-problemas/L0-demonstracoes.pdf"], ["Problemas propostos em sala", "materiais/aulas/resolucao-problemas/problemas_propostos.pdf"], ["Problemas legais: resoluções", "materiais/aulas/resolucao-problemas/problemas-legais-resolucoes.pdf"]] },
+  { nome: "Cálculo 2A", vezes: "UFPR", notas: "https://drive.google.com/drive/folders/1bM3RFANkTflYggyANl6xgxbPy-IvbYD6?usp=sharing", videos: "" },
+  { nome: "Fundamentos da matemática elementar II", vezes: "UFPR", notas: "https://drive.google.com/drive/folders/1bdL_S5d1LJOyTJIVvr-ok-voKgYVKY8Y?usp=sharing", videos: "https://youtube.com/playlist?list=PL05Ty2HWAoJa_hv2s4g6NQvkzUTvZ-DdP" },
+  { nome: "Funções", vezes: "UFPR", notas: "https://drive.google.com/drive/folders/1osjTWYqVmRpRfONQE1rdrLulhmiTtOQ7?usp=sharing", videos: "" },
+  { nome: "Geometria Euclidiana", vezes: "UFPR", notas: "https://drive.google.com/drive/folders/1MKpFzUb-Gpqlc4gNBcbfte0wLzFFmUpp?usp=sharing", videos: "https://youtube.com/playlist?list=PL05Ty2HWAoJaApej_VR0wfvk13ffy1d9K" },
+  { nome: "Tópicos 1", vezes: "UTFPR (material da Profa. Angelita)", notas: "", videos: "" },
 ];
 
 const RECOMENDACOES = [
