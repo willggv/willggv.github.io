@@ -12,11 +12,12 @@
   const ROTULO = { artigo: "Artigo", palestra: "Palestra", minicurso: "Minicurso", seminario: "Seminário", livro: "Livro", tese: "Tese", posdoc: "Pós-doc", banca: "Banca" };
   const ORDEM = ["artigo", "livro", "tese", "posdoc", "banca", "minicurso", "seminario", "palestra"];
 
-  const itemTrab = (t, comTag) => `<li class="item">
+  const itemTrab = (t, comTag, comResumo) => `<li class="item">
       <span class="ano">${t.ano ?? "—"}</span>
       <div>
         <p class="tit">${comTag ? `<span class="tag">${esc(ROTULO[t.tipo])}</span>` : ""}${esc(t.titulo)}</p>
         <p class="meta">${esc([t.com, t.onde].filter(Boolean).join(" · "))}</p>
+        ${t.resumo && comResumo ? `<details class="abstract" open><summary>Abstract</summary><p>${esc(t.resumo)}</p></details>` : ""}
         ${t.links.length ? `<div class="lks">${t.links.map(([r, u]) => lk(r, u)).join("")}</div>` : ""}
       </div>
     </li>`;
@@ -55,8 +56,6 @@
     setTimeout(() => (e.target.textContent = "Copiar e-mail"), 2000);
   });
   document.querySelectorAll(".email-o").forEach((a) => { a.textContent = PERFIL.email; a.href = "mailto:" + PERFIL.email; });
-  const comNotas = TRABALHOS.filter((t) => t.tipo === "minicurso" && t.links.some(([r]) => /^notas|^v[ií]deo|^slides/i.test(r)));
-  $("#inicio-mat").innerHTML = comNotas.map((t) => itemTrab({ ...t, links: t.links.filter(([r]) => !/^evento|arthur/i.test(r)) }, false)).join("");
   if (ORIENTANDOS.length) {
     $("#orientandos-bloco").hidden = false;
     $("#orientandos").innerHTML = ORIENTANDOS.map((o) => `<li class="item"><span class="ano">${esc(o.nivel)}</span><div><p class="tit">${lk(o.nome, o.link)}</p><p class="meta">${esc([o.tema, o.ano].filter(Boolean).join(" · "))}</p></div></li>`).join("");
@@ -70,6 +69,7 @@
   $("#en-palestras").innerHTML = TRABALHOS.filter((t) => ["palestra", "minicurso"].includes(t.tipo) && t.ano >= 2025).sort((a, b) => b.ano - a.ano).map(itemEn).join("");
 
   // Pesquisa
+  $("#pesq-artigos").innerHTML = TRABALHOS.filter((t) => t.tipo === "artigo").map((t) => itemTrab(t, false, true)).join("");
   $("#colab").innerHTML = [...COLABORADORES].sort((x, y) => x[0].localeCompare(y[0], "pt")).map(([n, i, u]) => `<li>${lk(n, u)}<span>${esc(i)}</span></li>`).join("");
 
   // Mapas interativos (hospedados no GitHub Pages)
@@ -89,15 +89,22 @@
     $("#trab").innerHTML = tipos.map((k) => {
       const lst = TRABALHOS.filter((t) => t.tipo === k && (filtro !== "material" || temMaterial(t))).sort((a, b) => (b.ano ?? 0) - (a.ano ?? 0));
       if (!lst.length) return "";
-      return `<section class="grupo" id="g-${k}"><h2>${TIPOS[k]} <small>${lst.length}</small></h2><ul class="lista">${lst.map((t) => itemTrab(t, false)).join("")}</ul></section>`;
+      const aberto = tipos.length === 1 || lst.length <= 6;
+      return `<details class="grupo" id="g-${k}"${aberto ? " open" : ""}><summary><h2>${TIPOS[k]} <small>${lst.length}</small></h2></summary><ul class="lista">${lst.map((t) => itemTrab(t, false)).join("")}</ul></details>`;
     }).join("");
+  };
+  const filtra = (f) => {
+    filtro = f;
+    try { localStorage.setItem("wv-filtro", filtro); } catch (e2) {}
+    desenhaTrab();
   };
   $("#filtros").addEventListener("click", (e) => {
     const b = e.target.closest("button");
-    if (!b) return;
-    filtro = b.dataset.f;
-    try { localStorage.setItem("wv-filtro", filtro); } catch (e2) {}
-    desenhaTrab();
+    if (b) filtra(b.dataset.f);
+  });
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-filtro]");
+    if (a) filtra(a.dataset.filtro);
   });
   desenhaTrab();
   desenhaDiario();
@@ -110,8 +117,7 @@
 
   // Recomendações
   const slug = (s) => "r-" + s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
-  $("#indice").innerHTML = RECOMENDACOES.map((r) => `<a href="#recomendacoes" data-alvo="${slug(r.sec)}">${esc(r.sec)}</a>`).join("");
-  $("#recs").innerHTML = RECOMENDACOES.map((r) => `<section class="rec" id="${slug(r.sec)}"><h2>${esc(r.sec)}</h2><ul>${r.itens.map(([n, u]) => `<li>${lk(n, u)}</li>`).join("")}</ul></section>`).join("");
+  $("#recs").innerHTML = RECOMENDACOES.map((r) => `<details class="rec" id="${slug(r.sec)}"><summary><h2>${esc(r.sec)} <small>${r.itens.length}</small></h2>${r.txt ? `<p>${esc(r.txt)}</p>` : ""}</summary><ul>${r.itens.map(([n, u]) => `<li>${lk(n, u)}</li>`).join("")}</ul></details>`).join("");
   document.addEventListener("click", (e) => {
     const ir = e.target.closest("[data-ir]");
     if (ir) {
