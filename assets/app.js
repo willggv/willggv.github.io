@@ -188,7 +188,7 @@
     </li>`];
   const sub = (tit, n, html) => `<details class="abstract sub-proj"><summary>${tit} (${n})</summary>${html}</details>`;
   const projs = [
-    itemProj("2026", "Projeto Irerê", irere.url, "Estudos dirigidos · 2026/2", `<p class="txt-proj">${esc(irere.txt)}</p>`, [["irere.org", irere.url], ["IC da Deivianny", "#orientacao"], ["Diagramas de receita", "https://claude.ai/artifact/UWZQrj4LE8WcVdEpQkNoi7"]]),
+    itemProj("2026", "Projeto Irerê", irere.url, "Estudos dirigidos · 2026/2", `<p class="txt-proj">${esc(irere.txt)}</p>`, [["irere.org", irere.url], ["IC da Deivianny", "#orientacao"], ["Diagramas de receita", "materiais/orientacao/deivianny/diagrama-de-receita.html"]]),
     itemProj("2026", "Quadrivium: a Curry–Howard Atlas", quad.url, "Projeto de Valeria de Paiva (Topos Institute) · atlas aberto, CC BY 4.0", QUADRIVIUM.map((p) => `<p class="txt-proj">${esc(p)}</p>`).join(""), [["Site do atlas", quad.url], ["Valeria de Paiva", "https://vcvpaiva.github.io/"], ["Logic forAll", "https://logic-forall.blogspot.com/"]]),
     itemProj("2026", "LEMMA", lemma.url, "Com Yuri Ximenes Lecca · pesquisa e divulgação", LEMMA_TXT.map((p) => `<p class="txt-proj">${esc(p)}</p>`).join("")
       + sub("Artigos com o Yuri", yuri.length, `<ul class="lista">${yuri.map((t) => itemTrab(t, false, false)).join("")}</ul>`)
