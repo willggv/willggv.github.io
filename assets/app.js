@@ -22,8 +22,6 @@
     </li>`;
 
   // Saudações
-  $("#email").textContent = PERFIL.email;
-  $("#email").href = "mailto:" + PERFIL.email;
   $("#email2").textContent = PERFIL.email;
   $("#perfis").innerHTML = PERFIL.links.map(([r, u]) => `<li><a href="${esc(u)}">${esc(r)}</a></li>`).join("");
   const datados = TRABALHOS.filter((t) => t.ano && ["artigo", "palestra", "minicurso"].includes(t.tipo));
@@ -51,6 +49,11 @@
   $("#futuros").innerHTML = FUTUROS.map((f) => `<article class="cartao"><h2>${esc(f.area)}</h2><p>${esc(f.txt)}</p></article>`).join("");
 
   // Orientação
+  $("#copiar").addEventListener("click", async (e) => {
+    try { await navigator.clipboard.writeText(PERFIL.email); e.target.textContent = "Copiado!"; }
+    catch (err) { e.target.textContent = PERFIL.email; }
+    setTimeout(() => (e.target.textContent = "Copiar e-mail"), 2000);
+  });
   document.querySelectorAll(".email-o").forEach((a) => { a.textContent = PERFIL.email; a.href = "mailto:" + PERFIL.email; });
   const comNotas = TRABALHOS.filter((t) => t.tipo === "minicurso" && t.links.some(([r]) => /^notas|^v[ií]deo|^slides/i.test(r)));
   $("#inicio-mat").innerHTML = comNotas.map((t) => itemTrab({ ...t, links: t.links.filter(([r]) => !/^evento|arthur/i.test(r)) }, false)).join("");
