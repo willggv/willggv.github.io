@@ -272,7 +272,7 @@ const RESUMOS_RASCUNHO = {
 const REGIOES = ["Norte", "Nordeste", "Centro-Oeste", "Sudeste", "Sul"];
 const LUGARES = [
   { cidade: "Cametá", uf: "PA", regiao: "Norte", lat: -2.24, lon: -49.50, chave: /SEMAT|UFPA/, nota: "UFPA, campus Cametá" },
-  { cidade: "Recife", uf: "PE", regiao: "Nordeste", lat: -8.05, lon: -34.95, chave: /^$/, palestra: true, nota: "I Encontro Categórico, on-line, organizado pela UFPE" },
+  { cidade: "Vitória", uf: "ES", regiao: "Sudeste", lat: -20.28, lon: -40.30, chave: /UFES/, palestra: true, nota: "I Encontro Categórico, UFES" },
   { cidade: "São Paulo", uf: "SP", regiao: "Sudeste", lat: -23.56, lon: -46.73, chave: /USP(?!.*Carlos)|IME-SP/ },
   { cidade: "São Carlos", uf: "SP", regiao: "Sudeste", lat: -22.01, lon: -47.89, chave: /São Carlos/ },
   { cidade: "Belo Horizonte", uf: "MG", regiao: "Sudeste", lat: -19.87, lon: -43.96, chave: /UFMG/ },
