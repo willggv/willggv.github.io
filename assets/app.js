@@ -12,12 +12,13 @@
   const ROTULO = { artigo: "Artigo", palestra: "Palestra", minicurso: "Minicurso", seminario: "Seminário", livro: "Livro", tese: "Tese", posdoc: "Pós-doc", banca: "Banca" };
   const ORDEM = ["artigo", "livro", "tese", "posdoc", "banca", "minicurso", "seminario", "palestra"];
 
-  const itemTrab = (t, comTag, comResumo) => `<li class="item">
+  const resumoDe = (t) => t.resumo || (typeof RESUMOS !== "undefined" && t.tipo !== "artigo" ? RESUMOS[t.titulo] : "");
+  const itemTrab = (t, comTag, abrir) => `<li class="item">
       <span class="ano">${t.ano ?? "—"}</span>
       <div>
         <p class="tit">${comTag ? `<span class="tag">${esc(ROTULO[t.tipo])}</span>` : ""}${esc(t.titulo)}</p>
         <p class="meta">${esc([t.com, t.onde].filter(Boolean).join(" · "))}</p>
-        ${t.resumo && comResumo ? `<details class="abstract" open><summary>Abstract</summary><p>${esc(t.resumo)}</p></details>` : ""}
+        ${resumoDe(t) ? `<details class="abstract"${abrir ? " open" : ""}><summary>${t.tipo === "artigo" && !/^O artigo/.test(t.resumo) ? "Abstract" : "Resumo"}</summary><p>${esc(resumoDe(t))}</p></details>` : ""}
         ${t.links.length ? `<div class="lks">${t.links.map(([r, u]) => lk(r, u)).join("")}</div>` : ""}
       </div>
     </li>`;
@@ -92,7 +93,7 @@
       const lst = TRABALHOS.filter((t) => t.tipo === k && (filtro !== "material" || temMaterial(t))).sort((a, b) => (b.ano ?? 0) - (a.ano ?? 0));
       if (!lst.length) return "";
       const aberto = tipos.length === 1 || lst.length <= 6;
-      return `<details class="grupo" id="g-${k}"${aberto ? " open" : ""}><summary><h2>${TIPOS[k]} <small>${lst.length}</small></h2></summary><ul class="lista">${lst.map((t) => itemTrab(t, false)).join("")}</ul></details>`;
+      return `<details class="grupo" id="g-${k}"${aberto ? " open" : ""}><summary><h2>${TIPOS[k]} <small>${lst.length}</small></h2></summary><ul class="lista">${lst.map((t) => itemTrab(t, false, t.tipo === "artigo")).join("")}</ul></details>`;
     }).join("");
   };
   const filtra = (f) => {
