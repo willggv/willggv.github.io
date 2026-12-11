@@ -29,6 +29,8 @@ const COLABORADORES = [
   ["Yuri Ximenes Lecca", "LEMMA", "https://ximenesyuri.com", "assets/fotos/colab/yuri.jpg"],
   ["Arthur R. Alves Neto", "UFSC", "https://arxiv.org/search/?searchtype=author&query=Alves+Neto%2C+A+R", "assets/fotos/colab/arthur.jpg"],
   ["Fran", "UFSC", ""],
+  ["Grasiela Martini", "UFRGS", "https://www.researchgate.net/profile/Grasiela-Martini", "assets/fotos/colab/grasiela.jpg"],
+  ["Leonardo Duarte Silva", "UFRGS", "https://orcid.org/0000-0002-7007-6532", "assets/fotos/colab/leonardo.jpg"],
   ["Javier Méndez", "FURG", "https://www.researchgate.net/profile/Javier-Mendez-Alfonso", "assets/fotos/colab/javier.jpg"],
   ["Paolo Saracco", "Università di Torino", "https://paolo.saracco.web.ulb.be", "assets/fotos/colab/paolo.jpg"],
   ["Rafael Haag Petasny", "UFRGS", ""],
