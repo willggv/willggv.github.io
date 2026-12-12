@@ -2,7 +2,7 @@
 VOICE: o mesmo tom do site atual no Google Sites: sóbrio, pessoal, monocromático.
 IDEA: as páginas do Google Sites do Willian, reorganizadas: barra preta, faixa cinza com o título, corpo grafite.
 PICTURE: o quadro-negro cheio de fórmulas no topo de cada seção, o fundo de lousa apagada e a foto "Willian e Gödel" na capa.
-COLOUR and TYPE: preto #000 na barra, quadro-negro na faixa, lousa escura no corpo, texto quase branco; Lato em tudo.
+COLOUR and TYPE: preto #000 na barra, quadro-negro na faixa, lousa escura no corpo, texto quase branco; IBM Plex Serif no texto, Lato nos títulos, no menu e nos rótulos.
 LAYOUT: abas + busca na barra fixa; cada seção começa com a faixa cinza e o título grande em branco.
 */
 :root{
@@ -17,7 +17,8 @@ LAYOUT: abas + busca na barra fixa; cada seção começa com a faixa cinza e o t
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
-body{margin:0;background:#111 url(fundo.jpg) center top/cover fixed;color:var(--ink);font:18px/1.65 Lato,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:#111 url(fundo.jpg) center top/cover fixed;color:var(--ink);font:18px/1.65 "IBM Plex Serif",Georgia,serif;overflow-x:clip}
+h1,h2,h3,h4,summary,.top,button,input,select,.rot,.lks,.atalhos,.perfis,.marca{font-family:Lato,"Helvetica Neue",Arial,sans-serif}
 a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px;color:var(--realce)}
 :focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:3px}
