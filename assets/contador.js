@@ -1,13 +1,16 @@
 // Contador de acessos e downloads (GoatCounter: gratuito, sem cookies).
 // Para ativar, crie uma conta em https://www.goatcounter.com, marque
 // "Allow public access to the dashboard" e ponha aqui o código escolhido.
-const GOATCOUNTER = "";
+const GOATCOUNTER = "willianvelasco";
+// Só conta visitas no site publicado (não na prévia nem em arquivos locais).
+const DOMINIOS = ["willianvelasco.com.br", "www.willianvelasco.com.br", "willggv.github.io"];
 
 (() => {
   if (!GOATCOUNTER) return;
   const base = `https://${GOATCOUNTER}.goatcounter.com`;
   const a = document.getElementById("acessos");
   if (a) { a.href = base; document.getElementById("acessos-w").hidden = false; }
+  if (!DOMINIOS.includes(location.hostname)) return;
   window.goatcounter = { no_onload: true };
   const s = document.createElement("script");
   s.async = true;
