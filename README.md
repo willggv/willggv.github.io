@@ -1,0 +1,18 @@
+# Página pessoal de Willian Velasco
+
+Site estático (HTML, CSS e JavaScript puro), pronto para o GitHub Pages.
+
+## Como atualizar o conteúdo
+Quase tudo fica em `assets/data.js`: perfis, colaboradores, trabalhos, aulas e recomendações.
+Para incluir uma palestra nova, por exemplo, copie uma linha de `TRABALHOS` e troque os campos.
+Os textos de "Sobre" e "Pesquisa" ficam em `index.html`.
+
+## Como publicar no GitHub Pages
+1. Crie um repositório (ex.: `willianvelasco.github.io`) e envie estes arquivos.
+2. Em Settings → Pages, escolha a branch `main` e a pasta `/ (root)`.
+3. O site fica em `https://<usuario>.github.io/`.
+
+## Estrutura
+- `index.html`: página única com as abas Saudações, Pesquisa, Trabalhos, Aulas e Recomendações (endereços `#pesquisa`, `#trabalhos` etc.).
+- `assets/style.css`: visual (tema claro e escuro automáticos).
+- `assets/app.js`: monta as listas, o filtro de trabalhos e a busca em todo o site.

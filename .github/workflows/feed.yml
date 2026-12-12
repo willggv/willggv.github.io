@@ -1,0 +1,27 @@
+# Atualiza o feed.xml (RSS) sempre que os dados do site mudam.
+name: Atualizar feed RSS
+on:
+  push:
+    branches: [main]
+    paths: ["assets/data.js", "assets/textos.js", "tools/gerar-feed.js"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node tools/gerar-feed.js
+      - name: Salvar feed.xml se mudou
+        run: |
+          if ! git diff --quiet feed.xml; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add feed.xml
+            git commit -m "Atualiza feed.xml"
+            git push
+          fi
