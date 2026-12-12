@@ -134,7 +134,7 @@
         <h3>${esc(o.nome)}</h3>
         <p class="tema">${esc(o.tema)}</p>
         ${o.papel ? `<p class="nota">${esc(o.papel)}</p>` : ""}
-        ${o.txt ? `<p>${esc(o.txt)}</p>` : ""}
+        ${o.txt ? o.txt.split("\n\n").map((t) => `<p>${esc(t)}</p>`).join("") : ""}
         ${o.eventos?.length ? `<ul class="temas">${o.eventos.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}
         ${o.links?.length ? `<div class="lks">${o.links.map(([r, u]) => lk(r, u)).join("")}</div>` : ""}
       </div>
