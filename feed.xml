@@ -232,7 +232,11 @@ Uma introdução acessível e rigorosa aos diagramas de cordas, propostos por Ro
     <guid isPermaLink="false">wv-minicurso-2025-o-cubo-magico-e-teoria-de-grupos</guid>
     <pubDate>Wed, 01 Jan 2025 12:00:00 GMT</pubDate>
     <category>Minicurso</category>
-    <description>V Gaussemana UTFPR 2025</description>
+    <description>V Gaussemana UTFPR 2025
+
+O cubo mágico, criado em 1974 por Erno Rubik, é um quebra-cabeça tridimensional que possui mais de 43 quintilhões de configurações possíveis. Apesar de parecer um desafio puramente visual e espacial, seus movimentos podem ser abstratamente descritos por uma área da matemática chamada Teoria de Grupos, que estuda (entre outras coisas) a simetrias. Neste minicurso, modelaremos o cubo associando cada giro de suas faces a uma "permutação" (uma troca de posições). Isso nos permite traduzir os movimentos físicos das peças em uma estrutura matemática perfeitamente organizada, mostrando como a álgebra abstrata possui aplicações diretas em objetos do nosso cotidiano.
+
+Objetivo: demonstrar, por meio de um invariante matemático, a impossibilidade de resolver o quebra-cabeça se apenas uma das peças de canto for torcida fisicamente na mão. Para isso, criamos uma regra simples de contagem para a orientação de cada um dos 8 cantos (atribuindo os valores 0, 1 ou 2). Partindo do cubo resolvido, qualquer combinação de movimentos normais sempre resultará em uma soma que termina em 0. No entanto, se torcermos um único canto com a mão, a soma final será 1. Como a matemática dos movimentos normais não permite saltar do resultado 0 para o resultado 1, fica provado que esse estado "quebrado" é impossível de ser solucionado pelas regras do jogo.</description>
   </item>
   <item>
     <title>Minicurso: Introdução às ações parciais de grupos em álgebras</title>
