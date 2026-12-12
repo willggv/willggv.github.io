@@ -88,6 +88,18 @@
     tema.setAttribute("aria-label", x === "claro" ? "Usar tema escuro" : "Usar tema claro");
     tema.title = tema.getAttribute("aria-label");
   };
+  const ZOOMS = [0.9, 1, 1.12, 1.25, 1.4];
+  let zi = ZOOMS.indexOf(Number(getComputedStyle(document.documentElement).getPropertyValue("--zoom")) || 1);
+  if (zi < 0) zi = 1;
+  const poeZoom = () => {
+    document.documentElement.style.setProperty("--zoom", ZOOMS[zi]);
+    $("#fonte-menos").disabled = zi === 0;
+    $("#fonte-mais").disabled = zi === ZOOMS.length - 1;
+    try { localStorage.setItem("wv-fonte", ZOOMS[zi]); } catch (e2) {}
+  };
+  $("#fonte-menos").addEventListener("click", () => { if (zi > 0) { zi--; poeZoom(); } });
+  $("#fonte-mais").addEventListener("click", () => { if (zi < ZOOMS.length - 1) { zi++; poeZoom(); } });
+  poeZoom();
   poeTema(document.documentElement.dataset.tema || "escuro");
   tema.addEventListener("click", () => {
     const x = document.documentElement.dataset.tema === "claro" ? "escuro" : "claro";

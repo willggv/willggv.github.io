@@ -20,7 +20,7 @@
 <meta property="og:url" content="https://willianvelasco.com.br/">
 <meta property="og:image" content="https://willianvelasco.com.br/assets/willian-e-godel.jpg">
 <meta property="og:locale" content="pt_BR">
-<script>try{var t=localStorage.getItem("wv-tema");if(t)document.documentElement.dataset.tema=t;}catch(e){}</script>
+<script>try{var t=localStorage.getItem("wv-tema");if(t)document.documentElement.dataset.tema=t;var z=localStorage.getItem("wv-fonte");if(z)document.documentElement.style.setProperty("--zoom",z);}catch(e){}</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -83,6 +83,7 @@
       <a href="#recomendacoes">Recomendações</a>
       <a class="en" href="#en" lang="en">English</a>
     </nav>
+    <div class="fonte-ctl" role="group" aria-label="Tamanho do texto"><button type="button" class="tema-btn fonte-btn" id="fonte-menos" aria-label="Diminuir o texto" title="Diminuir o texto">A−</button><button type="button" class="tema-btn fonte-btn" id="fonte-mais" aria-label="Aumentar o texto" title="Aumentar o texto">A+</button></div>
     <button type="button" class="tema-btn" id="tema"></button>
     <label class="busca">
       <span class="sr">Buscar no site</span>

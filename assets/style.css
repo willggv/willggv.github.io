@@ -278,6 +278,11 @@ pre.bib{margin:8px 0 0;padding:10px 14px;background:rgba(0,0,0,.35);border:1px s
 /* botão de tema */
 .tema-btn{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #444;background:#151515;color:#eee;font-size:18px;line-height:1;cursor:pointer}
 .tema-btn:hover{border-color:#888}
+.fonte-ctl{display:flex;gap:4px}
+.fonte-btn{font-size:14px;font-weight:700;width:44px}
+.fonte-btn:disabled{opacity:.4;cursor:default}
+main,.rodape{zoom:var(--zoom,1)}
+@media(max-width:600px){.busca{order:4;flex-basis:100%}.marca{margin-right:auto}}
 
 /* tema claro: a barra e as faixas de quadro-negro continuam escuras */
 [data-tema=claro]{color-scheme:light;--bg:#ffffff;--bg2:#efefec;--ink:#1c1d1e;--mute:#55595b;--linha:#d3d4d0;--realce:#000}
