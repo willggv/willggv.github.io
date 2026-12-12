@@ -118,7 +118,11 @@ We study algebra-valued Yang-Mills-type (A-YMT) theories over a smooth n-manifol
     <guid isPermaLink="false">wv-minicurso-2026-o-cubo-magico-e-a-teoria-de-grupos</guid>
     <pubDate>Thu, 01 Jan 2026 12:00:00 GMT</pubDate>
     <category>Minicurso</category>
-    <description>IX SEMAT 2026, UFPA Cametá</description>
+    <description>IX SEMAT 2026, UFPA Cametá
+
+O cubo mágico, criado em 1974 por Erno Rubik, é um quebra-cabeça tridimensional que possui mais de 43 quintilhões de configurações possíveis. Apesar de parecer um desafio puramente visual e espacial, seus movimentos podem ser abstratamente descritos por uma área da matemática chamada Teoria de Grupos, que estuda (entre outras coisas) a simetrias. Neste minicurso, modelaremos o cubo associando cada giro de suas faces a uma "permutação" (uma troca de posições). Isso nos permite traduzir os movimentos físicos das peças em uma estrutura matemática perfeitamente organizada, mostrando como a álgebra abstrata possui aplicações diretas em objetos do nosso cotidiano.
+
+Objetivo: demonstrar, por meio de um invariante matemático, a impossibilidade de resolver o quebra-cabeça se apenas uma das peças de canto for torcida fisicamente na mão. Para isso, criamos uma regra simples de contagem para a orientação de cada um dos 8 cantos (atribuindo os valores 0, 1 ou 2). Partindo do cubo resolvido, qualquer combinação de movimentos normais sempre resultará em uma soma que termina em 0. No entanto, se torcermos um único canto com a mão, a soma final será 1. Como a matemática dos movimentos normais não permite saltar do resultado 0 para o resultado 1, fica provado que esse estado "quebrado" é impossível de ser solucionado pelas regras do jogo.</description>
   </item>
   <item>
     <title>Minicurso: Introdução às representações parciais</title>
@@ -126,7 +130,17 @@ We study algebra-valued Yang-Mills-type (A-YMT) theories over a smooth n-manifol
     <guid isPermaLink="false">wv-minicurso-2026-introducao-as-representacoes-parciais</guid>
     <pubDate>Thu, 01 Jan 2026 12:00:00 GMT</pubDate>
     <category>Minicurso</category>
-    <description>com Arthur Rezende · Verão 2026, PPGM-UFPR</description>
+    <description>com Arthur Rezende · Verão 2026, PPGM-UFPR
+
+De modo intuitivo, ações parciais de grupo ampliam a ideia clássica de ação: em vez de cada elemento do grupo atuar sobre todo o conjunto (ou toda a álgebra), ele só atua onde está “definido”. Essa pequena mudança dá uma grande generalidade à teoria, permitindo modelar situações em que a simetria é apenas local e, com isso, abrindo caminho para estruturas mais amplas e flexíveis.
+
+Essas noções dialogam com várias áreas — teoria dos anéis, teoria dos grupos, grafos e sistemas dinâmicos — e foram desenvolvidas por Ruy Exel, cujas contribuições estabeleceram ferramentas hoje essenciais no tema.
+
+No mesmo espírito, as representações parciais de grupo relaxam a exigência de que u_g u_h = u_{gh} seja satisfeita em todo o espaço: a composição funciona “no maior conjunto possível”, nos subdomínios em que as ações estão definidas. Esse aspecto mais geral captura, por exemplo, famílias de isometrias parciais em espaços de Hilbert (como nas relações de Cuntz–Krieger) e se conecta naturalmente a produtos cruzados parciais e à formulação algébrica via álgebras de grupo parciais, oferecendo um vocabulário unificado para estudar simetrias locais.
+
+Ao longo deste minicurso, apresentaremos os conceitos iniciais de ações parciais e representações parciais de grupos, sempre comparando com o caso clássico para evidenciar o que muda (e o que permanece). A ideia é construir intuição e linguagem comuns, criando intuição e familiaridade para futuras aplicações e desdobramentos mais avançados.
+
+Utilizaremos o livro do professor Exel como fio condutor das nossas aulas.</description>
   </item>
   <item>
     <title>Palestra: Diagramas de cordas: uma linguagem visual para álgebras de Hopf e categorias monoidais</title>
@@ -228,7 +242,13 @@ Uma introdução acessível e rigorosa aos diagramas de cordas, propostos por Ro
     <category>Minicurso</category>
     <description>Verão 2025, PPGM-UFPR
 
-As ações parciais de grupos generalizam as ações clássicas: um elemento do grupo pode atuar só sobre parte do conjunto, o que dá mais flexibilidade e estruturas mais gerais, com aplicações em teoria dos anéis, teoria dos grupos, teoria dos grafos e sistemas dinâmicos. Neste curso introdutório, comparamos os conceitos com a teoria clássica sempre que possível, estudamos exemplos de ações parciais em álgebras e discutimos quando existe uma globalização. Referências: o livro e alguns artigos de Ruy Exel.</description>
+As ações parciais de grupo constituem uma generalização das ações de grupo tradicionais. Enquanto nas ações usuais cada elemento do grupo atua sobre todos os elementos de um conjunto, nas ações parciais essa atuação pode ser limitada, ou seja, um elemento do grupo pode não agir em todos os elementos do conjunto. Essa abordagem confere maior flexibilidade e dá origem a estruturas matemáticas mais gerais.
+
+As ações parciais de grupo encontram aplicações em diversas áreas da matemática, como teoria dos anéis, teoria dos grupos, teoria dos grafos e sistemas dinâmicos.
+
+O professor Ruy Exel desempenhou um papel fundamental no desenvolvimento dessa teoria, contribuindo com conceitos e técnicas essenciais que hoje são amplamente empregados na área. Seu livro, e alguns artigos, servirão como guia para as discussões ao longo deste minicurso.
+
+Neste curso introdutório, exploraremos os conceitos fundamentais da teoria de ações parciais, destacando, sempre que possível, as semelhanças e diferenças em relação à teoria clássica de ações de grupo. Além disso, analisaremos exemplos de ações de grupo em álgebras e discutiremos as condições para a existência de sua globalização.</description>
   </item>
   <item>
     <title>Palestra: Partial actions of inverse categories and their algebras</title>
@@ -304,7 +324,13 @@ In this work we introduce partial and global actions of inverse categories on po
     <category>Minicurso</category>
     <description>Verão 2024, PPGM-UFPR
 
-As ações parciais de grupo generalizam as ações usuais: um elemento do grupo pode não atuar sobre todos os elementos do conjunto, o que dá mais flexibilidade e estruturas mais gerais. Elas têm aplicações em teoria dos anéis, teoria dos grupos, teoria dos grafos e sistemas dinâmicos, área em que Ruy Exel desenvolveu conceitos fundamentais. O curso apresenta os conceitos iniciais e os compara com a teoria clássica de ações de grupo sempre que possível.</description>
+As ações parciais de grupo são uma generalização das ações de grupo usuais. Em uma ação de grupo usual, cada elemento do grupo age em cada elemento do conjunto. No entanto, nas ações parciais, um elemento do grupo pode não agir em todos os elementos do conjunto. Isso permite uma maior flexibilidade e leva a estruturas mais gerais.
+
+As ações parciais de grupo têm aplicações em várias áreas da matemática, incluindo a teoria dos anéis, a teoria dos grupos, a teoria dos grafos e a teoria dos sistemas dinâmicos.
+
+O professor Ruy Exel, em particular, desenvolveu esta teoria e continua fazendo contribuições significativas para o estudo das ações parciais de grupo. Ele desenvolveu muitos conceitos fundamentais e técnicas que são agora amplamente utilizados no campo e seu livro será utilizado como roteiro em nossas aulas.
+
+Neste minicurso, apresentaremos os conceitos iniciais da teoria de ações parciais, sempre que possível discutindo as diferenças e semelhanças com a teoria clássica de ações de grupo.</description>
   </item>
   <item>
     <title>Palestra: Enlargements of inverse categories and Morita equivalence - Birget-Rhodes perspective</title>

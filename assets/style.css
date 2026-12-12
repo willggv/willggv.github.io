@@ -294,3 +294,4 @@ pre.bib{margin:8px 0 0;padding:10px 14px;background:rgba(0,0,0,.35);border:1px s
 [data-tema=claro] .lugares-lista>li.on,[data-tema=claro] .lugares-lista .reg ul li.on{background:rgba(0,0,0,.06)}
 [data-tema=claro] pre.bib{background:#fff}
 [data-tema=claro] .lks a[data-k=slides],[data-tema=claro] .lks a[data-k=video]{border-color:#777}
+.abstract p{white-space:pre-line}
