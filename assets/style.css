@@ -264,3 +264,33 @@ details.mat li{margin:2px 0}
 .filtros button.limpar,#mapa-limpar{border-style:dashed;color:var(--mute)}
 #mapa-limpar{font:inherit;font-size:15px;min-height:40px;margin-top:10px;padding:6px 16px;border-radius:22px;border:1px dashed var(--linha);background:var(--bg2);cursor:pointer}
 .filtros button.limpar:hover,#mapa-limpar:hover{color:var(--ink)}
+/* citar (BibTeX) */
+.lks .citar{font:inherit;font-size:14px;min-height:34px;padding:4px 12px;border-radius:17px;border:1px dashed var(--mute);background:transparent;color:var(--ink);cursor:pointer}
+.lks .citar:hover{border-style:solid}
+pre.bib{margin:8px 0 0;padding:10px 14px;background:rgba(0,0,0,.35);border:1px solid var(--linha);border-radius:6px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;user-select:all}
+
+/* rodapé: perfis acadêmicos */
+.rodape .identidade{font-size:15px;color:var(--mute)}
+.rodape .identidade a{color:var(--mute)}
+.rodape .identidade a:hover{color:var(--ink)}
+
+/* botão de tema */
+.tema{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #444;background:#151515;color:#eee;font-size:18px;line-height:1;cursor:pointer}
+.tema:hover{border-color:#888}
+
+/* tema claro: a barra e as faixas de quadro-negro continuam escuras */
+[data-tema=claro]{color-scheme:light;--bg:#ffffff;--bg2:#efefec;--ink:#1c1d1e;--mute:#55595b;--linha:#d3d4d0;--realce:#000}
+[data-tema=claro] body{background:#f3f2ee}
+[data-tema=claro] :focus-visible{outline-color:#1c1d1e}
+[data-tema=claro] .cartao,[data-tema=claro] .projeto,[data-tema=claro] .pessoa,[data-tema=claro] .orientando{background:#fff}
+[data-tema=claro] .abstract{background:rgba(0,0,0,.035)}
+[data-tema=claro] .tab-texto th{background:rgba(0,0,0,.05)}
+[data-tema=claro] .btn.forte,[data-tema=claro] .filtros button[aria-pressed=true],[data-tema=claro] .copiar{color:#fff}
+[data-tema=claro] .pessoa .av{border-color:rgba(0,0,0,.15)}
+[data-tema=claro] .mapa-br .uf path{fill:rgba(0,0,0,.05);stroke:rgba(0,0,0,.35)}
+[data-tema=claro] .mapa-br .uf path:hover{fill:rgba(0,0,0,.09)}
+[data-tema=claro] .mapa-br .pt circle{fill:rgba(28,29,30,.7);stroke:#fff}
+[data-tema=claro] .mapa-br .pt.on circle,[data-tema=claro] .mapa-br .pt:hover circle,[data-tema=claro] .mapa-br .pt:focus circle{fill:#000;stroke:#000}
+[data-tema=claro] .lugares-lista>li.on,[data-tema=claro] .lugares-lista .reg ul li.on{background:rgba(0,0,0,.06)}
+[data-tema=claro] pre.bib{background:#fff}
+[data-tema=claro] .lks a[data-k=slides],[data-tema=claro] .lks a[data-k=video]{border-color:#777}

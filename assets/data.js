@@ -19,6 +19,17 @@ const PERFIL = {
   ],
 };
 
+// Perfis acadêmicos mostrados no rodapé (e usados pelo Google para identificar o autor)
+const IDENTIDADE = [
+  ["ORCID", "https://orcid.org/0009-0000-3594-9476"],
+  ["Lattes", "http://buscatextual.cnpq.br/buscatextual/visualizacv.do?id=K4464752H8"],
+  ["arXiv", "https://arxiv.org/search/?searchtype=author&query=Velasco%2C+Willian"],
+  ["zbMATH", "https://zbmath.org/authors/?q=Willian+Velasco"],
+  ["Google Scholar", "https://scholar.google.com.br/citations?user=gNtOvr4AAAAJ"],
+  ["ResearchGate", "https://www.researchgate.net/profile/Willian-Velasco"],
+  ["GitHub", "https://github.com/willggv"],
+];
+
 const COLABORADORES = [
   ["Marcelo M. Alves", "UFPR", "https://sites.google.com/view/marcelo-muniz-alves/p%C3%A1gina-inicial", "assets/fotos/colab/marcelo.jpg"],
   ["Eduardo Ochs", "UFF", "https://angg.twu.net/", "assets/fotos/colab/eduardo.jpg"],

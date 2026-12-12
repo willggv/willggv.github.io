@@ -12,6 +12,63 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Willian Velasco: novidades e textos" href="feed.xml">
+<link rel="canonical" href="https://willianvelasco.com.br/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Willian Velasco · Professor de Matemática · UTFPR">
+<meta property="og:description" content="Pesquisa em ações parciais, categorias inversas e álgebras de Hopf. Trabalhos, aulas e recomendações.">
+<meta property="og:url" content="https://willianvelasco.com.br/">
+<meta property="og:image" content="https://willianvelasco.com.br/assets/willian-e-godel.jpg">
+<meta property="og:locale" content="pt_BR">
+<script>try{var t=localStorage.getItem("wv-tema");if(t)document.documentElement.dataset.tema=t;}catch(e){}</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Person",
+ "name": "Willian Velasco",
+ "alternateName": "Willian Goulart Gomes Velasco",
+ "url": "https://willianvelasco.com.br/",
+ "image": "https://willianvelasco.com.br/assets/willian-e-godel.jpg",
+ "jobTitle": "Professor Adjunto de Matemática",
+ "worksFor": {
+  "@type": "CollegeOrUniversity",
+  "name": "Universidade Tecnológica Federal do Paraná (UTFPR), Câmpus Curitiba",
+  "department": {
+   "@type": "Organization",
+   "name": "Departamento Acadêmico de Matemática (DAMAT)",
+   "url": "https://utfpr.curitiba.br/damat/"
+  }
+ },
+ "alumniOf": [
+  {
+   "@type": "CollegeOrUniversity",
+   "name": "Universidade Federal do Paraná (UFPR)"
+  },
+  {
+   "@type": "CollegeOrUniversity",
+   "name": "Universidade Federal de Santa Catarina (UFSC)"
+  }
+ ],
+ "knowsAbout": [
+  "Ações parciais",
+  "Categorias inversas",
+  "Semigrupoides inversos",
+  "Álgebras de Hopf",
+  "Teoria das categorias",
+  "Diagramas de cordas"
+ ],
+ "sameAs": [
+  "https://orcid.org/0009-0000-3594-9476",
+  "http://buscatextual.cnpq.br/buscatextual/visualizacv.do?id=K4464752H8",
+  "https://scholar.google.com.br/citations?user=gNtOvr4AAAAJ",
+  "https://www.researchgate.net/profile/Willian-Velasco",
+  "https://www.linkedin.com/in/willian-velasco-58726a16/",
+  "https://www.youtube.com/@willianvelasco",
+  "https://github.com/willggv",
+  "https://sites.google.com/site/willianvelasco"
+ ]
+}
+</script>
 </head>
 <body>
 <header class="top">
@@ -26,6 +83,7 @@
       <a href="#recomendacoes">Recomendações</a>
       <a class="en" href="#en" lang="en">English</a>
     </nav>
+    <button type="button" class="tema" id="tema"></button>
     <label class="busca">
       <span class="sr">Buscar no site</span>
       <input id="q" type="search" placeholder="Buscar em todo o site…" autocomplete="off">
@@ -291,7 +349,8 @@
 
 <footer class="band rodape">
   <p>Willian Velasco · <span id="email2"></span></p>
-  <p><a href="#inicio">Início</a> · <a href="#en" lang="en">English</a><span id="acessos-w" hidden> · <a id="acessos">Acessos e downloads</a></span></p>
+  <p class="identidade" id="identidade"></p>
+  <p><a href="#inicio">Início</a> · <a href="#en" lang="en">English</a> · <a href="feed.xml">RSS</a><span id="acessos-w" hidden> · <a id="acessos">Acessos e downloads</a></span></p>
 </footer>
 
 <script src="assets/data.js"></script>

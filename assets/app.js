@@ -25,6 +25,48 @@
     return g.length ? `<li class="subt"><h3>${tit} <small>${g.length}</small></h3></li>` + g.map((t) => itemTrab(t, false)).join("") : "";
   }).join("");
   const resumoDe = (t) => t.resumo || (typeof RESUMOS !== "undefined" && t.tipo !== "artigo" ? RESUMOS[t.titulo] : "");
+  // BibTeX dos artigos (autores em ordem alfabética, como é usual em matemática)
+  const AUTOR = { given: "Willian", family: "Velasco" };
+  const autores = (com) => {
+    const nomes = (com || "").replace(/^com\s+/i, "").split(/,\s*|\s+e\s+/).map((x) => x.trim()).filter(Boolean);
+    const L = nomes.map((n) => { const p = n.split(/\s+/); return { family: p.pop(), given: p.join(" ") }; });
+    return [AUTOR, ...L].sort((a, b) => a.family.localeCompare(b.family, "pt"));
+  };
+  const semAcento = (x) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const bibtex = (t) => {
+    const A = autores(t.com);
+    const chave = semAcento(A[0].family + t.ano + (t.titulo.match(/[A-Za-z]{4,}/) || ["artigo"])[0]).toLowerCase();
+    const url = (r) => (t.links.find(([x]) => x === r) || [])[1];
+    const arxiv = (url("arXiv") || "").match(/abs\/([\d.]+)/)?.[1];
+    const hexagon = (t.onde.match(/Hexagon\s+([\d.]+)/) || [])[1];
+    const doi = (t.links.map(([, u]) => u).join(" ").match(/10\.\d{4,}\/[^\s?#]+/) || [])[0];
+    const pub = t.status === "publicado";
+    const campos = [
+      ["author", A.map((a) => `${a.family}, ${a.given}`).join(" and ")],
+      ["title", `{${t.titulo}}`],
+      pub ? ["journal", t.onde.replace(/\s*\(.*\)\s*$/, "")] : null,
+      ["year", String(t.ano)],
+      pub && /aceito/i.test(t.onde) ? ["note", "Accepted"] : null,
+      doi ? ["doi", doi] : null,
+      arxiv ? ["eprint", arxiv] : null,
+      arxiv ? ["archivePrefix", "arXiv"] : null,
+      !pub && hexagon ? ["howpublished", `Hexagon preprint ${hexagon}`] : null,
+      ["url", url(pub ? t.links.find(([, u]) => /doi|springer/.test(u))?.[0] : "") || url("arXiv") || url("Hexagon") || ""],
+    ].filter((c) => c && c[1]);
+    return `@${pub ? "article" : "misc"}{${chave},\n${campos.map(([k, v]) => `  ${k.padEnd(13)} = {${v}}`).join(",\n")}\n}`;
+  };
+  const citar = (t) => (t.tipo === "artigo" && t.ano ? `<button type="button" class="citar" data-bib="${esc(bibtex(t))}">Citar (BibTeX)</button>` : "");
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest(".citar");
+    if (!b) return;
+    const txt = b.dataset.bib;
+    let pre = b.parentElement.nextElementSibling;
+    if (!pre || !pre.classList.contains("bib")) { pre = document.createElement("pre"); pre.className = "bib"; pre.textContent = txt; b.parentElement.after(pre); }
+    else pre.hidden = !pre.hidden;
+    try { await navigator.clipboard.writeText(txt); b.textContent = "Copiado ✓"; } catch (e2) { b.textContent = "Selecione e copie abaixo"; }
+    setTimeout(() => { b.textContent = "Citar (BibTeX)"; }, 2500);
+  });
+
   const itemTrab = (t, comTag, abrir) => `<li class="item">
       <span class="ano">${t.ano ?? "—"}</span>
       <div>
@@ -32,12 +74,26 @@
         <p class="meta">${esc([t.com, t.onde].filter(Boolean).join(" · "))}</p>
         ${resumoDe(t) ? `<details class="abstract"${abrir ? " open" : ""}><summary>${t.tipo === "artigo" && !/^O artigo/.test(t.resumo) ? "Abstract" : "Resumo"}</summary><p>${esc(resumoDe(t))}</p></details>` : ""}
         ${t.lista?.length ? `<details class="abstract"><summary>Trabalhos avaliados (${t.lista.length})</summary><ul class="temas">${t.lista.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}
-        ${t.links.length ? `<div class="lks">${t.links.map(([r, u]) => lk(r, u)).join("")}</div>` : ""}
+        ${t.links.length || citar(t) ? `<div class="lks">${t.links.map(([r, u]) => lk(r, u)).join("")}${citar(t)}</div>` : ""}
       </div>
     </li>`;
 
   // Saudações
   $("#email2").textContent = PERFIL.email;
+  $("#identidade").innerHTML = IDENTIDADE.map(([r, u]) => `<a href="${esc(u)}" rel="me">${esc(r)}</a>`).join(" · ");
+  const tema = $("#tema");
+  const poeTema = (x) => {
+    document.documentElement.dataset.tema = x;
+    tema.textContent = x === "claro" ? "☾" : "☀";
+    tema.setAttribute("aria-label", x === "claro" ? "Usar tema escuro" : "Usar tema claro");
+    tema.title = tema.getAttribute("aria-label");
+  };
+  poeTema(document.documentElement.dataset.tema || "escuro");
+  tema.addEventListener("click", () => {
+    const x = document.documentElement.dataset.tema === "claro" ? "escuro" : "claro";
+    poeTema(x);
+    try { localStorage.setItem("wv-tema", x); } catch (e2) {}
+  });
   $("#perfis").innerHTML = PERFIL.links.map(([r, u]) => `<li><a href="${esc(u)}">${esc(r)}</a></li>`).join("");
 
   // Projetos (Pesquisa): os de colaboração ficam em Trabalhos › Projetos
