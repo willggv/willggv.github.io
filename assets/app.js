@@ -117,7 +117,8 @@
   const temMaterial = (t) => t.links.some(([r]) => /^slides|^v[ií]deo|^notas|^quadro/i.test(r));
   const desenhaTrab = () => {
     $("#filtros").innerHTML = [["todos", `Tudo (${TRABALHOS.length})`], ["material", `Com slides, notas ou vídeos (${TRABALHOS.filter(temMaterial).length})`], ...ORDEM.map((k) => [k, `${TIPOS[k]} (${contar(k)})`])]
-      .map(([k, r]) => `<button type="button" data-f="${k}" aria-pressed="${k === filtro}">${esc(r)}</button>`).join("");
+      .map(([k, r]) => `<button type="button" data-f="${k}" aria-pressed="${k === filtro}">${esc(r)}</button>`).join("")
+      + (filtro !== "todos" ? `<button type="button" class="limpar" data-f="todos">✕ Limpar filtro</button>` : "");
     const tipos = filtro === "todos" || filtro === "material" ? ORDEM : [filtro];
     $("#trab").innerHTML = tipos.map((k) => {
       const lst = TRABALHOS.filter((t) => t.tipo === k && (filtro !== "material" || temMaterial(t))).sort((a, b) => (b.ano ?? 0) - (a.ano ?? 0));
@@ -166,12 +167,15 @@
       const g = L.map((l, k) => [l, k]).filter(([l]) => l.regiao === r);
       return g.length ? `<li class="reg"><h3>${r}</h3><ul>${g.map(([l, k]) => item(l, k)).join("")}</ul></li>` : "";
     }).join("") + `<li class="reg"><h3>Fora do Brasil</h3><ul>${LUGARES_FORA.map((l) => item({ ...l, papeis: papeis(l) })).join("")}</ul></li>`;
+    $("#mapa-br").insertAdjacentHTML("afterend", `<button type="button" class="limpar" id="mapa-limpar" hidden>✕ Limpar seleção</button>`);
     const abre = (k) => {
       document.querySelectorAll("#lugares-lista [data-k]").forEach((li) => li.classList.toggle("on", li.dataset.k === String(k)));
       document.querySelectorAll("#mapa-br .pt").forEach((g) => g.classList.toggle("on", g.dataset.k === String(k)));
+      $("#mapa-limpar").hidden = k == null;
     };
+    $("#mapa-limpar").addEventListener("click", () => abre(null));
     $("#mapa-br").addEventListener("click", (e) => { const g = e.target.closest(".pt"); if (g) abre(g.dataset.k); });
-    $("#mapa-br").addEventListener("mouseover", (e) => { const g = e.target.closest(".pt"); if (g) document.querySelectorAll("#mapa-br .pt").forEach((x) => x.classList.toggle("on", x === g)); });
+    $("#mapa-br").addEventListener("mouseover", (e) => { const g = e.target.closest(".pt"); if (g) abre(g.dataset.k); });
     $("#mapa-br").addEventListener("keydown", (e) => { const g = e.target.closest(".pt"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); abre(g.dataset.k); } });
     $("#lugares-lista").addEventListener("mouseover", (e) => { const li = e.target.closest("[data-k]"); if (li) abre(li.dataset.k); });
   }
@@ -241,8 +245,12 @@
     $("#qres").innerHTML = res.map((x) => x.html).join("");
     mostra("busca", true);
   };
+  q.insertAdjacentHTML("afterend", `<button type="button" class="q-limpar" id="q-limpar" aria-label="Limpar busca" hidden>✕</button>`);
+  const qLimpar = $("#q-limpar");
+  q.addEventListener("input", () => { qLimpar.hidden = !q.value; });
+  qLimpar.addEventListener("click", () => { q.value = ""; qLimpar.hidden = true; buscar(); q.focus(); });
   q.addEventListener("input", buscar);
-  q.addEventListener("keydown", (e) => { if (e.key === "Escape") { q.value = ""; buscar(); } });
+  q.addEventListener("keydown", (e) => { if (e.key === "Escape") { q.value = ""; qLimpar.hidden = true; buscar(); } });
 
   // Navegação por #hash
   const VIEWS = ["inicio", "pesquisa", "trabalhos", "aulas", "orientacao", "trajetoria", "recomendacoes", "en"];

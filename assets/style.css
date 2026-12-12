@@ -255,3 +255,12 @@ details.grupo>summary:hover h2,details.rec>summary:hover h2{text-decoration:unde
 details.mat summary{cursor:pointer;color:var(--mute);font-size:15px}
 details.mat ul{margin:6px 0 0;padding-left:18px}
 details.mat li{margin:2px 0}
+/* limpar seleção */
+.busca{position:relative}
+.busca input{padding-right:34px}
+.busca input::-webkit-search-cancel-button{display:none}
+.q-limpar{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:#aaa;font-size:15px;cursor:pointer}
+.q-limpar:hover{background:#2a2a2a;color:#fff}
+.filtros button.limpar,#mapa-limpar{border-style:dashed;color:var(--mute)}
+#mapa-limpar{font:inherit;font-size:15px;min-height:40px;margin-top:10px;padding:6px 16px;border-radius:22px;border:1px dashed var(--linha);background:var(--bg2);cursor:pointer}
+.filtros button.limpar:hover,#mapa-limpar:hover{color:var(--ink)}
