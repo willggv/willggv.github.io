@@ -112,7 +112,7 @@ const TRABALHOS = [
   { tipo: "palestra", ano: 2026, titulo: "Diagramas de cordas: uma linguagem visual para álgebras de Hopf e categorias monoidais", com: "", onde: "Pós-Graduação UFPR, 25/10/2026", links: [["Slides", "https://drive.google.com/file/d/1JhTomL2dsdg52Vsi7IajeJhQAktm54aM/view?usp=sharing"]] },
   { tipo: "palestra", ano: 2026, titulo: "O Teorema Fundamental da Álgebra: uma demonstração elementar", com: "", onde: "VI Gaussemana UTFPR Curitiba, 08/10/2026", links: [["Evento", "https://www.even3.com.br/gaussemana-vi-776684/"], ["Slides", "https://drive.google.com/file/d/1vEQCE7H4I8UY0gaDxmfLzZXVZCX9kpjS/view?usp=sharing"]] },
   { tipo: "palestra", ano: 2026, titulo: "Introdução às ações parciais de grupos em conjuntos (e álgebras)", com: "", onde: "Ciclo de palestras para UFPA, 25/09/2026", links: [["Slides", "https://drive.google.com/file/d/1M5Nn1QfW33ZHhwKQ3bDZfJDXNwyT-Mcv/view?usp=sharing"], ["Vídeo", "https://youtu.be/oAgIE3p9cNg"]] },
-  { tipo: "palestra", ano: 2026, titulo: "Structural theorems for inverse semigroupoids: globalizations, McAlister triples and L-triples", com: "", onde: "SAL2026 (AAA109), Universidade de Ljubljana, Eslovênia, 07 a 09/06/2026", links: [["Evento", "https://aaa109sal2026.fmf.uni-lj.si/"]] },
+  { tipo: "palestra", ano: 2026, titulo: "Structural theorems for inverse semigroupoids: globalizations, McAlister triples and L-triples", com: "", onde: "SAL2026 (AAA109), Universidade de Ljubljana, Eslovênia, 07 a 09/06/2026 · palestra aceita, cancelada por causa do concurso da UTFPR", links: [["Evento", "https://aaa109sal2026.fmf.uni-lj.si/"]] },
   { tipo: "palestra", ano: 2026, titulo: "Structural Characterization of F-Inverse Semigroupoids through P-semigroupoids", com: "", onde: "XXVIII Escola de Álgebra, São Carlos, 29/06 a 03/07/2026", links: [["Evento", "https://algebra2026.icmc.usp.br/"], ["Slides", "https://drive.google.com/file/d/1ulW1h6fGkJ-rm7v6WGvss2zJV4S9zcb_/view?usp=sharing"]] },
   { tipo: "palestra", ano: 2026, titulo: "Structural theorems for inverse semigroupoids", com: "", onde: "III Encontro Categórico, UFJF, 25 a 29/05/2026", links: [["Evento", "https://terceiro.encontrocategorico.mat.br/"], ["Slides", "https://drive.google.com/file/d/1xPvgLB4UmcSf0LKgMnlMk2-D8pBsQw45/view?usp=drive_web"], ["Vídeo", "https://www.youtube.com/live/eIfwFXrofp8?t=21889"]] },
   { tipo: "palestra", ano: 2026, titulo: "F inverse semigroupoids", com: "", onde: "XVI Simpósio de Álgebra, UFPR, 09 e 10/02/2026", links: [["Evento", "http://www.mat.ufpr.br/verao/2026.html"], ["Slides", "https://drive.google.com/file/d/1_PTbkrXCoiUt2FVeYq-0aBgQMRbKIzKN/view?usp=sharing"], ["Foto 1", "https://drive.google.com/file/d/1nNIi3L0qheG-hNFEMPggKgAjkMLLgN9w/view?usp=sharing"], ["Foto 2", "https://drive.google.com/file/d/11KuLIWtNmehLyeDhjtgfGs2wao_iiurv/view?usp=sharing"]] },
@@ -331,7 +331,7 @@ const LUGARES = [
   { cidade: "Florianópolis", uf: "SC", regiao: "Sul", lat: -27.60, lon: -48.55, chave: /UFSC/, trabalho: true, nota: "UFSC" },
   { cidade: "Porto Alegre", uf: "RS", regiao: "Sul", lat: -30.03, lon: -51.22, chave: /UFRGS/ },
 ];
-const LUGARES_FORA = [{ cidade: "Cidade do México", pais: "México", chave: /México/, nota: "CATA 25-O" }, { cidade: "Ljubljana", pais: "Eslovênia", chave: /Ljubljana/, nota: "SAL2026" }];
+const LUGARES_FORA = [{ cidade: "Cidade do México", pais: "México", chave: /México/, nota: "CATA 25-O" }];
 
 // Trabalhos › Projetos
 const QUADRIVIUM = [
