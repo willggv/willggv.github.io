@@ -34,6 +34,7 @@ const COLABORADORES = [
   ["Leonardo Duarte Silva", "UFRGS", "https://orcid.org/0000-0002-7007-6532", "assets/fotos/colab/leonardo.jpg"],
   ["Javier Méndez", "FURG", "https://www.researchgate.net/profile/Javier-Mendez-Alfonso", "assets/fotos/colab/javier.jpg"],
   ["Mayck Brando Santos Moreira", "Unicamp", "", "assets/fotos/colab/mayck.jpg"],
+  ["Oscar Armando Hernández Morales", "UFPA", "https://www.instagram.com/oscarmoralesufpa/", "assets/fotos/colab/oscar.jpg"],
   ["Paolo Saracco", "Università di Torino", "https://paolo.saracco.web.ulb.be", "assets/fotos/colab/paolo.jpg"],
   ["Rafael Haag Petasny", "UFRGS", "", "assets/fotos/colab/rafael.jpg"],
   ["William Hautekiet", "ULB, Bélgica", "https://arxiv.org/search/?searchtype=author&query=Hautekiet%2C+W", "assets/fotos/colab/william.jpg"],
