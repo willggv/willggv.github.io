@@ -1,0 +1,345 @@
+% Variáveis ocultas: de subs para subs — versão 2.0 (dezembro de 2026)
+% Willian Velasco. Revisão da versão 1.0 (2023), feita a partir do PDF original.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage[light,semibold]{plex-serif}
+\usepackage[scale=.92]{plex-sans}
+\usepackage[a4paper,margin=2.4cm,top=2.6cm,bottom=2.6cm]{geometry}
+\usepackage{amssymb,graphicx,xcolor,enumitem,microtype,titlesec,fancyhdr,array,booktabs,tabularx}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{lousa}{HTML}{1F2223}
+\definecolor{giz}{HTML}{2E6B5E}
+\definecolor{cinza}{HTML}{6B6F70}
+\definecolor{papel}{HTML}{F3F1EA}
+
+\hypersetup{colorlinks=true,urlcolor=giz,linkcolor=lousa}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{.35em}
+\linespread{1.08}
+
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{lousa}}{}{0pt}{}[\vspace{2pt}{\color{giz}\titlerule[1.2pt]}]
+\titleformat{\subsection}{\sffamily\bfseries\large\color{giz}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{14pt}
+\titlespacing*{\subsection}{0pt}{14pt}{6pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small\sffamily\color{cinza}Variáveis ocultas · de subs para subs}
+\fancyhead[R]{\small\sffamily\color{cinza}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\sffamily\color{cinza}\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=4pt}
+
+\newtcolorbox{dica}[1][]{enhanced,breakable,colback=papel,colframe=giz,boxrule=0pt,leftrule=3pt,arc=0pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,fonttitle=\sffamily\bfseries,coltitle=giz,colbacktitle=papel,
+  attach title to upper={\ },title={#1}}
+\newtcolorbox{novo}{enhanced,breakable,colback=white,colframe=giz,boxrule=.6pt,arc=2pt,left=10pt,right=10pt,
+  top=6pt,bottom=6pt,title={\sffamily\bfseries Novo na versão 2.0},colbacktitle=giz,coltitle=white,fonttitle=\small}
+
+\newcommand{\figura}[3][.9]{\begin{center}\includegraphics[width=#1\linewidth]{#2}\par\vspace{3pt}{\small\color{cinza}#3}\end{center}}
+\newcommand{\caixa}{\raisebox{-1pt}{\large$\square$}\ }
+
+\begin{document}
+
+% ---------------- capa ----------------
+\begin{titlepage}
+\newgeometry{margin=0pt}
+\noindent\includegraphics[width=\paperwidth,height=.52\paperheight,keepaspectratio=false]{capa.jpg}\par
+\vspace{1.4cm}
+\begin{minipage}{\paperwidth}\leftskip=2.4cm\rightskip=2.4cm
+{\sffamily\bfseries\fontsize{40}{44}\selectfont\color{lousa} Variáveis ocultas\par}
+\vspace{.3cm}
+{\sffamily\Large\color{giz} De subs para subs\par}
+\vspace{1.2cm}
+{\large Willian Velasco\par}
+\vspace{.2cm}
+{\color{cinza}Versão 2.0 · dezembro de 2026 (versão 1.0: 2023)\par
+\href{https://willianvelasco.com.br}{willianvelasco.com.br}\par}
+\vfill
+{\small\color{cinza} Pode copiar, imprimir e repassar. Utilize com uma boa dose de sensibilidade.\par}
+\vspace{1.6cm}
+\end{minipage}
+\restoregeometry
+\end{titlepage}
+
+% ---------------- motivação ----------------
+\section{A motivação para estas notas}
+
+A origem destas notas, assim como de muitas outras, é motivada pela insatisfação do autor.
+
+Em meio a grupos de e-mail, corredores de departamentos e esquinas (nem tão) obscuras, sempre se fala a respeito do índice alarmante de reprovações. Mais especificamente, aquelas em disciplinas iniciais ofertadas pelos departamentos de matemática, como Cálculo e Álgebra Linear.
+
+Existem diversos motivos, tanto para a evasão quanto para a reprovação de calouros nesses cursos. Porém, um aspecto sempre fica oculto: grande parte destes cursos é ministrada por uma moçada jovem, sobrecarregada e com contrato de curta duração. São os professores e professoras substitutos, ou apenas \emph{subs}, para facilitar. Este texto é uma tentativa de ajuda a vocês.
+
+Após conversas particulares, recebi incentivos (obrigado, Edrx) para expor algumas ideias e compartilhar algumas experiências. Nada muito elaborado, nem inovador. Apenas o básico, de maneira clara e sem rodeios.
+
+As informações estão organizadas em três momentos, e mais um extra:
+\begin{itemize}
+  \item \textbf{Antes da aula:} organização do cronograma e dos conteúdos.
+  \item \textbf{Durante a aula:} dinâmica das aulas, modelos de prova e de listas, aplicação das provas.
+  \item \textbf{Após a aula:} relatórios de notas, pedidos de revisão e o fechamento da disciplina.
+  \item \textbf{Extra classe:} a vida de sub fora da sala de aula.
+\end{itemize}
+
+Entendam o que virá a seguir como um compartilhamento de informações (não embasadas cientificamente) que eu não tive, mas que ajudariam muito e tornariam algumas coisas menos complicadas.
+
+\begin{dica}[Sobre esta versão.]
+A versão 1.0 é de 2023. Esta revisão traz o que aprendi desde então, incorpora as dicas práticas da \emph{Cartilha do Professor Substituto} que preparei para o DAMAT/UTFPR em 2026 e acrescenta três temas: a primeira semana, turmas grandes e cuidar de si. As notas ficam com o \emph{como dar aula}, que vale em qualquer instituição; a cartilha fica com o \emph{que a lei garante}: contrato, direitos, deveres e contatos. As duas estão em \href{https://willianvelasco.com.br/\#projetos}{willianvelasco.com.br}, em Projetos.
+\end{dica}
+
+\begin{center}\itshape Utilize com uma boa dose de sensibilidade, W.\end{center}
+
+% ---------------- antes da aula ----------------
+\newpage
+\section{Antes da aula}
+
+Usualmente, após a convocação e os trâmites burocráticos, você, sub, receberá as disciplinas que lecionará no período letivo. Neste momento, caso o tempo permita, você pode se familiarizar com as disciplinas e planejar o cronograma do semestre.
+
+As informações burocráticas de que você precisará devem estar disponíveis no site da instituição ou do departamento, com termos similares a ``programa de disciplinas'', ``calendário acadêmico'', ``ensalamento'' e ``regimento''. A partir desta busca, você encontrará:
+\begin{itemize}
+  \item \textbf{programa de disciplinas:} ementas, carga horária e bibliografias;
+  \item \textbf{calendário acadêmico:} início e término do período letivo, feriados e dias letivos, período de recuperações ou exames finais;
+  \item \textbf{ensalamento:} salas alocadas para as suas disciplinas (cuidado com salas pequenas e com quadros ruins);
+  \item \textbf{regimento:} informações técnicas e burocráticas da instituição e do departamento, incluindo as regras de avaliação.
+\end{itemize}
+
+A partir destes dados, você poderá distribuir os conteúdos e as datas das provas. Um planejamento detalhado facilita o andamento das aulas e ajuda a ver a disciplina por um panorama mais amplo. Claro, este processo pode ser adaptado e melhorado ao longo das semanas.
+
+Por exemplo, vejam a ficha de uma disciplina de Cálculo 1 para o curso de graduação em matemática:
+
+\figura{fig/ficha.png}{Ficha da disciplina: natureza, carga horária e ementa.}
+\figura[.85]{fig/biblio.png}{Bibliografia básica e complementar da mesma ficha.}
+
+\subsection{Monte o cronograma de trás para frente}
+
+Combinando as informações do calendário com o programa da disciplina, um possível planejamento, com entradas semanais, é apresentado nas imagens seguintes. A estratégia é começar retroativamente, a partir das provas de recuperação: um semestre bem planejado começa pelo último dia. Assim é possível ter uma boa noção dos intervalos entre as provas regulares, e nada fica espremido na última semana.
+
+\begin{enumerate}
+  \item No calendário acadêmico, marque o último dia letivo e a data-limite para lançar as notas finais.
+  \item Reserve a última semana para a segunda chamada e a reavaliação (ou exame final).
+  \item Volte no calendário e posicione a última prova, depois a penúltima e assim por diante. Confira no regimento o prazo mínimo entre a divulgação de uma nota e a avaliação seguinte (na UTFPR, 5 dias corridos).
+  \item Risque feriados, semana acadêmica e eventos do campus.
+  \item Só então distribua o conteúdo nas aulas que sobraram, deixando uma ou duas aulas de folga para imprevistos.
+\end{enumerate}
+
+\figura[.62]{fig/obj.png}{Objetivos do curso, na ordem em que serão vistos.}
+\figura{fig/cron1.png}{}
+\figura{fig/cron2.png}{}
+\figura{fig/cron3.png}{}
+\figura{fig/cron4.png}{Cronograma semanal de Cálculo 1, montado a partir das provas e da recuperação.}
+
+De acordo com o regimento e os direcionamentos do departamento, as avaliações e a frequência podem ser determinadas pelo sub, assim como a flexibilidade para alterar a bibliografia, adicionando ou excluindo títulos.
+
+\figura{fig/aval.png}{Avaliações e frequência, como apresentadas aos estudantes.}
+\figura{fig/refs.png}{Referências principais.}
+
+O modelo apresentado é apenas uma possibilidade. O ideal é se organizar e informar os estudantes, para que eles possam se programar. Os modelos que uso para planejamento, provas e aulas estão no meu site, na página Aulas, em ``Programa e template''.
+
+Caso tenha familiaridade, ou oportunidade, interagir com os demais professores do departamento pode ajudar. Alguns professores, por lecionarem há mais tempo, podem ter notas de aula, provas anteriores e uma boa ideia do ritmo usual da turma. Em disciplinas com várias turmas, alinhe o conteúdo e as datas das provas com os colegas, e mantenha a linguagem e a notação das outras turmas.
+
+\begin{novo}
+\textbf{A primeira semana.} Um checklist do que fazer entre a convocação e a primeira aula:
+\begin{itemize}[label=\caixa,leftmargin=1.8em]
+  \item entregar a documentação no prazo (em geral, poucos dias úteis após a convocação);
+  \item pedir o e-mail institucional e o acesso ao sistema acadêmico e ao Moodle;
+  \item conhecer a chefia e a secretaria do departamento, e perguntar quem já deu as suas disciplinas;
+  \item visitar as salas do ensalamento e testar quadro, projetor e tomadas;
+  \item conferir a data de fim do contrato e compará-la com a data-limite das notas;
+  \item montar o cronograma (de trás para frente) e o plano de ensino;
+  \item preparar a primeira aula: apresentação, critérios de avaliação, horário de atendimento e canais oficiais.
+\end{itemize}
+\end{novo}
+
+% ---------------- durante a aula ----------------
+\newpage
+\section{Durante a aula}
+
+Alguns anos atrás, os subs eram jovens recém-saídos da graduação e do mestrado. A dinâmica atual é diferente: muitos subs têm doutorado e estão à procura de emprego ou de bolsas. Independentemente disso, a experiência em sala de aula pode variar, e as exigências do departamento podem mudar de centro para centro.
+
+Destaco os seguintes pontos que levo em consideração no desenvolvimento dos cursos:
+\begin{itemize}
+  \item motivação dos conceitos a serem estudados;
+  \item muitos exemplos computacionais e teóricos;
+  \item uma boa didática (isto é, organização no quadro, clareza na explicação, discussão de diversos exemplos e letra legível);
+  \item escolha de um material de referência claro e adequado ao nível do curso, e indicação de materiais complementares (livros, notas de aula ou vídeos);
+  \item estimular a participação dos estudantes, legitimando suas perguntas, dúvidas, comentários e sugestões;
+  \item correlação com outras áreas da matemática.
+\end{itemize}
+
+Os estudantes, em geral, gostam de ter acesso às notas de aula. Uso uma mesa digitalizadora e já elaboro em PDF as notas que usarei durante as aulas, como nos exemplos abaixo.
+
+\begin{center}
+\includegraphics[width=.48\linewidth]{fig/notas1.png}\hfill\includegraphics[width=.48\linewidth]{fig/notas2.png}\par\vspace{3pt}
+{\small\color{cinza}Notas de aula manuscritas, preparadas antes da aula.}
+\end{center}
+
+Na elaboração destas notas manuscritas, utilizo:
+\begin{itemize}
+  \item \href{https://xournalpp.github.io}{Xournal++}, para escrever as aulas;
+  \item uma mesa digitalizadora Wacom (para usar no Linux, veja \href{https://linuxwacom.github.io/}{linuxwacom.github.io});
+  \item para tablet Android, um aplicativo similar é o \href{http://www.xiangzuobiji.com/}{Touchnotes};
+  \item meus modelos para palestras e aulas, disponíveis no meu site, na página Aulas.
+\end{itemize}
+
+\subsection{Provas}
+
+Acredito que o momento das provas não deve ser temido. Ele é apenas uma formalização dos trâmites burocráticos inerentes ao ensino. Procuro deixar explícito o estilo das provas e das questões.
+
+Idealmente, as provas deveriam ser baseadas nas listas de exercícios e no material de sala de aula. Usualmente, as provas são formadas por quatro questões, com dois ou três itens cada. Um exemplo, com mais detalhes: uma questão similar a algum exercício da lista; outra que seja um exemplo tratado em sala; um exercício teórico, de demonstração; e um exercício ``inédito''.
+
+Com relação ao modelo de prova, geralmente o departamento tem um modelo predominante. Este mesmo modelo pode ser usado para as listas de exercícios. A imagem a seguir mostra um modelo simples.
+
+\figura[.5]{fig/prova.png}{Um modelo simples de prova (o mesmo serve para as listas).}
+
+O momento da aplicação das provas é delicado e requer muita atenção. Caso necessário, procure ajuda e amplie o número de ``fiscais'' durante a prova.
+
+\begin{novo}
+\textbf{Avaliações que funcionam.} Algumas práticas que a experiência (e a cartilha do DAMAT) confirmaram:
+\begin{itemize}
+  \item \textbf{Três provas em vez de duas.} O conteúdo fica em blocos menores, um mau resultado pesa menos na média e a correção acontece em três momentos previsíveis.
+  \item \textbf{Respeite os prazos do regimento.} Divulgue cada nota com antecedência em relação à avaliação seguinte; o estudante tem direito de ver a prova corrigida, com os critérios de correção.
+  \item \textbf{Gabarito comentado antes de corrigir.} Acelera a correção e responde de antemão aos pedidos de vista.
+  \item \textbf{Duas versões de prova (A e B)}, com questões equivalentes, para reduzir a cola.
+  \item \textbf{Frequência em dia.} Registre a chamada a cada aula; acumular para o fim do semestre gera erro e reclamação.
+\end{itemize}
+\end{novo}
+
+\subsection{Comunicação com a turma}
+
+Uma ferramenta que facilita a comunicação entre subs e estudantes é o Moodle. A vantagem é que podem ser usados fóruns para dúvidas, em que as conversas são vistas por toda a turma, além de as postagens serem endereçadas diretamente aos estudantes. Centralize nele o plano de ensino, as listas, os gabaritos e os avisos, e evite usar o WhatsApp pessoal como canal oficial: avisos importantes vão pelo Moodle ou pelo e-mail institucional, que ficam registrados.
+
+Por exemplo, veja como ficou a disciplina de Cálculo 1:
+
+\figura[.55]{fig/moodle.png}{A página da disciplina no Moodle, organizada por tópicos e provas.}
+
+\begin{novo}
+\textbf{Turmas grandes.} Com cinquenta, sessenta estudantes por turma, algumas práticas fazem diferença:
+\begin{itemize}
+  \item divulgue um \textbf{horário fixo de atendimento} e mantenha-o: isso concentra as dúvidas;
+  \item dê \textbf{listas com as respostas finais}, para o estudante conferir sozinho;
+  \item pergunte à chefia se a disciplina tem \textbf{monitoria} e divulgue os horários;
+  \item indique aos estudantes um método de estudo (veja o apêndice).
+\end{itemize}
+\end{novo}
+
+% ---------------- após a aula ----------------
+\newpage
+\section{Após a aula}
+
+O momento final pode ser tão estressante quanto parece. Muitas atividades ocorrem simultaneamente e os prazos finais são, geralmente, curtos. A organização das etapas anteriores pode suavizar o fechamento da disciplina.
+
+Em linhas gerais, ao final do período letivo é necessário:
+\begin{itemize}
+  \item corrigir a última prova e divulgar as notas: se possível, reserve uma semana ``livre'' entre a última prova e os exames finais (verifique os prazos mínimos exigidos pela instituição);
+  \item atender aos pedidos de revisão, que provavelmente serão muitos neste momento (em geral, de notas às margens da aprovação ou da reprovação direta): cada caso é um caso;
+  \item fechar as notas e as médias: use uma planilha alimentada após cada prova;
+  \item corrigir os exames finais e divulgar as médias finais;
+  \item atender aos pedidos de revisão dos exames;
+  \item transpor as médias finais para o sistema da instituição.
+\end{itemize}
+
+Observem que o final do semestre demanda um esforço adicional, em parte por causa dos prazos curtos e da pressão dos estudantes. Calma e paciência, logo acaba.
+
+\begin{novo}
+\textbf{Antes que o contrato acabe.}
+\begin{itemize}
+  \item Confira a data de fim do contrato e compare com a data-limite das notas. Se o contrato terminar antes, combine com a chefia como fechar as notas a tempo.
+  \item Guarde cópias do plano de ensino, das provas, das notas e da frequência até o semestre ser encerrado.
+  \item Combine as férias logo no início: o gozo normalmente coincide com o recesso acadêmico.
+\end{itemize}
+\end{novo}
+
+% ---------------- extra classe ----------------
+\newpage
+\section{Extra classe}
+
+A experiência como sub pode ser agridoce, dependendo do que cada um almeja. Por um lado, estamos próximos do lugar onde gostaríamos de atuar profissionalmente; por outro, nossos contratos nos permitem apenas lecionar (no caso das instituições federais). Isso se deve, em parte, ao caráter temporário da função e à instabilidade das renovações semestrais. Não assuma tarefas fora do contrato (coordenações, bancas, projetos) sem o aval da chefia.
+
+Geralmente, as instituições estaduais são mais flexíveis com relação à atuação dos subs. Eles podem orientar TCCs e ICs e até participar de comissões. Estas oportunidades enriquecem o currículo e podem render pontinhos cruciais em um (vindouro) concurso.
+
+Perguntem, informem-se e conversem. Neste momento muitas oportunidades podem surgir, e a sua carreira pode estar apenas começando\ldots\ ou não; um pouco de pessimismo (ou realidade) não faz mal.
+
+\begin{novo}
+\textbf{Cuidando de si.} A carga do sub costuma ser alta: muitas turmas, disciplinas novas a cada semestre e a incerteza da renovação.
+\begin{itemize}
+  \item Reaproveite: notas, listas e provas de um semestre servem de base para o próximo.
+  \item Proteja um tempo fixo por semana para a sua pesquisa ou para estudar para concursos; ele some primeiro.
+  \item Saber dizer não a tarefas fora do contrato também é cuidar da carreira.
+  \item Converse com outros subs e com o sindicato. Muita angústia vem de dúvidas que alguém já resolveu.
+  \item Se o cansaço virar sofrimento, procure ajuda. Nas federais, o serviço de saúde do servidor (SIASS) também atende os contratados.
+\end{itemize}
+\end{novo}
+
+\vspace{.6cm}
+\begin{center}
+\includegraphics[width=.55\linewidth]{fig/eg.png}\par\vspace{4pt}
+\begin{minipage}{.8\linewidth}\small\itshape\color{cinza}
+Em Princeton, Einstein e Gödel faziam juntos, quase todos os dias, o caminho a pé entre o Instituto de Estudos Avançados e suas casas. Já no fim da vida, Einstein teria dito que ia ao Instituto só para ter o privilégio de voltar caminhando com Gödel. Muito do que importa no ofício não está nos regimentos nem nos artigos: passa nessas conversas de corredor, de colega para colega. Estas notas querem ser essa caminhada, de subs para subs.
+\end{minipage}
+\end{center}
+
+\begin{center}\itshape Divirtam-se! Até mais, W.\end{center}
+
+% ---------------- resumo ----------------
+\newpage
+\section{Página-resumo}
+{\small Para imprimir e deixar na mesa.}
+
+\vspace{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\sffamily\bfseries Antes da aula & \sffamily\bfseries Durante a aula & \sffamily\bfseries Após a aula \\
+\midrule
+\caixa Ler programa, calendário, ensalamento e regimento\par
+\caixa Visitar as salas\par
+\caixa Conferir o fim do contrato\par
+\caixa Cronograma de trás para frente, com folgas\par
+\caixa Falar com quem já deu a disciplina\par
+\caixa Plano de ensino divulgado na 1.ª aula
+&
+\caixa Notas de aula prontas antes da aula\par
+\caixa Chamada registrada em toda aula\par
+\caixa Listas com respostas finais\par
+\caixa Atendimento em horário fixo\par
+\caixa Gabarito comentado antes de corrigir\par
+\caixa Prova A/B e fiscais suficientes\par
+\caixa Avisos só no Moodle ou e-mail
+&
+\caixa Semana livre antes do exame\par
+\caixa Planilha de notas em dia\par
+\caixa Revisões: cada caso é um caso\par
+\caixa Médias lançadas no sistema\par
+\caixa Cópias de provas, notas e frequência\par
+\caixa Fechamento antes do fim do contrato
+\\
+\bottomrule
+\end{tabularx}
+
+\vspace{.8cm}
+\begin{dica}[E fora da sala.]
+Pergunte, informe-se e converse com outros subs. Proteja um tempo para você. Direitos, contrato e contatos estão na \emph{Cartilha do Professor Substituto}.
+\end{dica}
+
+% ---------------- apêndice ----------------
+\section*{Apêndice: para entregar aos estudantes}
+\addcontentsline{toc}{section}{Apêndice}
+\markboth{Apêndice}{}
+
+Boa parte das reprovações vem da falta de técnicas de estudo: no ensino superior são necessários métodos diferentes dos que bastavam no ensino médio. Dois materiais que costumo indicar às turmas, ambos no meu site:
+\begin{itemize}
+  \item \textbf{Como estudar} (página Aulas): estudar para aprender, rotina de estudos, métodos e saúde mental.
+  \item \textbf{Como montar um roteiro de estudo} (página Orientação): um método em sete passos para transformar ementa, notas, livro e videoaulas num caminho curto até a prova, com um modelo para baixar e adaptar.
+\end{itemize}
+
+\vfill
+{\small\color{cinza}
+\textbf{Créditos.} Versão 1.0 (2023) elaborada no template ElegantBook. Imagem da capa e foto de Einstein e Gödel: fonte indicada na versão 1.0 (crédito completo a confirmar). Agradecimentos a Edrx pelo incentivo.\par}
+
+\end{document}
