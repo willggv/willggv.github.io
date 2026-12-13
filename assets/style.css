@@ -313,3 +313,4 @@ main,.rodape{zoom:var(--zoom,1)}
 .foto-proj figcaption{font-size:15px;color:var(--mute);font-style:italic}
 @media(max-width:700px){.foto-proj{grid-template-columns:1fr}}
 .textos.guias{display:block;columns:auto}
+.foto-proj .credito{font-style:normal;display:block;margin-top:4px;font-size:13px}
