@@ -263,10 +263,18 @@
     itemProj("2026", "LEMMA", lemma.url, "Com Yuri Ximenes Lecca · pesquisa e divulgação", LEMMA_TXT.map((p) => `<p class="txt-proj">${esc(p)}</p>`).join("")
       + sub("Artigos com o Yuri", yuri.length, `<ul class="lista">${yuri.map((t) => itemTrab(t, false, false)).join("")}</ul>`)
       + sub("Textos de divulgação", TEXTOS.length, `<div class="textos">${TEXTOS.map((t) => `<details class="txt"><summary><span class="serie">${esc(t.serie)}</span> ${esc(t.titulo)}</summary><div class="corpo">${t.html}</div></details>`).join("")}</div>`), [["lemmagrp.com", lemma.url]]),
+    itemProj("2023", "Variáveis ocultas", "", "De subs para subs · notas (2023) e Cartilha do Professor Substituto (DAMAT/UTFPR, 2026)",
+      `<figure class="foto-proj"><img src="assets/fotos/einstein-godel.jpg" alt="Einstein e Gödel caminhando de costas por um gramado em Princeton, com uma casa ao fundo" loading="lazy"><figcaption>${esc(VARIAVEIS_FOTO)}</figcaption></figure>` + VARIAVEIS_TXT.map((p) => `<p class="txt-proj">${esc(p)}</p>`).join(""),
+      [["Notas Variáveis ocultas, v1.0 (PDF)", "materiais/variaveis-ocultas/variaveis-ocultas-2023.pdf"], ["Cartilha do Professor Substituto (PDF)", "materiais/variaveis-ocultas/cartilha-substitutos-damat.pdf"], ["Fonte da cartilha em LaTeX, para adaptar (.tex)", "materiais/variaveis-ocultas/cartilha-substitutos-damat.tex"]]),
     itemProj("2024", "ACERMAT", "", "UTFPR · projeto de extensão · 2024 a 2025", `<p class="txt-proj">${esc(acermat.txt)}</p>`, []),
   ];
   $("#proj-trab").innerHTML = `<details class="grupo" id="t-projetos" open><summary><h2>Projetos <small>${projs.length}</small></h2></summary><ul class="lista">${projs.sort((x, y) => x[0].localeCompare(y[0], "pt")).map((x) => x[1]).join("")}</ul></details>`;
   const irProjetos = () => setTimeout(() => document.getElementById("t-projetos")?.scrollIntoView({ block: "start" }), 60);
+
+  // Guias (Orientação e Aulas)
+  const guia = (g) => `<details class="txt"><summary>${esc(g.titulo)}</summary><div class="corpo">${g.html}</div></details>`;
+  $("#guias-orient").innerHTML = GUIAS_ORIENT.map(guia).join("");
+  $("#guias-aulas").innerHTML = GUIAS_AULAS.map(guia).join("");
 
   // Aulas
   $("#aulas-lista").innerHTML = [...AULAS].sort((x, y) => x.nome.localeCompare(y.nome, "pt")).map((a) => {

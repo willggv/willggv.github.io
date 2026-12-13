@@ -301,3 +301,15 @@ main,.rodape{zoom:var(--zoom,1)}
 [data-tema=claro] pre.bib{background:#fff}
 [data-tema=claro] .lks a[data-k=slides],[data-tema=claro] .lks a[data-k=video]{border-color:#777}
 .abstract p{white-space:pre-line}
+
+/* guias e Variáveis ocultas */
+.guias .txt summary{font-size:19px}
+.guias .corpo h4{margin:1.1em 0 .4em;font-size:17px}
+.guias .corpo ul{margin:0 0 .9em;padding-left:1.2em}
+.guias .corpo li{margin:.25em 0}
+.guias .corpo .lks{margin-top:.6em}
+.foto-proj{margin:8px 0 12px;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;align-items:start}
+.foto-proj img{width:100%;height:auto;border-radius:4px;filter:grayscale(1)}
+.foto-proj figcaption{font-size:15px;color:var(--mute);font-style:italic}
+@media(max-width:700px){.foto-proj{grid-template-columns:1fr}}
+.textos.guias{display:block;columns:auto}
