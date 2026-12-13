@@ -314,3 +314,5 @@ main,.rodape{zoom:var(--zoom,1)}
 @media(max-width:700px){.foto-proj{grid-template-columns:1fr}}
 .textos.guias{display:block;columns:auto}
 .foto-proj .credito{font-style:normal;display:block;margin-top:4px;font-size:13px}
+.vinculo .grupos{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px;padding-top:14px;border-top:1px solid var(--linha)}
+.vinculo .grupos .inst{font-size:18px}
