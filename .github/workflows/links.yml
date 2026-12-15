@@ -1,6 +1,8 @@
 # Toda segunda-feira verifica os links do site (Drive, Dropbox, eventos...).
 # Se algum estiver quebrado, abre (ou atualiza) uma issue "Links quebrados no site",
 # e o GitHub te avisa por e-mail.
+# hdl.handle.net e math.clemson.edu ficam de fora: abrem no navegador, mas o
+# certificado SSL deles falha no verificador (falso positivo).
 name: Verificar links
 on:
   schedule:
@@ -25,6 +27,7 @@ jobs:
             --exclude "linkedin\.com|instagram\.com|researchgate\.net|scholar\.google|amazon\.com|goodreads\.com|nytimes\.com|fonts\.g"
             --exclude "^https?://(localhost|127\.0\.0\.1)"
             --exclude "willianvelasco\.com\.br"
+            --exclude "hdl\.handle\.net|math\.clemson\.edu"
             index.html curriculo.html assets/data.js assets/textos.js
           output: ./relatorio-links.md
           fail: false
