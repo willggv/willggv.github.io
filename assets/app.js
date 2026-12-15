@@ -329,7 +329,7 @@
   q.addEventListener("keydown", (e) => { if (e.key === "Escape") { q.value = ""; qLimpar.hidden = true; buscar(); } });
 
   // Navegação por #hash
-  const VIEWS = ["inicio", "pesquisa", "trabalhos", "aulas", "orientacao", "trajetoria", "recomendacoes", "en"];
+  const VIEWS = ["inicio", "pesquisa", "trabalhos", "aulas", "orientacao", "trajetoria", "recomendacoes", "sobre", "en"];
   function mostra(v, busca) {
     if (!busca) antes = v;
     document.querySelectorAll(".view").forEach((s) => (s.hidden = s.id !== "v-" + v));
