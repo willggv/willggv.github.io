@@ -196,9 +196,9 @@ const ORIENTANDOS = [
 
 // Projetos e grupos dos quais participo
 const PROJETOS = [
-  { nome: "LEMMA", url: "https://lemmagrp.com/", txt: "Colaboro com Yuri Ximenes Lecca no LEMMA, um grupo de pesquisa, debate e colaboração em provas, tipos, lógica, matemática e programação. Participo com pesquisa e escrevendo textos de divulgação." },
+  { nome: "LEMMA", url: "https://lemmagrp.com/", txt: "Colaboro com Yuri Ximenes Lecca no LEMMA, um grupo de pesquisa, debate e colaboração em provas, tipos, lógica, matemática e programação. Participo com pesquisa, escrevendo textos de divulgação e com revisão, reescrita e leitura crítica dos artigos." },
   { nome: "Projeto Irerê", url: "https://irere.org", txt: "O Irerê é um projeto de estudos dirigidos: pós-graduandos e pesquisadores orientam graduandos no estudo de um tópico de matemática, com encontros semanais e um material final (notas, vídeo, software ou visualização). Em 2026/2 foram 38 participantes. Participei orientando Deivianny Coelho (UFPA) em Álgebra Linear Gráfica." },
-  { nome: "Quadrivium: a Curry–Howard Atlas", url: "https://vcvpaiva.github.io/quadrivium/", txt: "Participo do projeto Quadrivium, coordenado pela professora Valeria de Paiva: um atlas aberto da correspondência de Curry–Howard. Cada entrada toma uma lógica e registra suas quatro facetas (a lógica, a teoria de tipos, a álgebra e a categoria) e quão forte é a conexão entre cada par delas." },
+  { nome: "Quadrivium: a Curry–Howard Atlas", url: "https://vcvpaiva.github.io/quadrivium/", txt: "Participo do projeto Quadrivium, coordenado pela professora Valeria de Paiva: um atlas aberto da correspondência de Curry–Howard. Cada entrada toma uma lógica e registra suas quatro facetas (a lógica, a teoria de tipos, a álgebra e a categoria) e quão forte é a conexão entre cada par delas. Em colaboração com o Mayck Brando Santos Moreira, estamos desenvolvendo materiais que serão adicionados ao atlas como labnotes." },
   { nome: "Álgebra, Geometria e Topologia (CNPq)", url: "http://dgp.cnpq.br/dgp/espelhogrupo/8269290370363257", txt: "Grupo de pesquisa certificado no Diretório de Grupos do CNPq." },
   { nome: "ACERMAT (UTFPR)", url: "", txt: "Projeto de extensão de formação de professores e Recursos Educacionais Abertos. Escrevo roteiros e gravo videoaulas de Geometria Analítica para o canal da UTFPR no YouTube." },
 ];
@@ -336,7 +336,8 @@ const LUGARES_FORA = [{ cidade: "Cidade do México", pais: "México", chave: /M�
 const QUADRIVIUM = [
   "A correspondência de Curry–Howard diz que provas são programas e proposições são tipos; a parte de Lawvere e Lambek acrescenta que ambos são morfismos e objetos de uma categoria adequada. Para a lógica intuicionista esse quadro é completo, e para a lógica linear é bem desenvolvido, mas para a maioria das lógicas ninguém registrou quais partes dele valem.",
   "O Quadrivium é um atlas desses casos. Cada entrada toma uma lógica e registra suas quatro facetas, a lógica, a teoria de tipos, a álgebra e a categoria, junto com a força da conexão entre cada par delas (isomorfismo, equivalência, algebrizável, parcial, em aberto…). O atlas se liga à Encyclopedia of Proof Systems e ao banco de dados Categories, Algebras and Logics, e as notas de laboratório desenvolvem as questões mais difíceis que as entradas levantam.",
+  "Em colaboração com o Mayck Brando Santos Moreira, estamos desenvolvendo materiais que serão adicionados ao atlas como labnotes.",
 ];
 const LEMMA_TXT = [
-  "O LEMMA é um grupo de pesquisa, debate e colaboração em provas, tipos, lógica, matemática e programação, com uma comunidade aberta no Discord. Colaboro com Yuri Ximenes Lecca em artigos de pesquisa e escrevo textos de divulgação sobre o fazer científico: carreira, escrita, leitura, palestras, filosofia e história da matemática.",
+  "O LEMMA é um grupo de pesquisa, debate e colaboração em provas, tipos, lógica, matemática e programação, com uma comunidade aberta no Discord. Colaboro com Yuri Ximenes Lecca em artigos de pesquisa e ajudo o LEMMA escrevendo textos de divulgação sobre o fazer científico (carreira, escrita, leitura, palestras, filosofia e história da matemática) e com revisão, reescrita e leitura crítica dos artigos.",
 ];
