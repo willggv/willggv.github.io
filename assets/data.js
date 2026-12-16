@@ -15,7 +15,6 @@ const PERFIL = {
     ["LinkedIn", "https://www.linkedin.com/in/willian-velasco-58726a16/"],
     ["YouTube (aulas)", "https://www.youtube.com/@willianvelasco/playlists"],
     ["Currículo resumido (PDF)", "curriculo-resumido.pdf"],
-    ["Linha do tempo acadêmica", "https://drive.google.com/file/d/1gcD2-WEVbUirA9twvHFeEjqWshdJ_qLb/view?usp=drive_link"],
   ],
 };
 

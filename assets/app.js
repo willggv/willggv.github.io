@@ -154,7 +154,7 @@
   }
 
   // English
-  const EN_LINKS = { "Currículo resumido (PDF)": "Short CV (PDF)", "Linha do tempo acadêmica": "Academic timeline", "YouTube (aulas)": "YouTube (lectures)" };
+  const EN_LINKS = { "Currículo resumido (PDF)": "Short CV (PDF)", "YouTube (aulas)": "YouTube (lectures)" };
   $("#perfis-en").innerHTML = PERFIL.links.map(([r, u]) => `<li><a href="${esc(u)}">${esc(EN_LINKS[r] || r)}</a></li>`).join("");
   const itemEn = (t) => `<li class="item"><span class="ano">${t.ano ?? "—"}</span><div><p class="tit">${esc(t.titulo)}</p><p class="meta">${esc([t.com.replace(/^com /, "with "), t.onde.replace("em breve", "forthcoming")].filter(Boolean).join(" · "))}</p>${t.links.length ? `<div class="lks">${t.links.map(([r, u]) => lk(r.replace("Vídeo", "Video").replace("Evento", "Event").replace("Notas de aula", "Notes").replace("Vídeos", "Videos"), u)).join("")}</div>` : ""}</div></li>`;
   $("#en-artigos").innerHTML = TRABALHOS.filter((t) => t.tipo === "artigo").map(itemEn).join("");
