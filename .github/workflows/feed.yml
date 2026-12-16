@@ -1,9 +1,9 @@
-# Atualiza o feed.xml (RSS) sempre que os dados do site mudam.
+# Atualiza o feed.xml (RSS) a cada mudança publicada no site.
 name: Atualizar feed RSS
 on:
   push:
     branches: [main]
-    paths: ["assets/data.js", "assets/textos.js", "tools/gerar-feed.js"]
+    paths-ignore: ["feed.xml"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,6 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 20
