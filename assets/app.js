@@ -286,11 +286,19 @@
   const slug = (s) => "r-" + s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
   const ab = (x, y) => x.localeCompare(y, "pt", { sensitivity: "base" });
   $("#recs").innerHTML = [...RECOMENDACOES].sort((x, y) => ab(x.sec, y.sec)).map((r) => `<details class="rec" id="${slug(r.sec)}"><summary><h2>${esc(r.sec)} <small>${r.itens.length}</small></h2>${r.txt ? `<p>${esc(r.txt)}</p>` : ""}</summary><ul>${[...r.itens].sort((x, y) => ab(x[0], y[0])).map(([n, u]) => `<li>${lk(n, u)}</li>`).join("")}</ul></details>`).join("");
+  // Guias de estudo: as três primeiras trilhas fixas, as demais em ordem alfabética
+  const GUIAS = [...GUIAS_ESTUDO.slice(0, 3), ...GUIAS_ESTUDO.slice(3).sort((x, y) => ab(x.t, y.t))];
+  const gslug = (s) => "g-" + slug(s).slice(2);
+  const livro = (o) => `<li><span class="aut">${esc(o.a)}${/\.$/.test(o.a) ? "" : "."}</span> ${o.u ? lk(o.t, o.u) : `<em>${esc(o.t)}</em>`}${o.ed ? `. <span class="ed">${esc(o.ed)}.</span>` : ""}${o.sug ? ' <span class="indic">indicação</span>' : ""}${o.c || o.fonte ? `<p class="com">${o.c ? esc(o.c) : ""}${o.fonte ? ` Fonte: ${lk(o.fonte[0], o.fonte[1])}.` : ""}</p>` : ""}</li>`;
+  $("#guias-atalhos").innerHTML = GUIAS.map((g) => `<a href="#recomendacoes" data-ir="${gslug(g.t)}" data-abre="1">${esc(g.t)}</a>`).join("");
+  $("#guias-estudo").innerHTML = GUIAS.map((g) => `<details class="rec guia" id="${gslug(g.t)}"><summary><h2>${esc(g.t)} <small>${g.ets.reduce((n, e) => n + e[1].length, 0)}</small></h2><p><b>Antes:</b> ${esc(g.pre)}</p></summary><ol class="trilha">${g.ets.map(([n, l]) => `<li><h3>${esc(n)}</h3><ul>${l.map(livro).join("")}</ul></li>`).join("")}</ol></details>`).join("");
+
   document.addEventListener("click", (e) => {
     const ir = e.target.closest("[data-ir]");
     if (ir) {
       e.preventDefault();
       location.hash = ir.getAttribute("href");
+      if (ir.dataset.abre) { const d = document.getElementById(ir.dataset.ir); if (d) d.open = true; }
       setTimeout(() => document.getElementById(ir.dataset.ir)?.scrollIntoView({ block: "start" }), 50);
       return;
     }
@@ -307,6 +315,7 @@
     ...TRABALHOS.map((t) => ({ txt: [t.titulo, t.com, t.onde, t.ano].join(" "), html: itemTrab(t, true) })),
     ...AULAS.map((a) => ({ txt: "aula " + a.nome + " " + a.vezes, html: `<li class="item"><span class="ano">Aula</span><div><p class="tit">${esc(a.nome)}</p><p class="meta">${esc(a.vezes)}</p><div class="lks">${[["Site interativo", a.site], ["Notas de aula", a.notas], ["Vídeos", a.videos], a.extra || ["", ""]].filter(([, u]) => u).map(([r, u]) => lk(r, u)).join("")}</div></div></li>` })),
     ...RECOMENDACOES.flatMap((r) => r.itens.map(([n, u]) => ({ txt: n + " " + r.sec, html: `<li class="item"><span class="ano">Dica</span><div><p class="tit">${lk(n, u)}</p><p class="meta">Recomendações · ${esc(r.sec)}</p></div></li>` }))),
+    ...GUIAS_ESTUDO.flatMap((g) => g.ets.flatMap(([, l]) => l.map((o) => ({ txt: [o.a, o.t, o.ed, g.t, "livro guia de estudo"].join(" "), html: `<li class="item"><span class="ano">Livro</span><div><p class="tit">${o.u ? lk(o.t, o.u) : esc(o.t)}</p><p class="meta">${esc(o.a)} · Guias de estudo · ${esc(g.t)}</p></div></li>` })))),
     ...COLABORADORES.map(([n, i, u]) => ({ txt: n + " " + i + " colaborador", html: `<li class="item"><span class="ano">Pessoa</span><div><p class="tit">${lk(n, u)}</p><p class="meta">Colaborador · ${esc(i)}</p></div></li>` })),
   ].map((x) => ({ ...x, n: norm(x.txt) }));
 

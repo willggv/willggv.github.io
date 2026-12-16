@@ -320,3 +320,17 @@ main,.rodape{zoom:var(--zoom,1)}
 .refs li{padding:6px 0 6px 1.2em;text-indent:-1.2em;border-bottom:1px solid var(--linha);font-size:16px}
 #v-sobre h3{margin:1.2em 0 .3em;font-size:18px}
 @media(min-width:1001px) and (max-width:1400px){.busca input{width:170px}.abas a{padding:10px 9px}}
+
+/* guias de estudo (Recomendações) */
+.guia-atalhos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.guia-atalhos a{border:1px solid var(--linha);border-radius:20px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;text-decoration:none;font:15px Lato,"Helvetica Neue",Arial,sans-serif;background:var(--bg2)}
+.guia-atalhos a:hover{border-color:var(--ink)}
+.trilha{list-style:none;margin:6px 0 14px;padding:0 0 0 18px;border-left:2px solid var(--linha);counter-reset:e}
+.trilha>li{position:relative;padding:4px 0 8px 14px}
+.trilha>li::before{counter-increment:e;content:counter(e);position:absolute;left:-32px;top:6px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 14px/26px Lato,sans-serif;text-align:center}
+.trilha h3{font-size:17px;margin:4px 0 6px;color:var(--mute);font-weight:400}
+.rec .trilha ul li{padding:7px 0}
+.trilha .aut{font-variant:small-caps}
+.trilha .ed{color:var(--mute)}
+.indic{font:12.5px Lato,sans-serif;border:1px dashed var(--mute);border-radius:10px;padding:1px 8px;white-space:nowrap;color:var(--mute)}
+.trilha .com{margin:3px 0 0;color:var(--mute);font-size:15px;font-style:italic}
