@@ -11,7 +11,7 @@
 <meta name="description" content="Willian Velasco, matemático. Pesquisa em ações parciais, categorias inversas e álgebras de Hopf. Trabalhos, aulas e recomendações.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261215">
+<link rel="stylesheet" href="assets/style.css?v=20261216b">
 <link rel="alternate" type="application/rss+xml" title="Willian Velasco: novidades e textos" href="feed.xml">
 <link rel="canonical" href="https://willianvelasco.com.br/">
 <meta property="og:type" content="profile">
@@ -285,6 +285,8 @@
     <h2 class="sec">Materiais para começar</h2>
     <p>Uma boa primeira leitura são as notas, os slides e os vídeos dos meus minicursos e palestras. Eles estão na página Trabalhos.</p>
     <p class="botoes"><a class="btn" href="#trabalhos" data-filtro="minicurso">Ver minicursos</a> <a class="btn" href="#trabalhos" data-filtro="palestra">Ver palestras</a></p>
+    <p>Para estudar os pré-requisitos e as áreas dos temas, há os <a href="#guias">Guias de estudo</a>: trilhas de leitura por assunto, do primeiro contato à referência. Para a pesquisa comigo, as mais úteis são as de álgebra, teoria de categorias, semigrupos inversos e grupoides e ações parciais.</p>
+    <p class="botoes"><a class="btn" href="#guias">Ver os guias de estudo</a> <a class="btn" href="#guias" data-ir="g-algebra-grupos-aneis-e-modulos" data-abre="1">Álgebra</a> <a class="btn" href="#guias" data-ir="g-teoria-de-categorias" data-abre="1">Categorias</a> <a class="btn" href="#guias" data-ir="g-semigrupos-inversos-e-grupoides" data-abre="1">Semigrupos inversos e grupoides</a> <a class="btn" href="#guias" data-ir="g-acoes-parciais" data-abre="1">Ações parciais</a></p>
 
     <h2 class="sec" id="o-guias">Para quem vai pesquisar comigo</h2>
     <p class="larg">Guias curtos, baseados nos meus textos do LEMMA, nas aulas de Resolução de Problemas e nas leituras que recomendo.</p>
@@ -377,6 +379,17 @@
     </div>
   </section>
 
+  <!-- GUIAS DE ESTUDO -->
+  <section id="v-guias" class="view" hidden>
+    <div class="faixa"><h1>Guias de estudo</h1></div>
+    <div class="band">
+    <p class="larg">Trilhas de leitura por assunto, do primeiro contato à referência. Cada trilha diz o que convém saber antes e por onde começar. Primeiro, livros para despertar a curiosidade e para aprender a demonstrar e resolver problemas, e uma seção de história; depois, as áreas em ordem alfabética. Indicações que não são minhas trazem o motivo e a fonte.</p>
+    <nav class="guia-atalhos" id="guias-atalhos" aria-label="Trilhas"></nav>
+    <div class="recs" id="guias-estudo"></div>
+    <p class="nota"><a href="#recomendacoes">← Voltar para Recomendações</a></p>
+    </div>
+  </section>
+
   <!-- RECOMENDAÇÕES -->
   <section id="v-recomendacoes" class="view" hidden>
     <div class="faixa"><h1>Recomendações</h1></div>
@@ -384,6 +397,9 @@
     <div class="texto intro">
       <p>Profissionais que admiro, blogs, revistas e outros produtos/mídias que consumo.</p>
       <p>As seções estão em ordem alfabética e cada uma abre com um clique. Há sites, fóruns, livros, revistas, podcasts e canais que me ajudaram a estudar e ainda me inspiram; textos sobre o meio acadêmico, modelos de LaTeX e dicas de escrita e carreira; e coisas de fora da matemática, como quadrinhos, arte e algumas receitas, porque a vida não é só demonstração.</p>
+    </div>
+    <div class="niveis atalhos-traj">
+      <a class="cartao" href="#guias"><strong>Guias de estudo</strong><span>Trilhas de leitura por assunto, do primeiro contato à referência: cálculo, análise, álgebra, categorias, lógica, geometria, topologia e mais.</span></a>
     </div>
     <div class="recs" id="recs"></div>
     </div>
@@ -399,8 +415,9 @@
 <script src="assets/data.js?v=20261216b"></script>
 <script src="assets/textos.js?v=20261216"></script>
 <script src="assets/guias.js?v=20261215"></script>
+<script src="assets/estudo.js?v=20261216y"></script>
 <script src="assets/brasil.js?v=20261215"></script>
-<script src="assets/app.js?v=20261216"></script>
+<script src="assets/app.js?v=20261216d"></script>
 <script src="assets/contador.js?v=20261215"></script>
 </body>
 </html>
