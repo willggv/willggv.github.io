@@ -4,12 +4,110 @@
   <title>Willian Velasco: novidades e textos</title>
   <link>https://willianvelasco.com.br/</link>
   <atom:link href="https://willianvelasco.com.br/feed.xml" rel="self" type="application/rss+xml"/>
-  <description>Artigos, palestras e minicursos de Willian Velasco (UTFPR), e os textos de divulgação escritos para o LEMMA.</description>
+  <description>Todas as atualizações da página de Willian Velasco (UTFPR): mudanças no site, textos de divulgação escritos para o LEMMA, artigos, palestras, minicursos e bancas.</description>
   <language>pt-BR</language>
+  <lastBuildDate>Wed, 16 Dec 2026 13:53:54 GMT</lastBuildDate>
+  <item>
+    <title>Site: Texto do LEMMA (categorias no Brasil), feed RSS completo e início sem a linha do tempo em PDF</title>
+    <link>https://willianvelasco.com.br/</link>
+    <guid isPermaLink="false">wv-site-7d6deb48696e</guid>
+    <pubDate>Wed, 16 Dec 2026 13:53:54 GMT</pubDate>
+    <category>Atualizações do site</category>
+    <description>Texto do LEMMA (categorias no Brasil), feed RSS completo e início sem a linha do tempo em PDF. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/13</description>
+  </item>
+  <item>
+    <title>LEMMA (teoria e história): A evolução das setas na terra das flechas</title>
+    <link>https://willianvelasco.com.br/#trabalhos</link>
+    <guid isPermaLink="false">wv-lemma-a-evolucao-das-setas-na-terra-das-flechas</guid>
+    <pubDate>Wed, 16 Dec 2026 13:53:54 GMT</pubDate>
+    <category>Textos de divulgação (LEMMA)</category>
+    <description><![CDATA[<p>Na semana passada, em &quot;o caminho mais abstrato entre dois objetos é uma seta&quot;, conversamos sobre a história da Teoria de Categorias a partir do trabalho de Samuel Eilenberg e Saunders Mac Lane. Hoje é a vez do Brasil.</p><p>Aqui quem escreve é o Will, e a pergunta aparece cedo para quem começa a estudar o assunto: e por aqui, como foi?</p><p>Traçar essa história esse desenvolvimento é difícil por diversos motivos, mas ao longo dos próximos parágrafos tentarei esboçar uma linha do tempo a partir de pessoas e eventos (científicos ou históricos).</p><p>Dá para começar pela Universidade de São Paulo (USP). André Weil chegou em 1945 e Jean Dieudonné deu aulas lá em 1946 e 1947, ambos do grupo Bourbaki. Alexandre Grothendieck foi professor da USP em 1953 e 1954, e deu um curso de Espaços Vetoriais Topológicos, com notas publicadas em 1958.</p><p>O curso não era de categorias: o artigo dele sobre categorias abelianas, que apareceu no texto passado, é de 1957. Ficou desse período a influência do Bourbaki, e com ela o hábito de olhar para estruturas. Podemos considerar esse momento como um marco inicial para estudos mais avançados em solo brasileiro.</p><p>Um dos nomes centrais da lógica categórica é brasileiro: Valeria de Paiva. Na tese &quot;The Dialectica Categories&quot; (Cambridge, 1988), ela parte de uma construção de Kurt Gödel para obter modelos da lógica linear. Foi professora em Birmingham, trabalhou no Xerox PARC e hoje está no Topos Institute. Seus muitos projetos vão da lógica à linguagem natural e incluem o Women in Logic, workshop que ela criou.</p><p>No Brasil, Paulo Blauth Menezes (UFRGS) e Edward Hermann Haeusler (PUC-Rio) publicaram em 2001 um livro de categorias voltado para a Computação. Na Lógica, Marcelo Esteban Coniglio (UNICAMP) e Hugo Luiz Mariano (IME-USP) trabalham com o tema. Em 2020 saiu o livro de Maico Felipe Silva Ribeiro (UFES), voltado para a Matemática.</p><p>O primeiro Encontro Brasileiro em Teoria das Categorias aconteceu em janeiro de 2021, online, organizado pela UFES. O segundo foi em 2023, no IME-USP, e o terceiro em maio deste ano, na UFJF.</p><p>Yuri Ximenes Lecca, fundador do Lemma, ajudou a organizar o primeiro encontro e foi um dos fundadores do <a href="https://ncatlab.org/nlab/show/Math-Phys-Cat">Math-Phys-Cat</a>, grupo de pesquisa em Física-Matemática e categorias, hoje inativo.</p><p>Em abril deste ano foi anunciado o site Teoria das Categorias no Brasil, criado por Paulo Vitor Macedo Dias, estudante da USP. Ele reúne pesquisadoras, laboratórios, eventos e materiais, e aceita contribuições: <a href="https://categorias-brasil.github.io/">categorias-brasil.github.io</a></p><p>Paulo faz parte do CUÍCA, laboratório da USP coordenado por Benjamin Merlin Bumpus. O grupo também promove palestras e um <a href="https://categorias-brasil.github.io/eventos/coend-reading-group.html">grupo de estudos</a>, abertos e online.</p><p>A tabela a seguir traz uma linha do tempo com esses marcos. Para os nomes que faltaram aqui, consulte o site.</p><div class="tab-wrap"><table class="tab-texto"><thead><tr><th>Ano</th><th>Marco</th><th>Quem / onde</th><th>Leitura / link</th></tr></thead><tbody><tr><td>1953</td><td>Curso de Espaços Vetoriais Topológicos</td><td>Alexandre Grothendieck, USP</td><td>Notas do curso (1958)</td></tr><tr><td>1988</td><td>Tese &quot;The Dialectica Categories&quot;</td><td>Valeria de Paiva, Cambridge</td><td><a href="https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-213.html">cl.cam.ac.uk/techreports/UCAM-CL-TR-213</a></td></tr><tr><td>2001</td><td>Livro &quot;Teoria das Categorias para Ciência da Computação&quot;</td><td>Paulo Blauth Menezes e Edward Hermann Haeusler</td><td>Sagra Luzzatto (2ª ed. 2006)</td></tr><tr><td>2020</td><td>Livro &quot;Teoria das Categorias para Matemáticos&quot;</td><td>Maico Felipe Silva Ribeiro, UFES</td><td>SBM: <a href="https://loja.sbm.org.br/">loja.sbm.org.br</a></td></tr><tr><td>2021</td><td>I Encontro Brasileiro em Teoria das Categorias</td><td>UFES (online)</td><td><a href="https://matematica.ufes.br/">matematica.ufes.br</a></td></tr><tr><td>2023</td><td>II Encontro Brasileiro em Teoria das Categorias</td><td>IME-USP, São Paulo</td><td><a href="https://sbm.org.br/">sbm.org.br</a></td></tr><tr><td>2026</td><td>Site &quot;Teoria das Categorias no Brasil&quot;</td><td>Paulo Vitor Macedo Dias, USP</td><td><a href="https://categorias-brasil.github.io/">categorias-brasil.github.io</a></td></tr><tr><td>2026</td><td>III Encontro Brasileiro em Teoria das Categorias</td><td>UFJF, Juiz de Fora (híbrido)</td><td><a href="https://categorias-brasil.github.io/">categorias-brasil.github.io</a></td></tr></tbody></table></div><p>Se quiser bater um papo sobre isso, ou sobre qualquer coisa na interseção de Matemática, Lógica, Programação e Filosofia, venha trocar ideias conosco no nosso Discord.</p><p class="ref">Referências:<br>COELHO, Flávio Ulhoa. Nicolas Bourbaki e a Gênese da Matemática na USP. São Paulo: Edusp, 2026. <a href="https://www.edusp.com.br/livros/nicolas-bourbaki-e-a-genese-da-matematica-na-usp/">edusp.com.br/livros/nicolas-bourbaki-e-a-genese-da-matematica-na-usp</a><br>DE PAIVA, Valeria. The Dialectica Categories. Cambridge, 1988. <a href="https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-213.html">www.cl.cam.ac.uk/techreports/UCAM-CL-TR-213.html</a><br>MENEZES, Paulo Blauth; HAEUSLER, Edward Hermann. Teoria das Categorias para Ciência da Computação. Sagra Luzzatto, 2001.<br>RIBEIRO, Maico Felipe Silva. Teoria das Categorias para Matemáticos: uma breve introdução. SBM, 2020.<br>Math-Phys-Cat no nLab: <a href="https://ncatlab.org/nlab/show/Math-Phys-Cat">ncatlab.org/nlab/show/Math-Phys-Cat</a><br>Teoria das Categorias no Brasil: <a href="https://categorias-brasil.github.io/">categorias-brasil.github.io</a><br>Notícia sobre o site (GATAS Lab): <a href="https://gataslab.org/news/bumpus-brazilian-category-theory/index.html">gataslab.org/news/bumpus-brazilian-category-theory/index.html</a><br>Grupo de estudos: <a href="https://categorias-brasil.github.io/eventos/coend-reading-group.html">categorias-brasil.github.io/eventos/coend-reading-group.html</a></p>]]></description>
+  </item>
+  <item>
+    <title>Site: Sobre na barra com referências bibliográficas</title>
+    <link>https://willianvelasco.com.br/</link>
+    <guid isPermaLink="false">wv-site-04fb71263604</guid>
+    <pubDate>Tue, 15 Dec 2026 23:01:58 GMT</pubDate>
+    <category>Atualizações do site</category>
+    <description>Sobre na barra com referências bibliográficas. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/12</description>
+  </item>
+  <item>
+    <title>Site: Corrige links quebrados (issue #10)</title>
+    <link>https://willianvelasco.com.br/</link>
+    <guid isPermaLink="false">wv-site-6233cbda82e6</guid>
+    <pubDate>Tue, 15 Dec 2026 19:15:35 GMT</pubDate>
+    <category>Atualizações do site</category>
+    <description>Corrige links quebrados (issue #10). Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/11</description>
+  </item>
+  <item>
+    <title>Site: Variáveis ocultas 2.0</title>
+    <link>https://willianvelasco.com.br/</link>
+    <guid isPermaLink="false">wv-site-26014164af11</guid>
+    <pubDate>Sun, 13 Dec 2026 19:55:11 GMT</pubDate>
+    <category>Atualizações do site</category>
+    <description>Variáveis ocultas 2.0. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/9</description>
+  </item>
+  <item>
+    <title>Site: Início: grupos de pesquisa (Álgebra, Geometria e Topologia/UFPR e LEMMA)</title>
+    <link>https://willianvelasco.com.br/</link>
+    <guid isPermaLink="false">wv-site-3ebc574791cc</guid>
+    <pubDate>Sun, 13 Dec 2026 19:53:52 GMT</pubDate>
+    <category>Atualizações do site</category>
+    <description>Início: grupos de pesquisa (Álgebra, Geometria e Topologia/UFPR e LEMMA). Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/8</description>
+  </item>
+  <item>
+    <title>Site: Guias na Orientação e nas Aulas, roteiro de estudo e projeto Variáveis ocultas (prévia)</title>
+    <link>https://willianvelasco.com.br/</link>
+    <guid isPermaLink="false">wv-site-909fc57748b0</guid>
+    <pubDate>Sun, 13 Dec 2026 19:44:06 GMT</pubDate>
+    <category>Atualizações do site</category>
+    <description>Guias na Orientação e nas Aulas, roteiro de estudo e projeto Variáveis ocultas (prévia). Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/7</description>
+  </item>
+  <item>
+    <title>Site: Saudações: menciona a colaboração com o LEMMA</title>
+    <link>https://willianvelasco.com.br/</link>
+    <guid isPermaLink="false">wv-site-b0ce7eb93679</guid>
+    <pubDate>Sat, 12 Dec 2026 20:39:59 GMT</pubDate>
+    <category>Atualizações do site</category>
+    <description>Saudações: menciona a colaboração com o LEMMA. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/6</description>
+  </item>
+  <item>
+    <title>Site: Versão nos links de CSS e JS para evitar cache antigo</title>
+    <link>https://willianvelasco.com.br/</link>
+    <guid isPermaLink="false">wv-site-28e38d144e45</guid>
+    <pubDate>Sat, 12 Dec 2026 20:02:34 GMT</pubDate>
+    <category>Atualizações do site</category>
+    <description>Versão nos links de CSS e JS para evitar cache antigo. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/5</description>
+  </item>
+  <item>
+    <title>Site: Botões A−/A+ para o tamanho do texto</title>
+    <link>https://willianvelasco.com.br/</link>
+    <guid isPermaLink="false">wv-site-87b5a477c659</guid>
+    <pubDate>Sat, 12 Dec 2026 19:59:26 GMT</pubDate>
+    <category>Atualizações do site</category>
+    <description>Botões A−/A+ para o tamanho do texto. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/4</description>
+  </item>
+  <item>
+    <title>Site: Texto em IBM Plex Serif, títulos e menu em Lato</title>
+    <link>https://willianvelasco.com.br/</link>
+    <guid isPermaLink="false">wv-site-3a83fa5b56a0</guid>
+    <pubDate>Sat, 12 Dec 2026 19:57:29 GMT</pubDate>
+    <category>Atualizações do site</category>
+    <description>Texto em IBM Plex Serif, títulos e menu em Lato. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/3</description>
+  </item>
+  <item>
+    <title>Site: Corrige o cartão da IC da Deivianny</title>
+    <link>https://willianvelasco.com.br/</link>
+    <guid isPermaLink="false">wv-site-9f3f779984ca</guid>
+    <pubDate>Sat, 12 Dec 2026 19:57:25 GMT</pubDate>
+    <category>Atualizações do site</category>
+    <description>Corrige o cartão da IC da Deivianny. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/2</description>
+  </item>
   <item>
     <title>LEMMA (carreira): As dez lições de Gian-Carlo Rota</title>
     <link>https://willianvelasco.com.br/#trabalhos</link>
     <guid isPermaLink="false">wv-lemma-as-dez-licoes-de-gian-carlo-rota</guid>
+    <pubDate>Fri, 11 Dec 2026 15:03:41 GMT</pubDate>
     <category>Textos de divulgação (LEMMA)</category>
     <description><![CDATA[<p>De tempos em tempos — aqui a periodicidade não é importante —, alguma cientista compartilha suas ruminações a respeito do que quer que seja “fazer ciência”. Desde já, é necessário termos cautela: a cientista é condicionada, por meio de anos e anos de estudos, a resolver problemas, generalizar teorias, efetuar cálculos e entender onde os erros foram cometidos. Em resumo, o ofício da cientista se baseia em tais dinâmicas. Mas pode existir algo mais, ou ao menos deveria.</p><p>Para nossa felicidade, em 1996 durante uma palestra (mais tarde disponibilizada em forma de texto) Gian-Carlo Rota compartilhou uma coleção de conselhos nos quais expôs “Dez lições que ele gostaria de ter sido ensinado”.</p><p>Em breve descreverei essas lições, mas gostaria apenas de contar um pouco de como tomei conhecimento desse texto. Apenas nesse ponto, nosso texto se torna mais pessoal. Espero que se identifiquem.</p><p>Sou o Will e a postagem de hoje é de minha autoria. Gosto de me ver como um Cientista Matemático e sempre que possível, deixo claro que nunca fui bom de contas ou afins. Por outro lado, entrei na matemática ao acaso e acabei gostando do exercício de pensar profundamente em “coisas”. Porém, em certo momento, minha curiosidade recaiu em buscar outras cientistas que pensaram em como fazer matemática — eu queria aprender a ser um matemático e não apenas a fazer matemática. Em uma dessas buscas pela internet, me deparei com o professor Rota. De tempos em tempos — sem um calendário fixo, mas com alguma constância — retorno a seu texto e renovo minha determinação em fazer ciência.</p><p>Sem mais delongas, elenco as lições e um breve resumo (em livre tradução) do que ele pensa a respeito de cada:</p><p>1. Lecionando e/ou Palestrando</p><p>Um orador deve focar-se numa única ideia central durante a sua exposição, respeitar acima de tudo o tempo limite para não perder a atenção dos ouvintes, estabelecer uma ligação com a audiência e garantir que o público retém uma mensagem clara e que poderá “levar para casa” no final.</p><p>2. Domínio e Utilização do Quadro Negro</p><p>O quadro deve apresentar-se imaculado (para que a ouvinte perceba que o que será apresentado tem importância) antes do início da aula ou palestra, e a escrita deve iniciar-se no canto superior esquerdo, de forma ampla e sem abreviaturas, otimizando o registro de notas por parte da audiência.</p><p>3. Publicando o Mesmo Resultado Diversas Vezes</p><p>É uma prática vantajosa publicar o mesmo resultado matemático ou acadêmico em diferentes fases, formatos e para públicos distintos, permitindo aperfeiçoar a ideia até a publicação da sua versão definitiva e abrangente.</p><p>4. O Valor Duradouro do Trabalho de Exposição</p><p>No meio acadêmico, as cientistas alcançam frequentemente maior notoriedade e impacto através de obras de síntese, manuais e trabalhos expositivos do que através das suas publicações originais de investigação.</p><p>5. O Repertório Metodológico Conciso</p><p>Até as maiores mentes e de maior renome constroem as suas demonstrações e teorias com base num conjunto restrito de técnicas ou “truques” fundamentais, que aplicam de forma consistente ao longo das suas carreiras.</p><p>6. Não se Importe com Seus Erros</p><p>As falhas são inerentes ao processo de investigação; a maioria dos erros nos trabalhos é contingencial e pode ser retificada sem comprometer a validade da teoria e dos resultados.</p><p>7. Aplicação do Método de Feynman</p><p>Feynman recomendava ter um conjunto de problemas fundamentais permanentemente em mente, testando continuamente novas metodologias e resultados contra os mesmos, de forma a explorar soluções inovadoras.</p><p>8. Generosidade nos Agradecimentos e Citações</p><p>A inclusão abrangente de citações e o reconhecimento formal do trabalho de outros autores, mesmo em áreas periféricas ao estudo, fomenta a boa vontade e assegura uma recepção mais acolhedora por parte da comunidade científica.</p><p>9. A Importância de Introduções Informativas e Bem Elaboradas</p><p>Introduções longas e discursivas, que contextualizem o histórico do tema e atribuam os devidos créditos, são estratégias cruciais para motivar a leitura e captar o interesse num artigo acadêmico.</p><p>10. Adaptação ao Envelhecimento Acadêmico</p><p>Com o avançar da idade, a cientista passa a ser vista pelos seus pares como uma “instituição”; a atitude mais sensata e gratificante consiste em aceitar e desfrutar esse novo momento.</p><p>Você leitora, provavelmente me perguntaria qual seria a minha lição favorita. O mais perto de uma resposta que teria hoje seria: Não se Importe com Seus Erros. Fazer algo é difícil e fazer certo mais ainda, porém a cada erro consertado, nos aproximamos de algum entendimento novo.</p><p>De tempos em tempos — e isso é um bom hábito — cada um de nós precisa renovar sua determinação em fazer ciência. Rota me ajuda nisso. Espero que ele ajude você também.</p><p class="ref">Referência: ROTA, Gian-Carlo. “Ten Lessons I Wish I Had Been Taught.” Notices of the American Mathematical Society, v. 44, n. 1, p. 22–25, jan. 1997. Download em PDF — Notices of the AMS (acesso gratuito).</p>]]></description>
   </item>
@@ -17,6 +115,7 @@
     <title>LEMMA (técnicas): O estilo Spivak de se escrever</title>
     <link>https://willianvelasco.com.br/#trabalhos</link>
     <guid isPermaLink="false">wv-lemma-o-estilo-spivak-de-se-escrever</guid>
+    <pubDate>Fri, 11 Dec 2026 15:03:41 GMT</pubDate>
     <category>Textos de divulgação (LEMMA)</category>
     <description><![CDATA[<p>Escrever, seja textos literários ou técnicos, não é uma tarefa simples. Há muita técnica e muito treino envolvido.</p><p>No universo das ciências -- digo a respeito das exatas, em particular matemática -- isso se torna mais evidente. Usualmente, sob muita influência do estilo Bourbaki, livros de matemático são &quot;duros&quot; e sua leitura é pouco prazerosa, no sentido literário da palavra. É necessário fazer uma ressalva: livros de matemática são escritos por cientistas matemáticas e não por escritores e/ou divulgadores científicos.</p><p>Entretanto, existem alguns que se destacam. Um deles é o objetivo do texto que você está lendo. Michael Spivak foi um geômetra e topólogo que deixou uma marca definitiva no estilo de escrita de textos matemáticos. Além do domínio profundo de seus textos, a maestria com a qual conduz o leitor por motivações, exemplos, exercícios e tipografia (está último a tarefa que dedicou seus anos finais de vida: o desenvolvimento de um pacote de fontes matemáticas para látex). Tudo isso com desenvoltura, humor e sem que o leitor se sinta enganado, ou humilhado -- pratica comum em alguns livros. Quem pensa assim sobre matemática, não por acaso, também propôs pronomes neutros de terceira pessoa em inglês que hoje levam seu nome.</p><p>A síntese do que diferencia seu estilo é a seguinte:</p><div class="tab-wrap"><table class="tab-texto"><thead><tr><th>Tópico / Princípio</th><th>Diretriz Principal</th></tr></thead><tbody><tr><td>1. Prefira a prosa</td><td>Escreva mais, não menos; explique ideias com clareza e sem economizar palavras.</td></tr><tr><td>2. Cálculos importam</td><td>Se um cálculo é necessário, faça-o; o leitor agradece — e você se respeita como autor.</td></tr><tr><td>3. Rigor sem tédio</td><td>Prosa fluida e rigor matemático convivem; o estilo Bourbaki é o contraexemplo.</td></tr><tr><td>4. Escreva com beleza</td><td>Tipografia, linguagem descritiva, suspense: a estética é parte da matemática.</td></tr><tr><td>5. Lembre-se do humano</td><td>Matemática tem história; mostre o contexto das ideias e as pessoas por trás delas.</td></tr><tr><td>6. Divirta-se a sério</td><td>Humor discreto e entusiasmo genuíno tornam qualquer texto muito mais agradável.</td></tr></tbody></table></div><p>Ler sobre estilo é útil. Mas escrever é mais. O texto que não saiu do rascunho é o único que definitivamente não vai melhorar — e nenhuma lista de princípios corrige isso.</p><p>Se você quer ver o que esses seis pontos parecem na prática, Calculus é provavelmente a melhor entrada. É o livro mais acessível de Spivak, e cada capítulo é uma pequena demonstração de como conduzir o leitor sem subestimá-lo. Para uma versão mais compacta do mesmo espírito, The Hitchhiker&#x27;s Guide to Calculus serve bem como primeiro contato — menos técnico, mais convidativo, igualmente honesto.</p><p>Estilo e técnica vêm com o tempo. O texto, só você pode começar.</p><p>Qual foi o livro de matemática que você leu como quem lê literatura?</p>]]></description>
   </item>
@@ -24,6 +123,7 @@
     <title>LEMMA (técnicas): Pensando em uma palestra</title>
     <link>https://willianvelasco.com.br/#trabalhos</link>
     <guid isPermaLink="false">wv-lemma-pensando-em-uma-palestra</guid>
+    <pubDate>Fri, 11 Dec 2026 15:03:41 GMT</pubDate>
     <category>Textos de divulgação (LEMMA)</category>
     <description><![CDATA[<p>Cedo ou tarde, a pessoa que faz ciência se depara com uma plateia. Seja uma sala de aula, um simpósio ou uma grande conferência. Nesse momento, talvez pela primeira vez, ela se depara com uma dimensão pouco exercitada do &quot;fazer ciência&quot;: comunicações orais.</p><p>Ao longo das últimas semanas, estamos abordando alguns temas que lidam com a carreira e dinâmica de trabalho de uma cientista. Vimos conselhos do Rota a respeito da carreira como um todo, e também abordamos brevemente a respeito do ato de escrever textos técnicos a partir do estilo do Spivak. Não que exista uma ordem predefinida, mas no texto de hoje conversaremos a respeito de como planejar -- ativamente -- uma palestra.</p><p>Eugenia Cheng é matemática, professora e autora de vários livros de divulgação científica -- além de pianista. Em 2024, preparou um guia prático para estudantes que apresentariam trabalhos na conferência internacional de Teoria das Categorias (CT2024). O documento — direto, honesto e com um humor britânico característico — é uma das melhores sínteses que conheço sobre o que faz uma palestra matemática ser boa (ou ruim).</p><p>Antes de prosseguirmos, uma pequena curiosidade. Aproximadamente 20 anos atrás, em conjunto com Simon Willerton, Eugenia fez parte da projeto chamado The Catsters. A dupla se alternava em gravações de vídeos curtos (com baixíssima resolução, para os padrões modernos)  dedicados a divulgar conceitos de Teoria de Categorias. Caso queira aprender os conceitos mais basilares de Teoria de Categorias, sugiro que procurem por seus vídeos.</p><p>Voltando a tema de nosso postagem de hoje, a tabela a seguir resume as dicas da profa Eugenia Cheng, em livre tradução.</p><div class="tab-wrap"><table class="tab-texto"><thead><tr><th>Tópico / Princípio</th><th>Diretriz Principal</th></tr></thead><tbody><tr><td>1. Critérios de uma boa palestra</td><td>Compreensível &gt; Envolvente &gt; Informativa &gt; Matematicamente interessante — nessa ordem de prioridade</td></tr><tr><td>2. Regras básicas</td><td>Coloque o título; agradeça alguém; apresente o plano logo de início; nunca comece com a palavra &quot;Definição&quot;</td></tr><tr><td>3. Nunca extrapole o tempo</td><td>Divida a palestra em seções com tempo definido; planeje algo dispensável no final; nunca fale mais rápido para compensar</td></tr><tr><td>4. Como preparar</td><td>Comece pelo plano; identifique o resultado central; escreva o que vai dizer; ensaie em voz alta para uma sala vazia</td></tr><tr><td>5. Escrevendo os slides</td><td>Pouco texto, layout limpo; leia em voz alta tudo que está no slide; crie transições suaves entre seções e slides</td></tr><tr><td>6. A palestra em si</td><td>É uma performance; prepare respostas antecipadas para perguntas; praticar é a melhor cura para o nervosismo</td></tr><tr><td>7. Benefícios de uma boa palestra</td><td>Divulga você e seu trabalho; aprofunda sua compreensão; constrói reputação positiva na comunidade</td></tr><tr><td>8. Encerramento</td><td>Agradeça a audiência; divulgue seu email ou site; se mostre disponível para dúvidas e conversas no coffe break</td></tr></tbody></table></div><p>Há um ponto que me tocou particularmente: a ordem de prioridade que Cheng propõe para uma boa palestra. Para ela, o mais importante não é que a palestra contenha matemática interessante e sim que seja compreensível. Em suas próprias palavras (em livre tradução): não há sentido em contar algo interessante se ninguém entendeu uma palavra.</p><p>Isso me fez pensar em quantas vezes subestimamos o esforço que as outras pessoas precisam para nos acompanhar. Uma demonstração elegante no papel pode se tornar um labirinto, ou um jogo de palavras e símbolos, impenetrável numa exposição oral mal planejada. O rigor matemático não se comunica sozinho. Precisamos lembrar que matemática também é uma prática comunicativa. Cheng me ajuda nisso. Espero que ela ajude vocês também.</p><p class="ref">Referência: CHENG, Eugenia. &quot;Em-Cats for CT2024: Guidelines.&quot; Maio 2024. link: <a href="https://topos.institute/events/em-cats-program/_assets/emcats-guide2024.pdf">https://topos.institute/events/em-cats-program/_assets/emcats-guide2024.pdf</a></p>]]></description>
   </item>
@@ -31,6 +131,7 @@
     <title>LEMMA (técnicas): Como ler um artigo científico</title>
     <link>https://willianvelasco.com.br/#trabalhos</link>
     <guid isPermaLink="false">wv-lemma-como-ler-um-artigo-cientifico</guid>
+    <pubDate>Fri, 11 Dec 2026 15:03:41 GMT</pubDate>
     <category>Textos de divulgação (LEMMA)</category>
     <description><![CDATA[<p>Fazer ciência implica, antes de qualquer outra coisa, ler ciência. Artigos se acumulam, referências se ramificam e a pesquisadora se vê, cedo ou tarde, diante de uma pilha crescente de textos. Ler é difícil, e ler bem é uma habilidade raramente ensinada — e por isso raramente desenvolvida ao longo da formação científica.</p><p>Já passamos por Rota e seus conselhos de carreira, pelo estilo de Spivak na escrita e pelas diretrizes de Eugenia Cheng para boas palestras. Hoje chegamos a algo que precede tudo isso: como ler um artigo. Aqui, faremos um recorte e focaremos em artigos científicos das áreas das exatas.</p><p>S. Keshav, professor de Ciência da Computação na Universidade de Waterloo, publicou em 2007 um texto com um método prático e sucinto. O título é direto: “How to Read a Paper”. O argumento central é simples: não se lê um artigo do começo ao fim como se lê um romance. Lê-se em passagens. Apesar de parecer óbvio para quem já adquiriu o hábito da leitura de artigos, cientistas em início de carreira (aqui também se encontram estudantes de pós graduação) sofrem com essa etapa da pesquisa.</p><p>O método das três passagens organiza a leitura em camadas progressivas de profundidade e podem ser conferidos no quadro resumo.</p><div class="tab-wrap"><table class="tab-texto"><thead><tr><th>Tópico / Princípio</th><th>Diretriz Principal</th></tr></thead><tbody><tr><td>1. Primeira passagem (visão panorâmica)</td><td>Leitura rápida (5–10 min): leia título, resumo, seções e conclusões. Ao final, responda os cinco Cs: Categoria, Contexto, Correção, Contribuições e Clareza.</td></tr><tr><td>2. Segunda passagem (compreensão do conteúdo)</td><td>Leitura cuidadosa (~1 hora): ignore provas; analise figuras e gráficos com atenção; marque referências relevantes não lidas.</td></tr><tr><td>3. Terceira passagem (reimplementação virtual)</td><td>Domínio profundo (4–5 horas): reimplemente o artigo; questione cada hipótese; identifique pontos fortes, falhas e premissas implícitas.</td></tr><tr><td>4. Levantamento bibliográfico</td><td>Busque artigos recentes; siga citações compartilhadas e nomes recorrentes; consulte anais das principais conferências da área.</td></tr></tbody></table></div><p>Entre os quatro tópicos, um me chama mais a atenação: a terceira passagem exige que a leitora reimplemente virtualmente o artigo — reconstruindo o raciocínio dos autores a partir das mesmas hipóteses. É uma postura ativa, que exige atenção e tempo. O objetivo não é aceitar os resultados, mas compreender onde a argumentação se sustenta e onde pode ceder. Confesso que, para mim, essa é a parte mais complicada e a cada novo artigo, me esforço para torná-la mais natural.</p><p>Relembrando a postagem a respeito do professor Rota, de algumas semanas atrás: ler um artigo com cuidado é, ela mesma, uma forma de fazer ciência. Não apenas consumir resultados — mas habituar a mente aos movimentos do pensamento rigoroso.</p><p>Keshav ainda oferece uma maneira prática para levantamentos bibliográficos: como partir de poucos artigos recentes e, seguindo citações compartilhadas e nomes recorrentes, mapear progressivamente um campo inteiro. Simples, iterativo, eficaz. Nesse ponto, podemos fazer (bom) uso das ferramentas modernas a nosso dispor.</p><p>Ler bem é um hábito. E hábitos se constroem com método.</p><p class="ref">Referência: KESHAV, S. “How to Read a Paper.” ACM SIGCOMM Computer Communication Review, v. 37, n. 3, p. 83–84, jul. 2007. link: <a href="https://doi.org/10.1145/1273445.1273458">https://doi.org/10.1145/1273445.1273458</a></p>]]></description>
   </item>
@@ -38,6 +139,7 @@
     <title>LEMMA (fontes de inspiração científica): A pequena biblioteca de matemática</title>
     <link>https://willianvelasco.com.br/#trabalhos</link>
     <guid isPermaLink="false">wv-lemma-a-pequena-biblioteca-de-matematica</guid>
+    <pubDate>Fri, 11 Dec 2026 15:03:41 GMT</pubDate>
     <category>Textos de divulgação (LEMMA)</category>
     <description><![CDATA[<p>Quando você se foi fisgada pela ciência? Pergunta difícil, acredito. Eu mesmo não saberia responder. Porém, existem coleções de livros destinados a essa finalidade.</p><p>Há um tipo peculiar de livro que não tenta ensinar tudo. Pelo contrário, escolhe um único tema — estreito, bem delimitado — e o leva até onde é possível ir com economia de páginas e clareza de propósito. Esses livros raramente aparecem nas bibliografias dos grandes cursos, mas costumam ser os que mais marcam. O objetivo dos livros é cativar, instigar e exibir a beleza de certos problemas ou teorias.</p><p>A série Little Mathematics Library (LML), publicada pela editora soviética Mir, é um desses casos. Iniciada nas décadas de 1960 e 1970, a coleção reúne 33 títulos escritos por matemáticas de primeiro escalão — Yaglom, Markushevich, Uspensky, Shilov, entre outros. Cada volume aborda um único tema com profundidade suficiente para provocar e concisão suficiente para não intimidar. São livretos, no sentido mais literal: alguns têm menos de cem páginas. Mas o que carregam dentro é sólido.</p><p>A Mir foi uma das grandes editoras científicas do século XX, especializada em traduzir obras soviéticas de matemática, física e engenharia para dezenas de idiomas — incluindo o português. Para muitas matemáticas fora do eixo euro-americano, os livros da Mir foram o primeiro contato com uma tradição científica rigorosa e bem escrita. A LML, em particular, foi concebida para leitoras jovens e curiosas, não necessariamente especialistas.</p><p>A tabela a seguir traz uma seleção representativa da coleção, organizada por área temática.</p><div class="tab-wrap"><table class="tab-texto"><thead><tr><th>Título</th><th>Autor</th><th>Área</th></tr></thead><tbody><tr><td>Equações Algébricas de Graus Arbitrários</td><td>A. G. Kurosh</td><td>Álgebra</td></tr><tr><td>Uma Álgebra Incomum</td><td>I. M. Yaglom</td><td>Álgebra</td></tr><tr><td>Áreas e Logaritmos</td><td>A. I. Markushevich</td><td>Análise</td></tr><tr><td>Cálculo de Funções Racionais</td><td>G. E. Shilov</td><td>Análise</td></tr><tr><td>As Linhas Mais Curtas</td><td>L. A. Lyusternik</td><td>Cálculo Variacional</td></tr><tr><td>Geometria de Lobachevsky</td><td>A. S. Smogorzhevsky</td><td>Geometria</td></tr><tr><td>Construções com Compasso</td><td>A. Kostovskii</td><td>Geometria</td></tr><tr><td>Curvas Notáveis</td><td>A. I. Markushevich</td><td>Geometria</td></tr><tr><td>O Método das Coordenadas</td><td>A. S. Smogorzhevsky</td><td>Geometria Analítica</td></tr><tr><td>Projeção Estereográfica</td><td>Markushevich et al.</td><td>Geometria</td></tr><tr><td>O Teorema da Incompletude de Gödel</td><td>V. A. Uspensky</td><td>Lógica</td></tr><tr><td>A Máquina de Post</td><td>V. A. Uspensky</td><td>Computabilidade</td></tr><tr><td>O Teorema Fundamental da Aritmética</td><td>L. A. Kaluzhnin</td><td>Teoria dos Números</td></tr><tr><td>Resolvendo Equações em Inteiros</td><td>A. O. Gelfond</td><td>Teoria dos Números</td></tr><tr><td>O Método de Monte Carlo</td><td>I. M. Sobol</td><td>Probabilidade</td></tr><tr><td>A Característica de Euler</td><td>Yu. A. Shashkin</td><td>Topologia</td></tr></tbody></table></div><p>Um título me marcou mais: O Teorema da Incompletude de Gödel, de V. A. Uspensky. Lógico e linguista russo, aluno direto de Kolmogorov, Uspensky tinha talento raro para tornar acessíveis as ideias mais profundas. Que o resultado de Gödel — talvez o mais perturbador da matemática do século XX — apareça num livreto de divulgação diz muito sobre a ambição da série. Tamanho foi o impacto desse livrinho em minha trajetória científica, que meu cãozinho (aqui quem assina o texto é o Will) se chama Gödel -- Gödinho para os amigos.</p><p>Revisitando as lições de Rota, que abordamos em postagem anterior: um dos grandes equívocos no ensino de matemática é apresentar resultados sem apresentar os problemas que os motivaram. A LML parece ter entendido isso. Cada livro começa de um problema concreto — uma pergunta, um paradoxo, uma construção — e só então revela a teoria necessária para respondê-lo. Não são apenas obras de referência. São modelos de como expor uma ideia.</p><p>Para quem quiser explorar a coleção, o blog Mir Titles (mirtitles.org) mantém uma listagem completa com links para download de todos os 33 títulos. Uma iniciativa coletiva de digitalização e preservação que merece reconhecimento. Além de muitos outros títulos.</p><p class="ref">Referência: Mir Books. &quot;Little Mathematics Library: Taking Stock.&quot; Mir Titles, 6 set. 2012 (atualizado em 2024). link: <a href="https://mirtitles.org/2012/09/06/little-mathematics-library-taking-stock/">https://mirtitles.org/2012/09/06/little-mathematics-library-taking-stock/</a></p>]]></description>
   </item>
@@ -45,6 +147,7 @@
     <title>LEMMA (técnicas): O que é mesmo que matemáticos fazem?</title>
     <link>https://willianvelasco.com.br/#trabalhos</link>
     <guid isPermaLink="false">wv-lemma-o-que-e-mesmo-que-matematicos-fazem</guid>
+    <pubDate>Fri, 11 Dec 2026 15:03:41 GMT</pubDate>
     <category>Textos de divulgação (LEMMA)</category>
     <description><![CDATA[<p>A matemática tem vivido uma grande (r)evolução ao longo do ano de 2026. Em especial, a utilização de IA (muito parrudas) para a demonstração de alguns dos problemas do &quot;milhão&quot; têm abalado a comunidade científica.</p><p>Há uma pergunta que parece óbvia — mas que, respondida com cuidado, muda completamente a forma como entendemos nossa prática. O que é que matemáticos fazem?</p><p>A resposta mais natural seria: matemáticos provam teoremas. Mas William Thurston, em um ensaio publicado no Bulletin of the American Mathematical Society em 1994, discorda — e faz isso como poucos poderiam.</p><p>Thurston foi um dos geômetras mais influentes do século XX, conhecido pela Conjectura da Geometrização de 3-variedades. O que nos interessa hoje, porém, não são os teoremas que ele provou, e sim o que ele pensou sobre o ato de provar. Em &quot;On Proof and Progress in Mathematics&quot;, ele argumenta que o verdadeiro objetivo da matemática é avançar a compreensão humana — e que a obsessão coletiva com créditos por teoremas prejudica justamente essa missão. O mais curioso é que esse texto foi escrito/publicado em 1994.</p><p>Um de seus exemplos mais elegantes envolve a derivada. Thurston lista sete formas distintas de concebê-la: infinitesimal, simbólica, lógica, geométrica, como taxa, como aproximação linear e como lupa microscópica. Nenhuma é a &quot;correta&quot;. Todas são modos de pensar, não definições mutuamente excludentes. Matemática, nessa perspectiva, é uma prática cognitiva e social — não a manufatura de demonstrações.</p><p>A tabela a seguir resume os temas centrais do texto:</p><div class="tab-wrap"><table class="tab-texto"><thead><tr><th>Tema / Questão</th><th>Ideia Central</th></tr></thead><tbody><tr><td>O que matemáticos fazem</td><td>Avançar a compreensão humana — não apenas provar teoremas</td></tr><tr><td>Como entendemos matemática</td><td>Por múltiplos modos: visual, intuitivo, simbólico, lógico, cinestésico</td></tr><tr><td>Como a compreensão é comunicada</td><td>Via redes sociais informais; provas formais são insuficientes sozinhas</td></tr><tr><td>O que é uma prova</td><td>Um padrão social de validade — não uma cadeia formal de símbolos</td></tr><tr><td>O que motiva matemáticos</td><td>Alegria, interação social e, também, corrida por créditos em teoremas</td></tr><tr><td>Lição pessoal</td><td>Comunicar formas de pensar vale mais do que acumular resultados</td></tr></tbody></table></div><p>O que mais me tocou foi a honestidade com que Thurston discute seus próprios erros. Ao provar resultados profundos sobre foliações, documentou-os de forma tão densa que praticamente esvaziou o campo. A lição aprendida: o que as pessoas precisam não é do teorema em si, mas de formas de pensar.</p><p>Matemática é uma prática comunicativa. Thurston nos lembra disso. E quando bem praticada, é também uma prática coletiva, generosa e profundamente humana -- mesmos nos tempos da IA.</p><p class="ref">Referência: THURSTON, William P. &quot;On Proof and Progress in Mathematics.&quot; Bulletin of the American Mathematical Society, v. 30, n. 2, p. 161–177, abr. 1994.</p>]]></description>
   </item>
@@ -52,6 +155,7 @@
     <title>LEMMA (matemática): Inventada, ou criada? sim</title>
     <link>https://willianvelasco.com.br/#trabalhos</link>
     <guid isPermaLink="false">wv-lemma-inventada-ou-criada-sim</guid>
+    <pubDate>Fri, 11 Dec 2026 15:03:41 GMT</pubDate>
     <category>Textos de divulgação (LEMMA)</category>
     <description><![CDATA[<p>Quem possui alguma formação em exatas se depara, em algum momento -- talvez o mesmo -- com as seguintes situações: em uma mesa de bar &quot;deixa que a conta para a matemática somar&quot;; ou em um momento mais filosófico &quot;você que sabe matemática, me diz se foi inventada ou criada?&quot;</p><p>A segunda rende conversa até o garçom apagar as luzes. Em 2024, num e-mail ao Salon, a filósofa Penelope Maddy (UC Irvine) disse estar em algum ponto entre os dois extremos. Daí o &quot;sim&quot; do título.</p><p>Há uma história por trás. No tempo de Galileu e Newton, ver a matemática como a linguagem da natureza era razoável, e a geometria de Euclides parecia verdade indiscutível sobre o espaço. Vieram as geometrias não euclidianas e, depois, Einstein usando geometria riemanniana na relatividade geral. Euclides virou uma teoria entre várias: verdadeira em espaços abstratos, não necessariamente no físico.</p><p>A própria Maddy já foi realista. Em Realism in Mathematics (1990), defendia que percebemos conjuntos. Depois, em Naturalism in Mathematics (1997), mudou de rumo. Segundo ela, a maioria das matemáticas é platonista, mas muitas agem como formalistas.</p><p>O naturalismo de Maddy é, em essência, a recusa de uma &quot;filosofia primeira&quot;: nenhum tribunal metafísico ou epistemológico, de fora da matemática, tem autoridade para dizer o que ela pode fazer. Ela discorda de Quine, para quem só vale a matemática indispensável à ciência empírica, o que deixaria de fora boa parte da teoria dos conjuntos. Para Maddy, a prática se avalia pelos próprios objetivos, como unificar e maximizar. Adotar ou não um axioma, como os de grandes cardinais, vira uma pergunta sobre que ferramentas servem a esses objetivos.</p><div class="tab-wrap"><table class="tab-texto"><thead><tr><th>Livro</th><th>Ideia</th></tr></thead><tbody><tr><td>Realism in Mathematics (1990)</td><td>Percebemos conjuntos; ela abandonou</td></tr><tr><td>Naturalism in Mathematics (1997)</td><td>Axiomas valem por metas da prática</td></tr><tr><td>Second Philosophy (2007)</td><td>Segunda filósofa: percepção e ciência</td></tr><tr><td>Defending the Axioms (2011)</td><td>Realismo magro e arealismo: mesma prática</td></tr></tbody></table></div><p>Em Defending the Axioms (2011), a realista &quot;magra&quot; (há conjuntos, sem peso metafísico) e a arealista (só prática) fazem a mesma matemática; a diferença é retórica. Minha leitura: escolhemos as ferramentas (invenção), mas, escolhida a ferramenta, o resultado não nos obedece (criação).</p><p class="ref">Referência: MADDY, Penelope. Site oficial. <a href="https://faculty.sites.uci.edu/pjmaddy">https://faculty.sites.uci.edu/pjmaddy</a> ZWARENSTEIN, Carlyn. &quot;Numbers game&quot;. Salon, 27 jul. 2024. <a href="https://www.salon.com/2024/07/27/numbers-game-is-math-the-language-of-nature-or-just-a-human-construct/">https://www.salon.com/2024/07/27/numbers-game-is-math-the-language-of-nature-or-just-a-human-construct/</a></p>]]></description>
   </item>
@@ -59,6 +163,7 @@
     <title>LEMMA (teoria e história): O caminho mais abstrato entre dois objetos é uma seta</title>
     <link>https://willianvelasco.com.br/#trabalhos</link>
     <guid isPermaLink="false">wv-lemma-o-caminho-mais-abstrato-entre-dois-objetos-e-uma-seta</guid>
+    <pubDate>Fri, 11 Dec 2026 15:03:41 GMT</pubDate>
     <category>Textos de divulgação (LEMMA)</category>
     <description><![CDATA[<p>Dizem que o caminho mais curto entre dois pontos é uma reta. Na teoria de categorias, o caminho mais abstrato entre dois objetos é uma seta, e a história da teoria é cheia de idas e vindas, as vezes ao mesmo tempo, e como aprender a levar as setas a sério. Tirando o humor, hoje me apoio em dois livros: From a Geometrical Point of View, de Marquis (2009), e Tool and Object, de Krömer (2007).</p><p>Em 1941, em Michigan, Mac Lane deu palestras sobre extensões de grupos e Eilenberg notou uma ligação com a topologia. Dali saiu o artigo de 1942, sobre isomorfismos &quot;naturais&quot;. Para defini-los era preciso falar de funtores e, para isso, de categorias. Como Marquis resume: eles começaram elaborando uma ferramenta e acabaram descobrindo uma teoria.</p><p>O artigo geral, de 1945, teve recepção dividida. Segundo Krömer, Smith o achou trivial e Steenrod, o mais influente que leu. Os autores achavam que seria o único artigo necessário, e que categorias seriam só linguagem. A piada &quot;abstract nonsense&quot; também é de Steenrod. Eles já diziam que a ideia continuava o Programa de Erlangen de Klein: o espaço com seu grupo de transformações virava a categoria com sua álgebra de funções/morfismos/setas.</p><p>Até 1958 as categorias foram parte da máquina da topologia e da álgebra homológica. A virada veio com Mac Lane (1950), que fez dualidade sem elementos, com Grothendieck (1957), que definiu as categorias abelianas, e com Kan (1958), que descobriu os funtores adjuntos em 1956. O isomorfismo de 1942 já era uma adjunção, e ninguém viu. Mac Lane culpa a guerra e a desconfiança com a &quot;abstração geral&quot;.</p><p>Na primavera de 1963, Eilenberg entregou a Mac Lane, num voo, a tese de Lawvere e foi dormir. Mac Lane ficou muito surpreso com os possíveis desdobramentos. Dali saiu a uma formulação da teoria dos conjuntos (1964) e, com Tierney, o topos elementar (1969-70), onde lógica, conjuntos e geometria cabem no mesmo &quot;objeto&quot;.</p><p>A tabela a seguir traz uma linha do tempo com alguns aspectos da teoria: artigos fundadores, livros famosos, eventos e a entrada da área na classificação de assuntos da matemática, incluindo as categorias monoidais.</p><div class="tab-wrap"><table class="tab-texto"><thead><tr><th>Ano</th><th>Tipo</th><th>Marco</th><th>Quem</th></tr></thead><tbody><tr><td>1942</td><td>Artigo</td><td>&quot;Natural isomorphisms in group theory&quot;</td><td>Eilenberg e Mac Lane</td></tr><tr><td>1945</td><td>Artigo</td><td>&quot;General theory of natural equivalences&quot;: categoria, funtor, transformação natural</td><td>Eilenberg e Mac Lane</td></tr><tr><td>1950</td><td>Artigo</td><td>&quot;Duality for groups&quot;</td><td>Mac Lane</td></tr><tr><td>1952</td><td>Livro</td><td>Foundations of Algebraic Topology</td><td>Eilenberg e Steenrod</td></tr><tr><td>1956</td><td>Livro</td><td>Homological Algebra</td><td>Cartan e Eilenberg</td></tr><tr><td>1957</td><td>Artigo</td><td>&quot;Sur quelques points d&#x27;algèbre homologique&quot;: categorias abelianas</td><td>A. Grothendieck</td></tr><tr><td>1958</td><td>Artigo</td><td>&quot;Adjoint functors&quot; (descobertos em 1956)</td><td>D. Kan</td></tr><tr><td>1963</td><td>Tese</td><td>Teorias algébricas como categorias</td><td>F. W. Lawvere</td></tr><tr><td>1964</td><td>Livro</td><td>Abelian Categories</td><td>P. Freyd</td></tr><tr><td>1965</td><td>Evento</td><td>Conference on Categorical Algebra, La Jolla: primeiro encontro internacional da área</td><td>Eilenberg et al.</td></tr><tr><td>1968</td><td>Classificação</td><td>Mathematical Reviews: seção 18, &quot;Category theory and homological algebra&quot;</td><td>MR / AMS</td></tr><tr><td>1969-70</td><td>Teoria</td><td>Topos elementar</td><td>Lawvere e Tierney</td></tr><tr><td>1971</td><td>Livro</td><td>Categories for the Working Mathematician</td><td>S. Mac Lane</td></tr><tr><td>1977</td><td>Livro</td><td>Topos Theory</td><td>P. Johnstone</td></tr><tr><td>1991</td><td>Classificação</td><td>MSC1991: código 18D10, Monoidal categories</td><td>MR / zbMATH</td></tr><tr><td>1992</td><td>Livro</td><td>Sheaves in Geometry and Logic</td><td>Mac Lane e Moerdijk</td></tr><tr><td>1997</td><td>Livro</td><td>Conceptual Mathematics</td><td>Lawvere e Schanuel</td></tr><tr><td>2000</td><td>Classificação</td><td>MSC2000: 18D10 passa a incluir categorias monoidais simétricas e trançadas</td><td>MR / zbMATH</td></tr><tr><td>2016</td><td>Livro</td><td>Category Theory in Context</td><td>E. Riehl</td></tr><tr><td>2020</td><td>Classificação</td><td>MSC2020: seção própria 18M; monoidais no 18M05, trançadas no 18M15</td><td>MR / zbMATH</td></tr></tbody></table></div><p>Meu (Will) primeiro contato com Teoria de Categorias foi durante o mestrado, quando estudava soma direta de módulos. Desde lá, 2014, tenho me interessado e tentando aprender mais e mais a respeito de categorias e suas aplicações. Em especial, desde 2021 isso se tornou mais divertido e colaborativo. No texto da próxima quarta, falaremos um pouco do histórico da Teoria de Categorias no Brasil.</p><p>Importante: qualquer erro na cronologia ou nos fatos é minha total responsabilidade.</p><p class="ref">Referências: MARQUIS, J.-P. From a Geometrical Point of View. Springer, 2009. KRÖMER, R. Tool and Object. Birkhäuser, 2007. FRASER, C. Mathematics in Library and Review Classification Systems. AMS, MSC2000 e MSC2020.</p>]]></description>
   </item>
@@ -111,6 +216,14 @@ We provide a self-contained exposition of cohesive (2,1)-topos theory, its inter
     <description>com Yuri Ximenes Lecca · arXiv:2611.17370 (math-ph, math.DG, math.RA)
 
 We study algebra-valued Yang-Mills-type (A-YMT) theories over a smooth n-manifold M, where connections take values in a general (not necessarily associative, commutative, or Lie) m-graded algebra (A,∗) and descend to an associated algebra bundle EA = P ×ρ A → M. We derive the variational equations, infinitesimal gauge transformations, and generalized Bianchi identities: affine Ehresmann compatibility forces the vertical image of g into the Lie nucleus NLie(A) of the commutator algebra, and both the Bianchi identity and gauge covariance are obstructed exactly by the Jacobiator, principal gauge transformations being always anomaly-free. We then prove polynomial obstructions in three settings. First, internal-trace Chern-Weil and self-dual A-YMT functionals vanish in weak (2,s)-solvable algebras for n ≥ 2(s+1), invariantly under (Q,S)-splitting extensions. Second, for reductive Cartan-Yang-Mills theories valued in A = Rᵏ ⊕ h we compare quartic-block and recursive binary-tree parenthesizations, obtaining a cutoff at n ≥ 8 for blocks and a Jacobsthal-type cutoff for binary trees; we show that the soldering product e ⋏⋊ Ωω is the first-Bianchi defect of the curvature, so every term containing it vanishes on-shell for torsion-free connections, and we analyse the G2 case at n = k = 7. Third, we prove an associator-quotient collapse and a Lie/non-Lie Jacobiator dichotomy for internal A-Chern-Simons theories, with applications to A-BF theories, octonionic and reductive Proca mass spectra, and dualities.</description>
+  </item>
+  <item>
+    <title>Banca: Da intuição geométrica à análise rigorosa: um estudo sobre a integral de Riemann e limitações rumo à integração não absoluta</title>
+    <link>https://willianvelasco.com.br/#trabalhos</link>
+    <guid isPermaLink="false">wv-banca-2026-da-intuicao-geometrica-a-analise-rigorosa-um-estudo-sobre-a-</guid>
+    <pubDate>Thu, 01 Jan 2026 12:00:00 GMT</pubDate>
+    <category>Banca</category>
+    <description>Gustavo Henrique Passos Lucas de Lima · Projeto de TCC, Licenciatura em Matemática, UTFPR</description>
   </item>
   <item>
     <title>Minicurso: O cubo mágico e a teoria de grupos</title>
@@ -263,6 +376,38 @@ We prove that every ordered partial action of an inverse semigroupoid on a parti
     <description>UFPR, 07/2024 a 12/2025</description>
   </item>
   <item>
+    <title>Banca: Introdução às álgebras de Lie</title>
+    <link>https://willianvelasco.com.br/#trabalhos</link>
+    <guid isPermaLink="false">wv-banca-2025-introducao-as-algebras-de-lie</guid>
+    <pubDate>Wed, 01 Jan 2025 12:00:00 GMT</pubDate>
+    <category>Banca</category>
+    <description>Emilly Giovana Torquato · orientadora: Lilian Cordeiro Brambila · TCC, Licenciatura em Matemática, UTFPR (projeto em 06/2025 e defesa em 12/2025)</description>
+  </item>
+  <item>
+    <title>Banca: Um estudo sobre as simetrias dos sólidos de Platão</title>
+    <link>https://willianvelasco.com.br/#trabalhos</link>
+    <guid isPermaLink="false">wv-banca-2025-um-estudo-sobre-as-simetrias-dos-solidos-de-platao</guid>
+    <pubDate>Wed, 01 Jan 2025 12:00:00 GMT</pubDate>
+    <category>Banca</category>
+    <description>Éverton Augusto Esteves Martins · orientadora: Lilian Cordeiro Brambila · Projeto de TCC, Licenciatura em Matemática, UTFPR, 02/2025</description>
+  </item>
+  <item>
+    <title>Banca: Um estudo sobre geodésicas em superfícies</title>
+    <link>https://willianvelasco.com.br/#trabalhos</link>
+    <guid isPermaLink="false">wv-banca-2025-um-estudo-sobre-geodesicas-em-superficies</guid>
+    <pubDate>Wed, 01 Jan 2025 12:00:00 GMT</pubDate>
+    <category>Banca</category>
+    <description>Victor Luis Barros Ulloa · Projeto de TCC, Licenciatura em Matemática, UTFPR</description>
+  </item>
+  <item>
+    <title>Banca: J3M: bancas de Álgebra e de Geometria e Topologia, Iniciação Científica</title>
+    <link>https://willianvelasco.com.br/#trabalhos</link>
+    <guid isPermaLink="false">wv-banca-2025-j3m-bancas-de-algebra-e-de-geometria-e-topologia-iniciacao-c</guid>
+    <pubDate>Wed, 01 Jan 2025 12:00:00 GMT</pubDate>
+    <category>Banca</category>
+    <description>11 trabalhos avaliados · 9ª J3M, UFPR 2025</description>
+  </item>
+  <item>
     <title>Minicurso: Visualizando Categorias e Álgebras de Hopf: Uma Abordagem com Diagramas de Cordas</title>
     <link>https://sites.google.com/view/escolacategorias2025/p%C3%A1gina-inicial</link>
     <guid isPermaLink="false">wv-minicurso-2025-visualizando-categorias-e-algebras-de-hopf-uma-abordagem-com</guid>
@@ -389,6 +534,30 @@ In this work we introduce partial and global actions of inverse categories on po
     <description>organizador de 6 capítulos · Centro Universitário Leonardo da Vinci</description>
   </item>
   <item>
+    <title>Banca: Grupos de simetria</title>
+    <link>https://willianvelasco.com.br/#trabalhos</link>
+    <guid isPermaLink="false">wv-banca-2024-grupos-de-simetria</guid>
+    <pubDate>Mon, 01 Jan 2024 12:00:00 GMT</pubDate>
+    <category>Banca</category>
+    <description>Éverton Augusto Esteves Martins · orientadora: Lilian Cordeiro Brambila · Projeto de TCC, Licenciatura em Matemática, UTFPR, 09/2024</description>
+  </item>
+  <item>
+    <title>Banca: Explorando o sistema de numeração posicional: possibilidades para a Educação Básica</title>
+    <link>https://willianvelasco.com.br/#trabalhos</link>
+    <guid isPermaLink="false">wv-banca-2024-explorando-o-sistema-de-numeracao-posicional-possibilidades-</guid>
+    <pubDate>Mon, 01 Jan 2024 12:00:00 GMT</pubDate>
+    <category>Banca</category>
+    <description>Thiago Lucas da Silva · orientadora: Neusa Nogas Tocha · Projeto de TCC, Licenciatura em Matemática, UTFPR</description>
+  </item>
+  <item>
+    <title>Banca: J3M: banca de Álgebra, Iniciação Científica</title>
+    <link>https://willianvelasco.com.br/#trabalhos</link>
+    <guid isPermaLink="false">wv-banca-2024-j3m-banca-de-algebra-iniciacao-cientifica</guid>
+    <pubDate>Mon, 01 Jan 2024 12:00:00 GMT</pubDate>
+    <category>Banca</category>
+    <description>3 trabalhos avaliados · 8ª J3M, UFPR 2024</description>
+  </item>
+  <item>
     <title>Minicurso: Introdução às ações parciais de grupos em conjuntos</title>
     <link>https://ppgm.ufpr.br/minicursos-2024/</link>
     <guid isPermaLink="false">wv-minicurso-2024-introducao-as-acoes-parciais-de-grupos-em-conjuntos</guid>
@@ -435,6 +604,14 @@ Neste minicurso, apresentaremos os conceitos iniciais da teoria de ações parci
     <pubDate>Sun, 01 Jan 2023 12:00:00 GMT</pubDate>
     <category>Pós-doutorado</category>
     <description>UFPR, 07/2022 a 07/2023</description>
+  </item>
+  <item>
+    <title>Banca: J3M: bancas de Álgebra e de Geometria e Topologia, Iniciação Científica</title>
+    <link>https://web.archive.org/web/20241121090819/http://www.petmatematica.ufpr.br/j3m/arquivos/2023/Programa%C3%A7%C3%A3o_Definitiva.pdf</link>
+    <guid isPermaLink="false">wv-banca-2023-j3m-bancas-de-algebra-e-de-geometria-e-topologia-iniciacao-c</guid>
+    <pubDate>Sun, 01 Jan 2023 12:00:00 GMT</pubDate>
+    <category>Banca</category>
+    <description>9 trabalhos avaliados · fotos: Kevyan e PET · 7ª J3M, UFPR 2023</description>
   </item>
   <item>
     <title>Minicurso: Introdução aos diagramas de cordas com aplicação em álgebras de Hopf</title>
@@ -493,6 +670,162 @@ Os diagramas de cordas, criados por Roger Penrose, são uma alternativa à repre
     <pubDate>Sun, 01 Jan 2023 12:00:00 GMT</pubDate>
     <category>Palestra</category>
     <description>XXVI Escola de Álgebra, UFPR, 03/02/2023</description>
+  </item>
+  <item>
+    <title>Banca: J3M: banca de Álgebra, Iniciação Científica</title>
+    <link>https://web.archive.org/web/20241121090731/http://www.petmatematica.ufpr.br/j3m/arquivos/2022/Cronograma%20Detalhado%20Definitivo.pdf</link>
+    <guid isPermaLink="false">wv-banca-2022-j3m-banca-de-algebra-iniciacao-cientifica</guid>
+    <pubDate>Sat, 01 Jan 2022 12:00:00 GMT</pubDate>
+    <category>Banca</category>
+    <description>foto: Kevyan · J3M UFPR 2022</description>
+  </item>
+  <item>
+    <title>Minicurso: Introdução às categorias e adjunção de (co)limites</title>
+    <link>https://ppgm.ufpr.br/portal/programa-de-verao-2022/</link>
+    <guid isPermaLink="false">wv-minicurso-2022-introducao-as-categorias-e-adjuncao-de-co-limites</guid>
+    <pubDate>Sat, 01 Jan 2022 12:00:00 GMT</pubDate>
+    <category>Minicurso</category>
+    <description>Verão 2022, PPGM-UFPR
+
+Conceitos introdutórios da Teoria das Categorias, com foco na adjunção entre limites e colimites. Sempre que possível, os conceitos aparecem com diagramas de cordas, seguindo Dan Marsden. Programa: categorias, funtores, transformações naturais, equivalência de categorias, adjunção, funtores representáveis, limites e colimites e o teorema da adjunção.</description>
+  </item>
+  <item>
+    <title>Palestra: A álgebra parcial de um grupo como a álgebra de convolução de uma categoria inversa</title>
+    <link>http://ppgm.ufpr.br/portal/algebra-2/</link>
+    <guid isPermaLink="false">wv-palestra-2022-a-algebra-parcial-de-um-grupo-como-a-algebra-de-convolucao-d</guid>
+    <pubDate>Sat, 01 Jan 2022 12:00:00 GMT</pubDate>
+    <category>Palestra</category>
+    <description>XIII Simpósio de Álgebra, UFPR, 08/03/2022</description>
+  </item>
+  <item>
+    <title>Tese: Algebras of expanded structures</title>
+    <link>https://drive.google.com/file/d/1MB4ddLWdscMaIR2Xh1DnaJg_N5IDC9EQ/view?usp=share_link</link>
+    <guid isPermaLink="false">wv-tese-2021-algebras-of-expanded-structures</guid>
+    <pubDate>Fri, 01 Jan 2021 12:00:00 GMT</pubDate>
+    <category>Tese</category>
+    <description>minha tese de doutorado · orientador: Marcelo Muniz Alves · Doutorado em Matemática, UFPR
+
+O escopo principal do trabalho é o desenvolvimento abstrato e unificado de simetrias parciais. A pesquisa fundamenta-se na teoria de ações de grupos, no estudo de semigrupos inversos e na análise de simetrias parciais e ações parciais, utilizando sistematicamente o instrumental formal da teoria de categorias e de grupoides. Entre as contribuições originais, destacam-se a caracterização de álgebras de grupo oriundas de ações parciais e de suas respectivas globalizações (via abordagem de Bernoulli estendida a produtos semidiretos), a formulação de uma nova definição de ação parcial no contexto abrangente de categorias inversas e a introdução de uma abordagem original para o problema de globalização de representações parciais, fundamentada no aparato de extensões de Kan.</description>
+  </item>
+  <item>
+    <title>Banca: Teorema de reconstrução de Tannaka e sua aplicação para álgebras de Hopf</title>
+    <link>https://repositorio.ufsc.br/handle/123456789/231070</link>
+    <guid isPermaLink="false">wv-banca-2021-teorema-de-reconstrucao-de-tannaka-e-sua-aplicacao-para-alge</guid>
+    <pubDate>Fri, 01 Jan 2021 12:00:00 GMT</pubDate>
+    <category>Banca</category>
+    <description>Matheus Wallace Silva Carvalho · orientador: Eliezer Batista · Mestrado, UFSC, 12/2021</description>
+  </item>
+  <item>
+    <title>Minicurso: Introdução aos diagramas de cordas com aplicação em álgebras de Hopf</title>
+    <link>https://web.archive.org/web/20251012154659/https://mat.ufpr.br/verao/2021.html</link>
+    <guid isPermaLink="false">wv-minicurso-2021-introducao-aos-diagramas-de-cordas-com-aplicacao-em-algebras</guid>
+    <pubDate>Fri, 01 Jan 2021 12:00:00 GMT</pubDate>
+    <category>Minicurso</category>
+    <description>Verão 2021, PPGM-UFPR
+
+Os diagramas de cordas, criados por Roger Penrose, são uma alternativa à representação de funções por pontos e setas, e neles os axiomas da teoria das categorias ganham forma visual. O curso axiomatiza categorias com esses diagramas, passa às categorias monoidais e define uma álgebra de Hopf de forma categórica, usando cordas. Não há pré-requisitos de categorias nem de álgebras de Hopf: basta um primeiro contato com grupos ou anéis.</description>
+  </item>
+  <item>
+    <title>Palestra: Um grupo, uma ação e várias matemáticas</title>
+    <link>https://www.youtube.com/watch?v=ASoTVRbTraY</link>
+    <guid isPermaLink="false">wv-palestra-2021-um-grupo-uma-acao-e-varias-matematicas</guid>
+    <pubDate>Fri, 01 Jan 2021 12:00:00 GMT</pubDate>
+    <category>Palestra</category>
+    <description>Web-Colóquio, PET UFPR, 13/12/2021</description>
+  </item>
+  <item>
+    <title>Livro: Geometria diferencial</title>
+    <link>https://livrariaintersaberes.com.br/produtos/geometria-diferencial/</link>
+    <guid isPermaLink="false">wv-livro-2020-geometria-diferencial</guid>
+    <pubDate>Wed, 01 Jan 2020 12:00:00 GMT</pubDate>
+    <category>Livro</category>
+    <description>Editora Intersaberes · ISBN 9788522701926</description>
+  </item>
+  <item>
+    <title>Livro: Topologia</title>
+    <link>https://www.bvirtual.com.br/NossoAcervo/Publicacao/186828</link>
+    <guid isPermaLink="false">wv-livro-2020-topologia</guid>
+    <pubDate>Wed, 01 Jan 2020 12:00:00 GMT</pubDate>
+    <category>Livro</category>
+    <description>Editora Contentus · ISBN 9786557456033</description>
+  </item>
+  <item>
+    <title>Minicurso: Estruturas que podemos definir a partir de uma ação (parcial) de grupo</title>
+    <link>https://web.archive.org/web/20250602000631/http://www.mat.ufpr.br/verao/2020.html</link>
+    <guid isPermaLink="false">wv-minicurso-2020-estruturas-que-podemos-definir-a-partir-de-uma-acao-parcial-</guid>
+    <pubDate>Wed, 01 Jan 2020 12:00:00 GMT</pubDate>
+    <category>Minicurso</category>
+    <description>Verão 2020, PPGM-UFPR
+
+Mostramos como induzir uma ação parcial de um grupo qualquer sobre um subconjunto do conjunto das partes. A partir dela, definimos duas estruturas que generalizam o conceito de grupo, os semigrupos inversos e os grupoides, e apresentamos seus conceitos básicos. Pré-requisitos: as definições de grupo e de ação de grupo.</description>
+  </item>
+  <item>
+    <title>Palestra: A álgebra parcial de um grupo como a álgebra de convolução de uma categoria</title>
+    <link>http://mtm.ufsc.br/~coloquio/</link>
+    <guid isPermaLink="false">wv-palestra-2020-a-algebra-parcial-de-um-grupo-como-a-algebra-de-convolucao-d</guid>
+    <pubDate>Wed, 01 Jan 2020 12:00:00 GMT</pubDate>
+    <category>Palestra</category>
+    <description>Web-Colóquio, UFSC, 02/10/2020</description>
+  </item>
+  <item>
+    <title>Palestra: From the Bernoulli partial shift to Kpar(G) and Kglob(G)</title>
+    <link>https://web.archive.org/web/20250602000631/http://www.mat.ufpr.br/verao/2020.html</link>
+    <guid isPermaLink="false">wv-palestra-2020-from-the-bernoulli-partial-shift-to-kpar-g-and-kglob-g</guid>
+    <pubDate>Wed, 01 Jan 2020 12:00:00 GMT</pubDate>
+    <category>Palestra</category>
+    <description>XII Simpósio de Álgebra, UFPR, 28/02/2020</description>
+  </item>
+  <item>
+    <title>Minicurso: Partial actions of groups</title>
+    <link>https://web.archive.org/web/20251012154748/https://www.mat.ufpr.br/verao/2019.html</link>
+    <guid isPermaLink="false">wv-minicurso-2019-partial-actions-of-groups</guid>
+    <pubDate>Tue, 01 Jan 2019 12:00:00 GMT</pubDate>
+    <category>Minicurso</category>
+    <description>Verão 2019, PPGM-UFPR</description>
+  </item>
+  <item>
+    <title>Seminário: Semigrupos inversos, grupoides e ações parciais</title>
+    <link>https://sites.google.com/site/willianvelasco/trabalhos/di%C3%A1rio-de-curso</link>
+    <guid isPermaLink="false">wv-seminario-2019-semigrupos-inversos-grupoides-e-acoes-parciais</guid>
+    <pubDate>Tue, 01 Jan 2019 12:00:00 GMT</pubDate>
+    <category>Seminário</category>
+    <description>Seminários UFPR, 2019/2</description>
+  </item>
+  <item>
+    <title>Seminário: Diagramas de cordas</title>
+    <link>https://sites.google.com/view/marcelo-muniz-alves/semin%C3%A1rios-hopf-2019</link>
+    <guid isPermaLink="false">wv-seminario-2019-diagramas-de-cordas</guid>
+    <pubDate>Tue, 01 Jan 2019 12:00:00 GMT</pubDate>
+    <category>Seminário</category>
+    <description>Seminários de álgebras de Hopf, UFPR, 2019/2</description>
+  </item>
+  <item>
+    <title>Palestra: From the Bernoulli partial shift to Kpar(G)</title>
+    <link>https://drive.google.com/file/d/11SZeV-OcXBiJYFPcG2eKl5gPqt0Xwe0Z/view?usp=share_link</link>
+    <guid isPermaLink="false">wv-palestra-2019-from-the-bernoulli-partial-shift-to-kpar-g</guid>
+    <pubDate>Tue, 01 Jan 2019 12:00:00 GMT</pubDate>
+    <category>Palestra</category>
+    <description>ALGO DMAT UFPR, 20/09/2019</description>
+  </item>
+  <item>
+    <title>Tese: Orbifolds - via cartas e como grupoides</title>
+    <link>https://repositorio.ufsc.br/xmlui/bitstream/handle/123456789/160548/337664.pdf?sequence=1&amp;isAllowed=y</link>
+    <guid isPermaLink="false">wv-tese-2015-orbifolds-via-cartas-e-como-grupoides</guid>
+    <pubDate>Thu, 01 Jan 2015 12:00:00 GMT</pubDate>
+    <category>Tese</category>
+    <description>minha dissertação de mestrado · orientador: Martin Weilandt · Mestrado em Matemática Pura, UFSC
+
+O trabalho estuda orbifolds, estruturas geométricas que generalizam a noção de variedade diferenciável, introduzidas originalmente por Ichiro Satake na década de 1950. Partimos da definição clássica por meio de cartas e atlas locais e avançamos para a demonstração de que determinados quocientes de variedades por ações propriamente descontínuas de grupos de Lie dão origem a orbifolds. Na etapa final, adotamos uma perspectiva moderna, fundamentada na teoria de grupoides de Lie e espaços de órbitas, utilizando o aparato conceitual da Teoria das Categorias. Um dos resultados intermediários foi posteriormente citado pelo orientador no artigo “Suborbifolds, quotients and transversality”.</description>
+  </item>
+  <item>
+    <title>Tese: Introdução concisa aos espaços quocientes em topologia</title>
+    <link>https://repositorio.ufsc.br/xmlui/bitstream/handle/123456789/126303/Willian_Goulart_Gomes_Velasco.pdf?sequence=1&amp;isAllowed=y</link>
+    <guid isPermaLink="false">wv-tese-2013-introducao-concisa-aos-espacos-quocientes-em-topologia</guid>
+    <pubDate>Tue, 01 Jan 2013 12:00:00 GMT</pubDate>
+    <category>Tese</category>
+    <description>meu TCC · orientador: Marcelo Ferreira Lima Carvalho · Bacharelado em Matemática e Computação Científica, UFSC
+
+O trabalho formaliza matematicamente o processo de colagem de figuras e estruturas abstratas por meio de relações de equivalência, tendo como referências fundamentais as obras de Bredon e Hatcher. Ele faz a transição entre a Topologia Geral e a Topologia Algébrica, dedicando-se ao estudo de homotopias e de mapeamentos cônicos e cilíndricos, e prepara a interpretação de espaços quocientes não triviais.</description>
   </item>
 </channel>
 </rss>
