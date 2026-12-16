@@ -6,7 +6,15 @@
   <atom:link href="https://willianvelasco.com.br/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Todas as atualizações da página de Willian Velasco (UTFPR): mudanças no site, textos de divulgação escritos para o LEMMA, artigos, palestras, minicursos e bancas.</description>
   <language>pt-BR</language>
-  <lastBuildDate>Wed, 16 Dec 2026 13:53:54 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 14:18:02 GMT</lastBuildDate>
+  <item>
+    <title>Site: Projetos: papel no LEMMA (divulgação, revisão, reescrita e leitura crítica) e labnotes do Quadrivium com o Mayck</title>
+    <link>https://willianvelasco.com.br/</link>
+    <guid isPermaLink="false">wv-site-f70806f7377e</guid>
+    <pubDate>Wed, 16 Dec 2026 14:18:02 GMT</pubDate>
+    <category>Atualizações do site</category>
+    <description>Projetos: papel no LEMMA (divulgação, revisão, reescrita e leitura crítica) e labnotes do Quadrivium com o Mayck. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/14</description>
+  </item>
   <item>
     <title>Site: Texto do LEMMA (categorias no Brasil), feed RSS completo e início sem a linha do tempo em PDF</title>
     <link>https://willianvelasco.com.br/</link>
