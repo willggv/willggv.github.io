@@ -334,3 +334,4 @@ main,.rodape{zoom:var(--zoom,1)}
 .trilha .ed{color:var(--mute)}
 .indic{font:12.5px Lato,sans-serif;border:1px dashed var(--mute);border-radius:10px;padding:1px 8px;white-space:nowrap;color:var(--mute)}
 .trilha .com{margin:3px 0 0;color:var(--mute);font-size:15px;font-style:italic}
+#v-recomendacoes .atalhos-traj{margin:8px 0 28px}

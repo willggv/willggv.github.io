@@ -290,7 +290,7 @@
   const GUIAS = [...GUIAS_ESTUDO.slice(0, 3), ...GUIAS_ESTUDO.slice(3).sort((x, y) => ab(x.t, y.t))];
   const gslug = (s) => "g-" + slug(s).slice(2);
   const livro = (o) => `<li><span class="aut">${esc(o.a)}${/\.$/.test(o.a) ? "" : "."}</span> ${o.u ? lk(o.t, o.u) : `<em>${esc(o.t)}</em>`}${o.ed ? `. <span class="ed">${esc(o.ed)}.</span>` : ""}${o.sug ? ' <span class="indic">indicação</span>' : ""}${o.c || o.fonte ? `<p class="com">${o.c ? esc(o.c) : ""}${o.fonte ? ` Fonte: ${lk(o.fonte[0], o.fonte[1])}.` : ""}</p>` : ""}</li>`;
-  $("#guias-atalhos").innerHTML = GUIAS.map((g) => `<a href="#recomendacoes" data-ir="${gslug(g.t)}" data-abre="1">${esc(g.t)}</a>`).join("");
+  $("#guias-atalhos").innerHTML = GUIAS.map((g) => `<a href="#guias" data-ir="${gslug(g.t)}" data-abre="1">${esc(g.t)}</a>`).join("");
   $("#guias-estudo").innerHTML = GUIAS.map((g) => `<details class="rec guia" id="${gslug(g.t)}"><summary><h2>${esc(g.t)} <small>${g.ets.reduce((n, e) => n + e[1].length, 0)}</small></h2><p><b>Antes:</b> ${esc(g.pre)}</p></summary><ol class="trilha">${g.ets.map(([n, l]) => `<li><h3>${esc(n)}</h3><ul>${l.map(livro).join("")}</ul></li>`).join("")}</ol></details>`).join("");
 
   document.addEventListener("click", (e) => {
@@ -338,12 +338,12 @@
   q.addEventListener("keydown", (e) => { if (e.key === "Escape") { q.value = ""; qLimpar.hidden = true; buscar(); } });
 
   // Navegação por #hash
-  const VIEWS = ["inicio", "pesquisa", "trabalhos", "aulas", "orientacao", "trajetoria", "recomendacoes", "sobre", "en"];
+  const VIEWS = ["inicio", "pesquisa", "trabalhos", "aulas", "orientacao", "trajetoria", "recomendacoes", "guias", "sobre", "en"];
   function mostra(v, busca) {
     if (!busca) antes = v;
     document.querySelectorAll(".view").forEach((s) => (s.hidden = s.id !== "v-" + v));
     document.querySelectorAll(".abas a").forEach((a) => {
-      if (a.getAttribute("href") === "#" + v) a.setAttribute("aria-current", "page");
+      if (a.getAttribute("href") === "#" + (v === "guias" ? "recomendacoes" : v)) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
   }
