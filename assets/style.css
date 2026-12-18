@@ -334,3 +334,11 @@ main,.rodape{zoom:var(--zoom,1)}
 .trilha .ed{color:var(--mute)}
 .trilha .com{margin:3px 0 0;color:var(--mute);font-size:15px;font-style:italic}
 #v-recomendacoes .atalhos-traj{margin:8px 0 28px}
+/* Uso de IA (Orientação) */
+.ia-preceitos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:6px 0 10px}
+.ia-lista{margin:0;padding-left:52px;counter-reset:none}
+.ia-lista li{margin:.2em 0 .9em;padding-left:6px}
+.ia-lista li::marker{font-weight:700;font-size:1.4em}
+.ia-nota p{margin:0 0 .9em}
+.ia-nota p:last-child{margin:0}
+@media (max-width:720px){.ia-preceitos{grid-template-columns:1fr}}
