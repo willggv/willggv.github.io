@@ -50,6 +50,7 @@ const COLABORADORES = [
   ["William Hautekiet", "ULB, Bélgica", "https://arxiv.org/search/?searchtype=author&query=Hautekiet%2C+W", "assets/fotos/colab/william.jpg"],
   ["Valeria de Paiva", "Topos Institute", "https://vcvpaiva.github.io/", "assets/fotos/colab/valeria.jpg"],
   ["Wesley G. Lautenschlaeger", "UFRGS", "https://www.researchgate.net/profile/Wesley-Lautenschlaeger", "assets/fotos/colab/wesley.jpg"],
+  ["Ana Luiza Tenório", "UFRRJ", "https://sites.google.com/ime.usp.br/analuizatenorio", "assets/fotos/colab/ana-luiza.jpg"],
 ];
 
 // tipo: artigo | livro | tese | posdoc | banca | minicurso | seminario | palestra
