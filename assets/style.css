@@ -374,3 +374,6 @@ main,.rodape{zoom:var(--zoom,1)}
 #ponto-res{margin-top:16px}
 #pontos{scroll-margin-top:120px}
 .ponto .esqueleto li{margin-bottom:.55em}
+.ponto .aula{border-top:1px solid rgba(127,127,127,.35);padding:8px 0}
+.ponto .aula summary{font-size:17px}
+.ponto .aula .min{color:var(--mute)}
