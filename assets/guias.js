@@ -245,7 +245,7 @@ const VARIAVEIS_DICAS = [
 <li>Só depois junte o resto e os comprovantes.</li>
 </ol>` },
   { id: "vo-projeto", titulo: "Como escrever um projeto de pesquisa", html: `
-<p>Estas dicas saíram dos projetos que escrevi desde o fim do doutorado, para bolsas e pós-doutorados, e do que aprendi com quem leu e comentou cada um. O primeiro tinha seis problemas e começava quase do zero. Os seguintes ficaram com três ou quatro e saíam do que eu já sabia fazer. Boa parte do que está aqui vem dessa mudança.</p>
+<p>Estas dicas saíram dos projetos que escrevi desde o fim do doutorado, para bolsas e pós-doutorados, e do que aprendi com quem leu e comentou cada um. Boa parte são conselhos do professor <strong>Marcelo Muniz Alves</strong> (UFPR), que orientou a minha tese e leu vários desses projetos. Resumi com as minhas palavras o que ele me ensinou, pensando no meu caso, então adapte ao seu.</p>
 <blockquote>
 <p><strong>Leia a chamada antes de tudo.</strong> Cada edital tem o seu modelo, os seus critérios e o seu limite de tamanho. Se algo daqui for diferente do que ele pede, vale o edital.</p>
 </blockquote>
@@ -282,7 +282,7 @@ const VARIAVEIS_DICAS = [
 <tr><th>Correto, mas fechado</th><td>“Este projeto destina-se a classificar, a menos de isomorfismo, as ações parciais de grupos cíclicos finitos em conjuntos finitos.”</td></tr>
 <tr><th>O mesmo, com a porta aberta</th><td>“Imagine um colar de contas que pode girar. Se todas as contas estão à vista, cada giro é uma simetria comum. Se uma parte está coberta, um giro só faz sentido para as contas que continuam visíveis depois dele. Essa é a ideia de uma ação parcial. Quantas situações diferentes existem para um colar de n contas? Este projeto propõe descrever todas.”</td></tr>
 </tbody></table></div>
-<p>A frase técnica não some: ela vem logo depois. Algumas coisas que ajudam no contexto:</p>
+<p>A frase técnica não some: ela vem logo depois. Para o contexto, estes são os conselhos do Marcelo:</p>
 <ul>
 <li>Use pouca matemática e escolha bem: a definição principal, um exemplo e um resultado importante.</li>
 <li>Defina cada objeto antes de usá-lo, do mais conhecido para o mais novo.</li>
@@ -292,7 +292,7 @@ const VARIAVEIS_DICAS = [
 </ul>
 
 <h4>Diga o que é seu</h4>
-<p>O que você já fez é a melhor prova de que consegue fazer o que propõe. Escreva “na minha tese, mostrei que…” ou “o proponente mostrou que…”, com o resultado em uma frase, e diga o que ele melhora ou reúne do que existia. Não deixe isso escondido numa citação numerada no meio de um parágrafo. Vale também para o que ainda não foi publicado, desde que a situação esteja clara: tese, preprint, artigo submetido ou aceito.</p>
+<p>Outro conselho dele: enfatize os seus resultados. O que você já fez é a melhor prova de que consegue fazer o que propõe. Escreva “na minha tese, mostrei que…” ou “o proponente mostrou que…”, com o resultado em uma frase, e diga o que ele melhora ou reúne do que existia. Não deixe isso escondido numa citação numerada no meio de um parágrafo. Vale também para o que ainda não foi publicado, desde que a situação esteja clara: tese, preprint, artigo submetido ou aceito.</p>
 
 <h4>De onde tirar os problemas</h4>
 <ul>
@@ -303,7 +303,7 @@ const VARIAVEIS_DICAS = [
 <li>Uma conversa com quem vai supervisionar ou colaborar. Muitas vezes ela muda o recorte para melhor.</li>
 </ul>
 <p>Escolher a definição que você vai usar não é um problema de pesquisa. Isso se resolve com uma frase no contexto.</p>
-<p><strong>Quantos?</strong> Para um ano, três já é bastante. Faça a conta com sinceridade: quanto tempo levou o seu último artigo? Terminar um trabalho em andamento também pode entrar, desde que você diga o que falta. Se houver uma ideia mais ousada, coloque-a por último, com um “se o tempo permitir”. Um projeto para concurso costuma olhar mais longe, e aí ajuda separar por prazo:</p>
+<p><strong>Quantos?</strong> A conta do Marcelo é boa: para um ano, três já é bastante. Pense com sinceridade: quanto tempo levou o seu último artigo? Terminar um trabalho em andamento também pode entrar, desde que você diga o que falta. Se houver uma ideia mais ousada, coloque-a por último, com um “se o tempo permitir”. Um projeto para concurso costuma olhar mais longe, e aí ajuda separar por prazo:</p>
 <div class="tab-wrap"><table class="tab-texto">
 <thead><tr><th>Prazo</th><th>Que problema colocar</th><th>O que escrever sobre ele</th></tr></thead>
 <tbody>
