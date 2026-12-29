@@ -248,7 +248,7 @@
     $("#lugares-lista").addEventListener("mouseover", (e) => { const li = e.target.closest("[data-k]"); if (li) abre(li.dataset.k); });
   }
   const guia = (g) => `<details class="txt"${g.id ? ` id="${g.id}"` : ""}><summary>${esc(g.titulo)}</summary><div class="corpo">${g.html}</div></details>`;
-  const itemProj = (ano, tit, url, meta, corpo, links) => [tit, `<li class="item">
+  const itemProj = (ano, tit, url, meta, corpo, links, id) => [tit, `<li class="item"${id ? ` id="${id}"` : ""}>
       <span class="ano">${ano}</span>
       <div>
         <p class="tit">${url ? `<a href="${esc(url)}">${esc(tit)}</a>` : esc(tit)}</p>
@@ -267,7 +267,7 @@
     itemProj("2023", "Variáveis ocultas", "", "De subs para subs · notas (2023; versão 2.0 em 2026) e Cartilha do Professor Substituto (DAMAT/UTFPR, 2026)",
       `<figure class="foto-proj"><img src="assets/fotos/einstein-godel.jpg" alt="Einstein e Gödel caminhando de costas por um gramado em Princeton, com uma casa ao fundo" loading="lazy"><figcaption>${esc(VARIAVEIS_FOTO)} <span class="credito">Foto: Richard Arens.</span></figcaption></figure>` + VARIAVEIS_TXT.map((p) => `<p class="txt-proj">${esc(p)}</p>`).join("")
       + `<div class="textos guias">${VARIAVEIS_DICAS.map((g) => guia(g)).join("")}</div>`,
-      [["Concursos e seleções em aberto", "#concursos"], ["Notas Variáveis ocultas, v2.0 (PDF)", "materiais/variaveis-ocultas/variaveis-ocultas-v2.pdf"], ["Fonte da v2.0 em LaTeX", "https://github.com/willggv/willggv.github.io/tree/main/materiais/variaveis-ocultas/fonte-v2"], ["Versão 1.0, 2023 (PDF)", "materiais/variaveis-ocultas/variaveis-ocultas-2023.pdf"], ["Cartilha do Professor Substituto (PDF)", "materiais/variaveis-ocultas/cartilha-substitutos-damat.pdf"], ["Fonte da cartilha em LaTeX, para adaptar (.tex)", "materiais/variaveis-ocultas/cartilha-substitutos-damat.tex"]]),
+      [["Concursos e seleções em aberto", "#concursos"], ["Notas Variáveis ocultas, v2.0 (PDF)", "materiais/variaveis-ocultas/variaveis-ocultas-v2.pdf"], ["Fonte da v2.0 em LaTeX", "https://github.com/willggv/willggv.github.io/tree/main/materiais/variaveis-ocultas/fonte-v2"], ["Versão 1.0, 2023 (PDF)", "materiais/variaveis-ocultas/variaveis-ocultas-2023.pdf"], ["Cartilha do Professor Substituto (PDF)", "materiais/variaveis-ocultas/cartilha-substitutos-damat.pdf"], ["Fonte da cartilha em LaTeX, para adaptar (.tex)", "materiais/variaveis-ocultas/cartilha-substitutos-damat.tex"]], "p-variaveis"),
     itemProj("2024", "ACERMAT", "", "UTFPR · projeto de extensão · 2024 a 2025", `<p class="txt-proj">${esc(acermat.txt)}</p>`, []),
   ];
   $("#proj-trab").innerHTML = `<details class="grupo" id="t-projetos" open><summary><h2>Projetos <small>${projs.length}</small></h2></summary><ul class="lista">${projs.sort((x, y) => x[0].localeCompare(y[0], "pt")).map((x) => x[1]).join("")}</ul></details>`;
