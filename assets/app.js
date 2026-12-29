@@ -276,6 +276,7 @@
   const irProjetos = () => setTimeout(() => document.getElementById("t-projetos")?.scrollIntoView({ block: "start" }), 60);
 
   // Guias (Orientação e Aulas)
+  document.querySelectorAll("[data-letra]").forEach((d) => { d.innerHTML = `<h3>Lembrete: escreva com letra legível</h3><p>${esc(d.dataset.letra)}</p><div class="lks">${CALIGRAFIA.map(([r, u]) => lk(r, u)).join("")}</div>`; });
   $("#guias-orient").innerHTML = GUIAS_ORIENT.map(guia).join("");
   $("#guias-aulas").innerHTML = GUIAS_AULAS.map(guia).join("");
 

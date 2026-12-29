@@ -361,3 +361,8 @@ main,.rodape{zoom:var(--zoom,1)}
 .slides img{border:1px solid var(--linha);transition:opacity .2s}
 .slides a:hover img{opacity:.85}
 .orientando .leg{color:var(--mute);font-size:14px;margin:6px 0 0}
+
+/* lembrete da letra legível, em Aulas e Orientação */
+.letra{margin:20px 0 8px}
+.letra h3{margin:0 0 8px;font-size:20px}
+.letra p{margin:0 0 12px}
