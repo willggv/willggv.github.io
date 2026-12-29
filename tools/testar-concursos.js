@@ -26,6 +26,11 @@ assert.strictEqual(cl("EDITAL DE HOMOLOGAÇÃO", UF, "Resultado, professor, áre
 assert.strictEqual(cl("EDITAL Nº 1/2026", IF, "Professor EBTT, área Matemática, inscrições, processo seletivo"), "fora");
 assert.strictEqual(cl("EDITAL Nº 1/2026 - CONCURSO PÚBLICO", UF, "Professor do magistério superior, área História. Inscrições"), "fora");
 
+assert.strictEqual(cl("EDITAL Nº 1/2026", UF, "Processo seletivo, professor substituto. Área | Titulação | Linguagens de Programação | Especialização em Computação, Matemática ou afins | inscrições"), "selecao/formacao");
+assert.strictEqual(cl("EDITAL Nº 1/2026", UF, "Concurso público, professor do magistério superior, Engenharia Elétrica. Inscrições. Modelagem matemática de sistemas"), "fora");
+assert.strictEqual(cl("EDITAL Nº 1/2026", UF, "Processo seletivo. Docentes. Inscrições. Língua Portuguesa | 05 | 01 | 05 | Matemática | 05"), "fora");
+assert.strictEqual(cl("EDITAL Nº 1/2026", UF, "Professor substituto, inscrições. | 23 - Matemática/Ensino de Matemática (Proc. 1) | 1 | 40h"), "selecao/area");
+assert.strictEqual(cl("EDITAL Nº 1/2026", UF, "Torna público o resultado final do processo seletivo para professor, inscrições, Matemática"), "fora");
 assert.deepStrictEqual(c.instituicaoDe("Ministério da Educação/Universidade Federal do Rio Grande do Sul/Pró-Reitoria"), { inst: "Universidade Federal do Rio Grande do Sul", sigla: "UFRGS", uf: "RS" });
 assert.strictEqual(c.instituicaoDe("Ministério da Educação/Universidade Tecnológica Federal do Paraná").sigla, "UTFPR");
 assert.strictEqual(c.numeroDoEdital("EDITAL Nº 045/2026 - PROGEPE", P), "45/2026");

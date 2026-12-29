@@ -84,20 +84,27 @@ function prazoDe(texto, publicado) {
 
 // ---------- classificação ----------
 const NAO_ABRE = /resultado|homologa|convoca|extrato|contrato|aditivo|nomea|rescis|retifica|revoga|cancela|suspens|anula|licitac|pregao/;
-const MAT = /\bmatematica\b/;
+// "Modelagem matemática" e afins são tópicos de prova, não área nem formação.
+const MAT = /(?<!\b(?:modelagem|modelagens|linguagem|formulacao|notacao|logica|fisica|ferramenta|expressao) )\bmatematica\b/;
+const FORMACAO = "(?:graduac|graduad|licenciat|bacharel|mestr|doutor|especializa|formac|titulac|diploma)";
+// Matemática como área da vaga: "área: Matemática", "Departamento de Matemática", ou no início de uma célula de tabela.
+const AREA = new RegExp(String.raw`(?:\b(?:area|disciplina|materia|setor|departamento|instituto|faculdade|curso|unidade)s?\b(?:(?!${FORMACAO})[^.;|]){0,90}|\|\s*(?:(?:educacao|ensino de|\d+[.) -]*)\s*)?)${MAT.source}(?!\s*(?:ou|,)\s)`);
 
 function classificar(item, texto) {
   const titulo = norm(item.titulo);
   const t = norm(texto).replace(/\s+/g, " ");
   const abertura = t.slice(0, 700);
   if (!MAT.test(t)) return { fora: "sem matemática" };
-  if (NAO_ABRE.test(titulo) || /torna(?:r)? publico (?:o|a) (?:resultado|homologacao|retificacao)|homologa(?:r)? o resultado/.test(abertura)) return { fora: "não é abertura" };
+  if (NAO_ABRE.test(titulo) || /torna(?:r)? publico (?:o|a) (?:resultado|homologacao|retificacao)|homologa(?:r)? o resultado|resultado (?:final|definitivo|preliminar|provisorio) d/.test(abertura)) return { fora: "não é abertura" };
   if (!/inscric(?:ao|oes)/.test(t)) return { fora: "sem inscrições" };
   if (!/\bprofessor|\bdocente|magisterio/.test(t)) return { fora: "não é para docente" };
   // Institutos federais contratam quase sempre para o EBTT; só ficam os editais que falam em magistério superior.
-  const superior = /magisterio superior|professor visitante/.test(t);
+  const superior = /magisterio superior/.test(t);
   if (!/universidade|ensino superior/.test(norm(item.orgao)) && !superior) return { fora: "não é magistério superior" };
   if (/tecnico[- ]administrativ/.test(abertura) && !superior) return { fora: "técnico-administrativo" };
+
+  if (/vestibular|\bsisu\b|processo seletivo (?:para|de) (?:ingresso|estudantes|discentes)|lingua portuguesa \|.{0,60}\| matematica \|/.test(t) && !superior) return { fora: "seleção de estudantes" };
+  if (/colegio de aplicacao/.test(norm(trechoDe(texto)))) return { fora: "colégio de aplicação" };
 
   const temporario = /processo seletivo|selecao simplificada|substitut|temporari|visitante/;
   const tipo = temporario.test(titulo) ? "selecao"
@@ -106,8 +113,7 @@ function classificar(item, texto) {
     : /concurso publico/.test(t) ? "concurso" : "selecao";
 
   // "area": Matemática é a área da vaga. "formacao": aparece só entre as formações aceitas.
-  const area = /(?:area|disciplina|materia|setor|departamento|instituto|faculdade|curso|unidade)s?\b[^.;|\n]{0,90}\bmatematica\b/.test(t)
-    || /\|\s*(?:educacao |ensino de |\d+[.) -]*)?matematica\b/.test(t);
+  const area = AREA.test(t);
   return { tipo, aderencia: area ? "area" : "formacao" };
 }
 
@@ -116,7 +122,8 @@ function trechoDe(texto) {
   const plano = texto.replace(/\s*\n\s*/g, " ").replace(/(\s*\|\s*)+/g, " | ");
   // Sem acentos, letra a letra, para que as posições continuem valendo no texto original.
   const chave = [...plano].map((c) => { const n = norm(c); return n.length === c.length ? n : c; }).join("");
-  const i = chave.search(MAT);
+  const naArea = AREA.exec(chave);
+  const i = naArea ? naArea.index + naArea[0].lastIndexOf("matematica") : chave.search(MAT);
   if (i < 0) return "";
   let a = Math.max(0, i - 150), b = Math.min(plano.length, i + 210);
   if (a) a = plano.indexOf(" ", a) + 1;
@@ -190,13 +197,13 @@ async function baixarEdicao(cookie, dia, nome) {
 // Junta as matérias novas aos itens que já estavam na lista.
 function processar(materias, anteriores, hoje) {
   const itens = new Map(anteriores.map((i) => [i.id, i]));
-  const conta = {}, prorrogacoes = [];
+  const conta = {}, fora = [], prorrogacoes = [];
   for (const m of materias) {
     const inst = instituicaoDe(m.orgao);
     const abertura = m.titulo + ". " + m.texto.slice(0, 1500);
     if (/prorroga/.test(norm(abertura))) prorrogacoes.push({ id: m.id, inst: inst.inst, url: m.url, publicado: m.publicado, nums: numerosDe(abertura), prazo: prazoDe(m.texto, m.publicado) });
     const c = classificar(m, m.texto);
-    if (c.fora) { conta[c.fora] = (conta[c.fora] || 0) + 1; continue; }
+    if (c.fora) { conta[c.fora] = (conta[c.fora] || 0) + 1; if (c.fora !== "sem matemática") fora.push(`[${c.fora}] ${inst.sigla || inst.inst} · ${m.titulo.slice(0, 90)}: ${m.texto.replace(/\s+/g, " ").slice(0, 260)}`); continue; }
     itens.set(m.id, { id: m.id, ...c, ...inst, titulo: m.titulo, numero: numeroDoEdital(m.titulo, m.publicado), publicado: m.publicado, prazo: prazoDe(m.texto, m.publicado), trecho: trechoDe(m.texto), url: m.url });
   }
   // Prorrogação: vale para o edital de mesmo número na mesma instituição.
@@ -206,7 +213,7 @@ function processar(materias, anteriores, hoje) {
   const lista = [...itens.values()]
     .filter((i) => (i.prazo ? i.prazo >= somaDias(hoje, -15) : i.publicado >= somaDias(hoje, -DIAS_SEM_PRAZO))) // 15 dias de folga: pode sair prorrogação
     .sort((a, b) => (a.prazo || "9999").localeCompare(b.prazo || "9999") || b.publicado.localeCompare(a.publicado) || a.id.localeCompare(b.id));
-  return { lista, conta };
+  return { lista, conta, fora };
 }
 
 async function main() {
@@ -243,11 +250,11 @@ async function main() {
   if (!edicoes) throw new Error(`nenhuma edição lida entre ${de} e ${hoje}`);
   if (falhas.length > edicoes) throw new Error(`${falhas.length} arquivos falharam e só ${edicoes} foram lidos; nada foi gravado`);
 
-  const { lista, conta } = processar(materias, antes.itens, hoje);
+  const { lista, conta, fora } = processar(materias, antes.itens, hoje);
   const abertos = lista.filter((i) => !i.prazo || i.prazo >= hoje);
   console.log(`${materias.length} matérias lidas. Descartadas:`, conta);
   console.log(`${abertos.length} editais em aberto`);
-  if (simular) { for (const i of abertos) console.log(`- [${i.tipo}/${i.aderencia}] ${i.sigla || i.inst} · ${i.titulo.slice(0, 90)} · prazo ${i.prazo || "?"}\n    ${i.trecho}\n    ${i.url}`); return; }
+  if (simular) { for (const i of abertos) console.log(`- [${i.tipo}/${i.aderencia}] ${i.sigla || i.inst} · ${i.titulo.slice(0, 90)} · prazo ${i.prazo || "?"}\n    ${i.trecho}\n    ${i.url}`); console.log("\nDescartadas que citam matemática:"); for (const f of fora) console.log("- " + f); return; }
   fs.writeFileSync(arquivo, JSON.stringify({ atualizado: hoje, pendentes: [...new Set(falhas)], itens: lista }, null, 1) + "\n");
 }
 
