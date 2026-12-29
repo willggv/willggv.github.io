@@ -1,0 +1,72 @@
+% Modelo simples de plano de aula. Preencha os campos entre colchetes.
+% Antes de usar, confira no edital se a instituição tem um modelo próprio.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\campo}[1]{\medskip\textbf{#1}\par}
+\begin{document}
+\begin{center}
+  [NOME DA INSTITUIÇÃO]\\[4pt]
+  {\large\textbf{PLANO DE AULA}}
+\end{center}
+
+\textbf{Candidato(a):} [nome]\\
+\textbf{Edital e área:} [número do edital, área]\\
+\textbf{Data:} [data] \qquad \textbf{Duração:} [minutos]
+
+\campo{Ponto sorteado}
+[copie como está no edital]
+
+\campo{Tema da aula}
+[o seu recorte do ponto]
+
+\campo{Público}
+[curso e disciplina]
+
+\campo{Pré-requisitos}
+\begin{itemize}
+  \item {[}só o que a aula usa]
+\end{itemize}
+
+\campo{Objetivo geral}
+No fim da aula, o aluno deve ser capaz de [verbo] [o quê].
+
+\campo{Objetivos específicos}
+\begin{itemize}
+  \item {[}verbo] [o quê]
+  \item {[}verbo] [o quê]
+  \item {[}verbo] [o quê]
+\end{itemize}
+
+\campo{Conteúdo}
+[tópicos, na ordem em que aparecem]
+
+\campo{Metodologia}
+[expositiva dialogada, resolução de problemas, trabalho em grupos]
+
+\campo{Desenvolvimento}
+\begin{tabular}{|p{2.2cm}|p{12.6cm}|}
+\hline
+\textbf{Tempo} & \textbf{O que acontece}\\ \hline
+[\ \ ] min & Abertura: [retomada dos pré-requisitos e problema]\\ \hline
+[\ \ ] min & Desenvolvimento: [definição, exemplo, resultado]\\ \hline
+[\ \ ] min & Participação da turma: [pergunta ou exercício]\\ \hline
+[\ \ ] min & Fechamento: [resumo e próximo assunto]\\ \hline
+\end{tabular}
+
+\campo{Recursos}
+[quadro, projetor, material impresso]
+
+\campo{Avaliação}
+[como verificar cada objetivo: pergunta na aula, exercício, lista]
+
+\campo{Referências}
+\begin{itemize}
+  \item {[}SOBRENOME, Nome. \emph{Título}. Edição. Cidade: Editora, ano.]
+\end{itemize}
+\end{document}

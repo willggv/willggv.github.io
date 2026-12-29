@@ -138,6 +138,7 @@ const VARIAVEIS_DICAS = [
 <p>Para dominar um ponto, vale a piada do irreverente professor Eliezer: pergunte como o mineiro, <em>oncotô, doncovim, proncovô</em>. Brincadeira à parte, as três perguntas funcionam. <strong>Onde estou</strong> é o ponto central, quase sempre um teorema: saiba o enunciado, por que cada hipótese está ali, o que falha sem ela e o que sobra se for enfraquecida, e conheça a anatomia da demonstração, com os passos espinhosos e o lugar onde cada hipótese entra. <strong>De onde vim</strong> são as motivações, a história e os casos em que é fácil ver que o resultado vale. <strong>Para onde vou</strong> são as consequências e as aplicações em outras áreas da matemática e fora dela. Isso serve para a prova escrita, para a didática e para a vida de professor.</p>
 <p>Na prova didática, solte-se das anotações. Foi um dos meus erros: fiquei preso a elas. A aula deve sair de cabeça, mesmo que isso custe muitos ensaios. Mesmo num tema básico, mostre que sabe mais do que está expondo: traga exemplos além dos essenciais e aponte a ligação com um tópico mais avançado, sem precisar entrar em detalhes. Faça isso com prudência, cuidando do tempo, sem fugir do tema e sem complicar demais. E conheça a instituição: essa expectativa é de universidades grandes, enquanto num instituto federal ou na UTFPR é provável que a banca queira ver sobretudo a sua didática.</p>
 <p>No memorial, explique o seu problema de pesquisa com profundidade, além do anedótico, mas com clareza para uma banca que não é da sua área. No meu caso, a apresentação ficou mais perto da propaganda do que da parte técnica. Mostre também independência do orientador e da tese: quais ideias são suas, que problemas você quer resolver e por quê, dentro de um projeto maior e com colaboradores além do ex-orientador. Dose o tempo dado às outras atividades, e publique os artigos do doutorado o quanto antes: não ter publicado os meus pesou contra mim.</p>
+<p>Há um roteiro para cada documento em <a href="#trabalhos" data-ir="vo-memorial" data-abre="1">Como preparar o memorial e o projeto de pesquisa</a> e em <a href="#trabalhos" data-ir="vo-plano-aula" data-abre="1">Como fazer um plano de aula</a>.</p>
 
 <h4>Um exemplo de preparação: o Teorema Espectral com multiplicadores de Lagrange</h4>
 <p>Esta dica é do professor Marcelo: usar os multiplicadores de Lagrange para demonstrar o Teorema Espectral. A demonstração pode ser encontrada no <em>Curso de Análise</em>, vol. 2, de Elon Lages Lima (IMPA, Projeto Euclides).</p>
@@ -150,12 +151,189 @@ const VARIAVEIS_DICAS = [
 <p>Ela ilustra bem os conselhos acima: é curta, foge do livro-padrão, liga álgebra, cálculo e topologia, e deixa claro onde cada fato entra.</p>
 
 <h4>Onde achar bons resumos</h4>
+<p>Já sabe o ponto? Use o <a href="#concursos" data-ir="pontos">buscador de referências por ponto</a>. Estas são as fontes de que mais gosto:</p>
 <ul>
 <li><a href="https://kconrad.math.uconn.edu/blurbs">Keith Conrad, <em>Expository papers</em></a>: dezenas de textos curtos, cada um sobre um tema, com muitos exemplos. É o modelo do que um ponto de concurso pode ser.</li>
 <li><a href="https://plclark.github.io/PeteLClark/Expositions/">Pete L. Clark, <em>Expositions</em></a>: notas e textos expositivos.</li>
 <li><a href="https://www.imaginary.org/snapshots"><em>Snapshots of modern mathematics</em>, Oberwolfach</a>: textos curtos de pesquisadores para não especialistas, bons para achar motivação e conexões.</li>
 <li>As notas dos meus <a href="#trabalhos" data-filtro="minicurso">minicursos</a>, em Trabalhos.</li>
 </ul>` },
+  { id: "vo-memorial", titulo: "Como preparar o memorial e o projeto de pesquisa", html: `
+<p>Estas dicas saíram da estrutura dos memoriais, projetos e planos que escrevi para os meus concursos mais recentes. Tirei o que era só meu e deixei o esqueleto, para você preencher com a sua história e a sua pesquisa. É um ponto de partida, não um modelo oficial.</p>
+<blockquote>
+<p><strong>Antes de escrever: edital e barema.</strong> Cada instituição tem o seu modelo, os seus pesos e até os seus nomes para esses documentos. O barema, que é a tabela de pontos da banca, diz o que vai ser avaliado e quanto vale. Leia-o antes da primeira linha, volte a ele durante a escrita e confira tudo de novo antes de entregar. Se algo daqui for diferente do edital, vale o edital.</p>
+</blockquote>
+<p>A diferença é grande. Já me pediram produção intelectual com projeto de pesquisa, memorial descritivo com projeto de atividades acadêmicas e memorial com plano de trabalho para a instituição. As regras gerais também mudam:</p>
+<ul>
+<li>Na UFPA, pela <a href="https://sege.ufpa.br/boletim_interno/downloads/resolucoes/consepe/2022/5563%20Regulamenta%20a%20Realiza%C3%A7%C3%A3o%20de%20Concurso%20P%C3%BAblico%20para%20Docentes%20e%20revoga%20a%20Resolu%C3%A7%C3%A3o%205514-2022.pdf">resolução de 2022</a>, a prova de memorial elimina quem fica abaixo de 7, e o texto precisa trazer um plano de atuação para três anos.</li>
+<li>Na UEL, pela <a href="https://sites.uel.br/prorh/wp-content/uploads/2024/07/Resolucao-CEPE-n.-82-2023-regulamenta-Concurso-Publico-Docente.pdf">resolução de 2023</a>, a defesa de memorial ou de projeto, quando existe, só classifica, e o departamento entrega um roteiro e os critérios.</li>
+</ul>
+<p class="nota">São só dois exemplos, e essas normas podem mudar. Confira sempre a que vale para o seu edital.</p>
+
+<h4>O que procurar no edital</h4>
+<ul class="checar">
+<li>Quais documentos são pedidos, com que nome, tamanho e formato.</li>
+<li>Quando e como entregar: na inscrição, depois da prova escrita, em papel ou em arquivo.</li>
+<li>O peso de cada prova, e se ela elimina ou só classifica.</li>
+<li>Os itens do barema e os pontos de cada um.</li>
+<li>Como é a defesa: tempo de fala, tempo de perguntas e recursos permitidos.</li>
+<li>Quais comprovantes valem e em que ordem devem estar.</li>
+<li>Se saiu alguma retificação do edital.</li>
+</ul>
+
+<h4>Transforme o barema em sumário</h4>
+<p>Antes de escrever, faça uma tabela como esta. Item que vale ponto precisa ser fácil de achar no texto, de preferência com um título próprio. Item que não vale ponto pode ficar em uma linha.</p>
+<div class="tab-wrap"><table class="tab-texto">
+<thead><tr><th>Item do barema</th><th>Pontos</th><th>Onde está no meu texto</th><th>Comprovante</th></tr></thead>
+<tbody>
+<tr><td>Experiência no ensino superior</td><td>30</td><td>Memorial, seção 3</td><td>Anexo 1</td></tr>
+<tr><td>Produção científica</td><td>40</td><td>Memorial, seção 4</td><td>Anexo 2</td></tr>
+<tr><td>Projeto adequado à área da vaga</td><td>30</td><td>Projeto, seções 1 e 4</td><td>não precisa</td></tr>
+</tbody></table></div>
+<p class="nota">Os itens e os pontos desta tabela são inventados, só para mostrar a ideia.</p>
+
+<h4>O memorial</h4>
+<p>O memorial não é o Lattes em frases compridas. O Lattes diz o que você fez; o memorial conta por que fez, o que aprendeu e como uma etapa levou à outra. Uma estrutura que funciona para mim:</p>
+<ol>
+<li><strong>Introdução.</strong> Para que serve o texto, como está organizado e, em uma frase, o fio que liga a sua trajetória.</li>
+<li><strong>Identificação.</strong> Só os dados que o edital pede, com títulos, bolsas e estágios de pesquisa.</li>
+<li><strong>Formação.</strong> Graduação, mestrado e doutorado. Para cada etapa, responda: o que fiz, o que aprendi, o que mudou em mim e como cheguei à etapa seguinte.</li>
+<li><strong>Docência.</strong> Primeiro, como você ensina, em poucos princípios. Depois, onde ensinou e o que cada lugar trouxe. A lista completa de disciplinas pode virar uma tabela ou um anexo.</li>
+<li><strong>Pesquisa.</strong> O problema central em um parágrafo sem fórmulas, as suas contribuições em três ou quatro blocos, o que está em andamento e com quem.</li>
+<li><strong>Extensão, gestão e outras atividades.</strong> Projetos, bancas, eventos, minicursos, materiais didáticos e representação em colegiados.</li>
+<li><strong>Considerações finais.</strong> O que você leva para aquele departamento, fazendo a ponte com o projeto ou com o plano de trabalho.</li>
+<li><strong>Quadro síntese.</strong> Uma página com ensino, pesquisa, extensão e gestão. Ajuda a banca a achar o que precisa pontuar.</li>
+<li><strong>Anexos.</strong> Os comprovantes, numerados na mesma ordem do barema.</li>
+</ol>
+<p>Para sair da lista e chegar ao texto, complete este parágrafo para cada atividade importante:</p>
+<blockquote><p>“Entre [ano] e [ano], fiz [atividade] em [lugar]. O desafio era [problema]. Com isso aprendi [o que ficou], e foi o que me levou a [próxima etapa].”</p></blockquote>
+<p>Mudou de área, trabalhou fora da universidade ou passou um tempo sem bolsa? Conte com naturalidade e diga o que essa experiência lhe deu. Uma mudança explicada mostra maturidade; um buraco sem explicação vira pergunta da banca.</p>
+
+<h4>O projeto de pesquisa</h4>
+<ol>
+<li><strong>Tema e problema.</strong> Um parágrafo que um matemático de outra área entenda: qual é a pergunta, onde está a dificuldade e por que ela importa.</li>
+<li><strong>Contexto.</strong> O que já se sabe, quem fez e o que falta. Defina só o que o projeto usa e dê um exemplo.</li>
+<li><strong>O que você já fez.</strong> Seus resultados, artigos e preprints, com a situação de cada um.</li>
+<li><strong>Os problemas.</strong> Poucos e separados por prazo, como no quadro abaixo.</li>
+<li><strong>Como vai trabalhar.</strong> Seminários, colaborações, visitas, leitura, cronograma e, se houver pedido de recursos, o orçamento.</li>
+<li><strong>Resultados esperados.</strong> Artigos, apresentações e formação de alunos, em quantidade que caiba no prazo.</li>
+<li><strong>Onde entram os alunos.</strong> Temas para iniciação científica, TCC e mestrado que saiam do projeto.</li>
+<li><strong>Por que ali.</strong> Os grupos, a pós-graduação e as pessoas com quem o projeto conversa.</li>
+<li><strong>Referências.</strong> As que você usou, com os trabalhos recentes da área.</li>
+</ol>
+<div class="tab-wrap"><table class="tab-texto">
+<thead><tr><th>Prazo</th><th>Que problema colocar</th><th>O que escrever sobre ele</th></tr></thead>
+<tbody>
+<tr><td>Curto</td><td>Uma continuação natural do que você já fez, com caminho conhecido.</td><td>A pergunta, o que já está pronto e o que falta.</td></tr>
+<tr><td>Médio</td><td>Uma extensão que pede uma ferramenta nova ou um colaborador.</td><td>Por que deve funcionar, com quem e qual caso particular vem primeiro.</td></tr>
+<tr><td>Longo</td><td>A pergunta ambiciosa, que dá direção ao resto.</td><td>Por que importa e o que se aprende mesmo que não se resolva por inteiro.</td></tr>
+</tbody></table></div>
+<p>Pelo menos um dos problemas deve ser claramente seu, e não só uma continuação da tese. É um dos conselhos que recebi e que está em <a href="#trabalhos" data-ir="vo-estudar" data-abre="1">Como estudar para concursos</a>.</p>
+
+<h4>O orçamento também é avaliado</h4>
+<p>Esta dica é da professora <strong>Thaísa Raupp Tamusiunas</strong> (UFRGS): num projeto de pesquisa se avalia não só a matemática, mas também a organização dos recursos financeiros. Se o projeto pede recursos, é importante ter uma previsão realista, com referências para os valores. Não sei dizer em que generalidade isso se aplica, já que nem todo concurso pede orçamento, mas é bom ter em mente.</p>
+<p>Uma tabela simples resolve: o item, a quantidade, o valor, de onde veio o valor (a tabela da agência de fomento, um orçamento, um preço com a data da consulta) e para qual parte do projeto ele serve.</p>
+
+<h4>Se pedirem um plano de trabalho ou de atividades</h4>
+<p>Aí a pesquisa é só uma parte. O esqueleto costuma ser o tripé da universidade mais a gestão:</p>
+<ul>
+<li><strong>Ensino:</strong> como você trabalha, quais disciplinas de lá pode assumir, orientações e um ou dois projetos, como nivelamento ou grupo de estudos.</li>
+<li><strong>Pesquisa:</strong> um resumo do projeto, com os três prazos.</li>
+<li><strong>Extensão:</strong> o que você faria, para que público e com quais alunos.</li>
+<li><strong>Gestão:</strong> comissões, colegiados, coordenação, organização de eventos.</li>
+</ul>
+<p>Use os nomes de lá: os cursos, as disciplinas, os programas e os projetos que já existem. Isso mostra que você conhece o lugar. E prefira poucas propostas, cada uma com público, frequência e primeiro passo, a uma lista longa que ninguém conseguiria cumprir.</p>
+
+<h4>Um documento-base, várias versões</h4>
+<p>Não comece do zero a cada edital. Mantenha um documento-base com tudo e, para cada concurso, faça uma cópia, corte e reordene conforme o barema. Guarde os comprovantes numa pasta organizada desde já. Antes de entregar, confira:</p>
+<ul class="checar">
+<li>O nome da instituição, do departamento e do edital está certo em todas as páginas. O da cópia anterior sempre sobra em algum lugar.</li>
+<li>A situação de cada artigo (em redação, submetido, aceito, publicado) é a mesma no memorial, no projeto, nos slides e no Lattes.</li>
+<li>Datas, vínculos e nomes dos colaboradores estão atualizados.</li>
+<li>Cada item do barema tem um lugar no texto e, se for o caso, um comprovante.</li>
+<li>Uma pessoa de outra área leu o primeiro parágrafo do projeto e entendeu a pergunta.</li>
+<li>Não há dados pessoais além dos que o edital pede.</li>
+</ul>
+
+<h4>A defesa</h4>
+<p>Os slides seguem a mesma ordem: trajetória, pesquisa e plano para a instituição. Divida o tempo pelo peso do barema, não pelo que você mais gosta de contar. Deixe a parte técnica para um ou dois slides bem explicados e prepare respostas curtas para três perguntas: o que é seu na pesquisa, por que aquela instituição e o que você faria no primeiro ano. Ensaie com relógio.</p>
+
+<h4>Por onde começar</h4>
+<ol>
+<li>Leia o edital e copie o barema para uma tabela.</li>
+<li>Escreva o problema de pesquisa em um parágrafo sem fórmulas.</li>
+<li>Faça uma linha do tempo com as suas atividades e marque as cinco que mais mudaram o seu caminho.</li>
+<li>Complete o parágrafo-modelo para essas cinco. Você já tem metade do memorial.</li>
+<li>Só depois junte o resto e os comprovantes.</li>
+</ol>` },
+  { id: "vo-plano-aula", titulo: "Como fazer um plano de aula, com um modelo", html: `
+<p>O plano de aula é um texto curto, de uma ou duas páginas, que responde a três perguntas: o que o aluno vai saber fazer no fim, como a aula chega lá e como você vai saber se deu certo.</p>
+<blockquote>
+<p><strong>Confira primeiro o edital.</strong> Veja se o plano é exigido, se há um modelo próprio, quando e em quantas cópias entregar, a duração da aula e quanto o plano vale no barema. Se a instituição tiver um modelo, use o dela.</p>
+</blockquote>
+<p>O barema mostra onde caprichar. Na <a href="https://sites.uel.br/prorh/wp-content/uploads/2024/07/Resolucao-CEPE-n.-82-2023-regulamenta-Concurso-Publico-Docente.pdf">resolução da UEL de 2023</a>, por exemplo, o plano vale até 100 pontos: 40 para o conteúdo, 20 para os procedimentos didáticos e 10 para cada um dos outros itens, que são adequação ao tema, objetivos, avaliação e referências. Em outro lugar a conta será outra.</p>
+
+<h4>Como fazer, em seis passos</h4>
+<ol>
+<li><strong>Recorte o tema.</strong> O ponto sorteado é grande; a aula é pequena. De “transformações lineares”, por exemplo, tire uma pergunta que caiba no tempo.</li>
+<li><strong>Escreva o objetivo geral em uma frase.</strong> Comece por um verbo que dê para verificar: determinar, calcular, demonstrar, interpretar, comparar. “Compreender”, sozinho, é difícil de avaliar.</li>
+<li><strong>Quebre em três ou quatro objetivos específicos.</strong> Cada um corresponde a um pedaço da aula.</li>
+<li><strong>Liste os pré-requisitos.</strong> Só o que a aula usa de fato.</li>
+<li><strong>Divida a aula em momentos, com minutos.</strong> Abertura, problema, desenvolvimento, participação da turma e fechamento. A soma tem de dar o tempo do edital, com uma folga.</li>
+<li><strong>Feche com avaliação, recursos e referências.</strong> Diga como vai verificar cada objetivo e cite só os livros que usou.</li>
+</ol>
+
+<h4>Modelo para preencher</h4>
+<div class="tab-wrap"><table class="tab-texto">
+<tbody>
+<tr><th>Identificação</th><td>Instituição, edital e área. Seu nome. Data e duração.</td></tr>
+<tr><th>Ponto sorteado</th><td>Copie como está no edital.</td></tr>
+<tr><th>Tema da aula</th><td>O seu recorte do ponto.</td></tr>
+<tr><th>Público</th><td>Curso e disciplina em que a aula caberia.</td></tr>
+<tr><th>Pré-requisitos</th><td>De dois a quatro itens.</td></tr>
+<tr><th>Objetivo geral</th><td>No fim da aula, o aluno deve ser capaz de [verbo] [o quê].</td></tr>
+<tr><th>Objetivos específicos</th><td>Três ou quatro, cada um com um verbo.</td></tr>
+<tr><th>Conteúdo</th><td>Os tópicos, na ordem em que aparecem.</td></tr>
+<tr><th>Metodologia</th><td>Uma frase: expositiva dialogada, resolução de problemas, trabalho em grupos.</td></tr>
+<tr><th>Desenvolvimento</th><td>Os momentos da aula, com os minutos de cada um.</td></tr>
+<tr><th>Recursos</th><td>Quadro, projetor, material impresso.</td></tr>
+<tr><th>Avaliação</th><td>Pergunta durante a aula, exercício no fim, lista para casa.</td></tr>
+<tr><th>Referências</th><td>De três a cinco, as que você usou.</td></tr>
+</tbody></table></div>
+<div class="lks"><a href="materiais/concursos/modelo-plano-de-aula.docx">Baixar o modelo em Word (.docx)</a> <a href="materiais/concursos/modelo-plano-de-aula.tex">Baixar o modelo em LaTeX (.tex)</a></div>
+
+<h4>Um exemplo preenchido</h4>
+<div class="tab-wrap"><table class="tab-texto">
+<tbody>
+<tr><th>Ponto</th><td>Espaços vetoriais e transformações lineares.</td></tr>
+<tr><th>Tema</th><td>Encontrar uma transformação linear a partir de uma informação geométrica: a projeção ortogonal sobre o plano x + y + z = 0.</td></tr>
+<tr><th>Público</th><td>Álgebra Linear, na graduação.</td></tr>
+<tr><th>Pré-requisitos</th><td>Base e dimensão; núcleo e imagem; uma transformação linear fica determinada pelos valores numa base.</td></tr>
+<tr><th>Objetivo geral</th><td>Determinar a expressão de uma transformação linear escolhendo uma base adequada ao problema.</td></tr>
+<tr><th>Objetivos específicos</th><td>Interpretar a projeção geometricamente; identificar núcleo e imagem pelo desenho; montar uma base com dois vetores do plano e o vetor normal; obter a expressão na base canônica.</td></tr>
+<tr><th>Metodologia</th><td>Expositiva dialogada, com perguntas à turma em cada etapa.</td></tr>
+<tr><th>Desenvolvimento (40 min)</th><td>
+<p><strong>5 min.</strong> Retomar os pré-requisitos e apresentar o problema.</p>
+<p><strong>8 min.</strong> Desenho do plano. O que acontece com um vetor do plano? E com um perpendicular a ele?</p>
+<p><strong>7 min.</strong> A base: u = (1, −1, 0) e v = (1, 0, −1), no plano, e w = (1, 1, 1), normal. Então T(u) = u, T(v) = v e T(w) = 0.</p>
+<p><strong>13 min.</strong> Escrever (x, y, z) nessa base e aplicar T: T(x, y, z) = ⅓(2x − y − z, −x + 2y − z, −x − y + 2z).</p>
+<p><strong>4 min.</strong> Conferir: a imagem é o plano, o núcleo é a reta gerada por w, e as dimensões somam 3.</p>
+<p><strong>3 min.</strong> Fechamento: a base certa simplificou a conta. Na próxima aula, isso vira diagonalização.</p></td></tr>
+<tr><th>Avaliação</th><td>Na aula, pedir T de um vetor novo. Para casa, uma lista com a projeção sobre outro plano e a pergunta: por que não funciona com x + y + z = 1?</td></tr>
+</tbody></table></div>
+
+<h4>O mesmo tema, de outro jeito</h4>
+<p>Para trocar a metodologia, quase nada muda no plano: tema, objetivos e pré-requisitos continuam iguais. Mudam a metodologia e o desenvolvimento. Numa versão em grupos, o mesmo problema vira um guia com perguntas curtas, os alunos trabalham em grupos de três ou quatro, você circula fazendo perguntas, e cada grupo registra uma etapa no quadro. Vale ter as duas versões prontas e escolher conforme o lugar. Só diga no plano que a aula é ativa se ela for mesmo.</p>
+
+<h4>Antes de entregar</h4>
+<ul class="checar">
+<li>Cada objetivo aparece em algum momento da aula e em alguma avaliação.</li>
+<li>Os minutos somam o tempo do edital, e a aula já foi ensaiada com relógio.</li>
+<li>O plano e a aula são os mesmos: o que está escrito será feito.</li>
+<li>Se houver lista de exercícios, levo também a solução.</li>
+<li>Ponto, data, área e número do edital conferem.</li>
+</ul>
+<p>Para escolher o que pôr em cada momento, veja as sugestões de aula por tema no <a href="#concursos" data-ir="pontos">buscador</a>.</p>` },
   { id: "vo-bancas", titulo: "Como ler um trabalho e participar de uma banca", html: `
 <p>Estas dicas servem para bancas de TCC, mestrado e iniciação científica e para pareceres de relatório. Elas juntam duas fontes: os conselhos que recebi do professor <strong>Marcelo Muniz Alves</strong> (UFPR) quando fui convidado para uma banca de mestrado, recém-doutor, resumidos por mim e dados para aquele cenário; e o roteiro que uso para revisar os relatórios dos meus orientandos.</p>
 <p>O Marcelo lembra que os critérios aparecem naturalmente se você pensar em como estuda um artigo e em como gostaria que ele estivesse escrito. É subjetivo, e é por isso que existe uma banca: se todos esperassem a mesma coisa, bastava chamar uma pessoa.</p>
@@ -172,7 +350,7 @@ const VARIAVEIS_DICAS = [
 <p><strong>1. Primeira passada: o todo</strong></p>
 <ul class="checar">
 <li>Li o resumo e a introdução antes do resto. O resumo chama à leitura? A introdução dá o contexto, explica a estrutura e diz qual é o resultado principal? <em>(Marcelo)</em></li>
-<li>Entendi o que o texto supõe que o leitor já saiba, e ele deixa isso claro. Ninguém define anel numa dissertação de álgebra, mas é preciso saber onde fica o ponto de partida. <em>(Marcelo)</em></li>
+<li>Entendi o que o texto supõe que o leitor já saiba, e ele deixa isso claro. <em>(Marcelo)</em> Numa dissertação de álgebra, por exemplo, há quem recorde até a definição de anel e há quem já a suponha conhecida. As duas escolhas são boas, desde que o ponto de partida fique claro.</li>
 <li>Anotei o que está bom, com a página. Isso também vai para a devolutiva.</li>
 <li>Escolhi qual numeração de página vou citar: a impressa ou a do PDF.</li>
 </ul>

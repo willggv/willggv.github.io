@@ -381,6 +381,108 @@
   q.addEventListener("input", buscar);
   q.addEventListener("keydown", (e) => { if (e.key === "Escape") { q.value = ""; qLimpar.hidden = true; buscar(); } });
 
+  // Buscador de referências por ponto de concurso (dados em pontos.js)
+  {
+    const PARAR = new Set("a o as os e de da do das dos em na no nas nos para por com um uma ou sobre teorema teoremas teoria".split(" "));
+    const chave = (s) => norm(s).replace(/[^a-z0-9]+/g, " ").trim();
+    const fichas = (s) => chave(s).split(" ").filter((w) => w && !PARAR.has(w));
+    const raiz = (w) => (w.length > 4 ? w.replace(/(oes|ao)$/, "a").replace(/(ais|al)$/, "a").replace(/(is|es|s)$/, "") : w);
+    const frase1 = (s) => chave(s).split(" ").map(raiz).join(" ");
+    const P = PONTOS.map((p) => ({ p, frases: [p.t, ...p.k].map(frase1), pal: [...new Set([p.t, ...p.k, p.en].flatMap(fichas).map(raiz))] }));
+    const livros = new Map(GUIAS_ESTUDO.flatMap((g) => g.ets.flatMap((e) => e[1])).reverse().map((x) => [x.t, x])); // título repetido: vale o primeiro da trilha
+    const tem = (pal, w) => pal.some((v) => v === w || (w.length > 3 && v.startsWith(w)));
+    // Um trecho do que foi escrito. na: todas as palavras são de temas da lista; ps: os temas, do mais próximo ao mais distante
+    const trecho = (texto) => {
+      const c = ` ${frase1(texto)} `, f = fichas(texto).map(raiz);
+      if (!f.length) return { na: false, ps: [] };
+      const r = P.map((x) => {
+        const frase = Math.max(0, ...x.frases.filter((s) => c.includes(` ${s} `)).map((s) => s.length));
+        const n = f.filter((w) => tem(x.pal, w)).length / f.length;
+        const tit = f.filter((w) => fichas(x.p.t).map(raiz).some((v) => v.startsWith(w))).length / f.length;
+        return { x, forte: frase > 0 || f.every((w) => x.pal.includes(w)), s: (frase ? 10 + frase : 0) + (n >= 0.6 ? 5 * n + 3 * tit : 0) };
+      }).filter((y) => y.s > 0).sort((y, z) => z.s - y.s).slice(0, 5);
+      const fortes = r.filter((y) => y.forte);
+      const na = fortes.length > 0 && f.every((w) => fortes.some((y) => y.x.pal.includes(w)));
+      return { na, ps: (na ? fortes : r.slice(0, 3)).map((y) => y.x.p) };
+    };
+    // O ponto do edital pode juntar vários temas, separados por vírgula: nesse caso, olha um por um. falta: os trechos fora da lista
+    const acha = (texto) => {
+      const t = trecho(texto), partes = texto.split(/[,;:.\n]+/).filter((x) => fichas(x).length);
+      if (t.na || partes.length < 2) return { ...t, falta: t.na ? [] : [texto] };
+      const r = partes.map((x) => [x.trim(), trecho(x)]), falta = r.filter(([, y]) => !y.na).map(([x]) => x);
+      const ps = [...new Set([...r.filter(([, y]) => y.na).flatMap(([, y]) => y.ps.slice(0, 2)), ...(falta.length ? t.ps : [])])];
+      return { na: !falta.length, ps, falta };
+    };
+    const u = encodeURIComponent;
+    const prontas = (pt, en, mais) => `<div class="lks">${[
+      mais && ["Wikipédia: visão geral e nome em inglês", `https://pt.wikipedia.org/w/index.php?search=${u(pt)}`],
+      ["Notas de minicurso, em português", `https://www.google.com/search?q=${u(pt + " notas de minicurso filetype:pdf")}`],
+      mais && ["Dissertações e teses (BDTD)", `https://bdtd.ibict.br/vufind/Search/Results?lookfor=${u(pt)}&type=AllFields`],
+      mais && ["Aulas em vídeo", `https://www.youtube.com/results?search_query=${u(pt + " aula matemática")}`],
+      ["Google Acadêmico", `https://scholar.google.com.br/scholar?q=${u(pt)}`],
+      en && ["Surveys no arXiv", `https://arxiv.org/search/math?query=${u(en + " survey")}&searchtype=all`],
+      en && ["Textos expositórios, em inglês", `https://www.google.com/search?q=${u(en + " expository notes filetype:pdf")}`],
+      en && mais && ["Textos do Keith Conrad", `https://www.google.com/search?q=${u(en + " site:kconrad.math.uconn.edu")}`],
+    ].filter(Boolean).map(([r, h]) => lk(r, h)).join("")}</div>`;
+    const livro = (b) => `${b.a ? esc(b.a.replace(/\.$/, "")) + ". " : ""}${b.u ? `<a href="${esc(b.u)}"><em>${esc(b.t)}</em></a>` : `<em>${esc(b.t)}</em>`}${b.ed ? `. ${esc(b.ed)}` : ""}`;
+    const aulaDe = (a) => `<h4>Sugestões para a aula didática</h4><p>${esc(AULA_AVISO)}</p>${AULA_TIPOS.map((x) => `<details class="aula"><summary>${esc(x.t)}</summary><p class="nota">${esc(x.q)}</p><ol class="esqueleto">${x.r.map(([m, n, s]) => `<li><strong>${esc(n)}</strong> <span class="min">(${esc(m)})</span>. ${esc(s.replace(/\{(\w)\}/g, (_, k) => a[k]))}</li>`).join("")}</ol></details>`).join("")}<details class="aula"><summary>Roteiro de apoio, para qualquer uma das três</summary><ul class="esqueleto">${AULA_APOIO.map(([n, s]) => `<li><strong>${esc(n)}.</strong> ${esc(s)}</li>`).join("")}</ul></details>`;
+    const cartao = (p, aberto) => `<details class="txt ponto"${aberto ? " open" : ""}><summary>${esc(p.t)}</summary><div class="corpo">
+      ${COMPLETOS[p.t] ? `<h4>O que não pode faltar</h4><ul>${COMPLETOS[p.t].s.map((x) => `<li>${esc(x)}.</li>`).join("")}</ul><p><strong>Erro comum.</strong> ${esc(COMPLETOS[p.t].c)}</p>` : ""}
+      <h4>Um exemplo que foge do comum</h4><p>${esc(p.ex)}</p>
+      ${ESQUELETOS[p.t] ? `<h4>Um esqueleto para começar a escrever</h4><p class="nota">Um parágrafo para cada item, com o que deveria aparecer nele. É só para quebrar o gelo: mude a ordem, corte e escreva com as suas palavras.</p><ol class="esqueleto">${[...ESQUELETOS[p.t], ESQUELETO_FIM].map((x, i) => `<li><strong>${ESQUELETO_PARTES[i]}.</strong> ${esc(x)}</li>`).join("")}</ol>` : ""}
+      ${COMPLETOS[p.t] ? `<h4>Perguntas que a banca pode fazer</h4>${COMPLETOS[p.t].b.map(([q, r]) => `<p><strong>${esc(q)}</strong> ${esc(r)}</p>`).join("")}` : ""}
+      ${AULAS_PONTOS[p.t] ? aulaDe(AULAS_PONTOS[p.t]) : ""}
+      ${p.r.length ? `<h4>Resumos e notas</h4><ul>${p.r.map(([t, h, o, m]) => `<li><a href="${esc(h)}">${esc(t)}</a>${o ? `: ${esc(o)}` : ""}${m ? ` <span class="tag">usei</span>` : ""}</li>`).join("")}</ul>` : ""}
+      ${p.l.length ? `<h4>Livros para o básico e para outras notações</h4><ul>${p.l.map((t) => livros.get(t)).map((b) => `<li>${livro(b)}</li>`).join("")}</ul>` : ""}
+      ${p.w ? `<h4>O que usei quando estudei este ponto</h4><ul>${p.w.map((x) => (typeof x === "string" ? ["", x, ""] : x)).map(([a, t, ob]) => { const b = a ? null : livros.get(t); return `<li>${livro(b || { a, t })}${ob ? `: ${esc(ob)}` : ""}</li>`; }).join("")}</ul>` : ""}
+      <h4>Procurar mais</h4>${prontas(p.t, p.en)}</div></details>`;
+    // Tema fora da lista: buscas e modelos gerais, conforme o tipo (assets/tema-novo.js)
+    const tipoDe = (v) => { const c = ` ${chave(v)} `; return / (teorema|teoremas|lema|desigualdade|criterio|formula|principio) /.test(c) ? "teorema" : / (metodo|metodos|tecnica|tecnicas|algoritmo|algoritmos|resolucao|calculo|aproximacao) /.test(c) ? "metodo" : "conceito"; };
+    const GERAIS = /^(espac|algebr|geometr|teor|metod|calcul|analis|matemat|numer|func|equac|introd|ensin|sistem|estrut|aplic|conjunt|diferenc|linear|grupo|anel|anei|integra)/; // palavras comuns demais para sugerir livro
+    const livrosPor = (v) => { const f = fichas(v).filter((w) => w.length > 3 && !GERAIS.test(w)).map((w) => raiz(w).slice(0, 7)); return [...livros.values()].filter((b) => fichas(b.t).some((w) => f.some((z) => z.length > 3 && w.startsWith(z)))).slice(0, 5); };
+    const modelo = (tipo) => { const m = TEMA_NOVO[tipo]; return `<p class="nota">${esc(m.p)}</p>
+      <h4>O que descobrir primeiro</h4><ul>${m.s.map((x) => `<li>${esc(x)}.</li>`).join("")}</ul>
+      <h4>Um esqueleto para começar a escrever</h4><ol class="esqueleto">${m.e.map((x, i) => `<li><strong>${ESQUELETO_PARTES[i]}.</strong> ${esc(x)}</li>`).join("")}<li><strong>${ESQUELETO_PARTES[5]}.</strong> Retome em duas ou três frases o caminho feito e termine com um exemplo que seja seu.</li></ol>
+      ${aulaDe(m)}`; };
+    const novo = (v) => { const t = tipoDe(v), b = livrosPor(v); return `<div class="guias"><section class="ponto tema-novo"><div class="corpo"><h3>Para começar: ${esc(v)}</h3>
+      <h4>1. Buscar materiais</h4><p>Procure primeiro um texto curto. Em inglês costuma aparecer mais: abra a Wikipédia, troque o idioma para English e copie o título para cá.</p>
+      <div class="busca-ponto"><label for="tema-en">Nome do tema em inglês (opcional)</label><input type="text" id="tema-en" autocomplete="off"></div>
+      <div id="tema-buscas">${prontas(v, "", 1)}</div>
+      ${b.length ? `<p>Nos meus guias de estudo, estes livros têm palavras do seu tema no título:</p><ul>${b.map((x) => `<li>${livro(x)}</li>`).join("")}</ul>` : `<p>Os <a href="#guias">guias de estudo</a> trazem livros por assunto.</p>`}
+      <h4>2. Escolher o tipo de tema</h4><p>O modelo muda conforme o ponto. Eu supus um tipo pelo que você escreveu; troque, se for o caso.</p>
+      <div class="filtros" id="tema-tipo" role="group" aria-label="Tipo de tema">${Object.entries(TEMA_NOVO).map(([k, m]) => `<button type="button" data-tipo="${k}" aria-pressed="${k === t}">${esc(m.n)}</button>`).join("")}</div>
+      <h4>3. Usar o modelo</h4><div id="tema-modelo">${modelo(t)}</div></div></section></div>`; };
+    const q2 = $("#ponto-q"), res2 = $("#ponto-res"), st2 = $("#ponto-status");
+    let alvo = ""; // o tema fora da lista, para as buscas
+    const mostraPonto = () => {
+      const v = q2.value.trim();
+      if (v.length < 3) { res2.innerHTML = ""; st2.innerHTML = ""; return; }
+      const { na, ps, falta } = acha(v), parte = falta.length && falta[0] !== v;
+      const cartoes = (aberto) => `<div class="textos guias">${ps.map((p, i) => cartao(p, aberto && i === 0)).join("")}</div>`;
+      if (na) {
+        st2.innerHTML = `<strong>Está na lista.</strong> ${ps.length === 1 ? "O material pronto está abaixo." : `Encontrei ${ps.length} temas, do mais próximo ao mais distante. Clique em cada um para abrir.`}`;
+        res2.innerHTML = cartoes(true);
+      } else {
+        alvo = falta.join(", ");
+        st2.innerHTML = parte ? `<strong>Uma parte está na lista.</strong> O material pronto vem primeiro. Não reconheci “${esc(alvo)}”: para isso, há buscas e um modelo geral no fim.`
+          : `<strong>“${esc(v)}” não está na lista.</strong> ${ps.length ? "Veja se um destes temas parecidos serve. Se não, logo depois há buscas e um modelo geral para começar o seu." : "Abaixo há buscas de materiais e um modelo geral para você começar. O modelo não é específico do seu tema."}`;
+        res2.innerHTML = (ps.length ? `<h3>${parte ? "Temas da lista" : "Temas parecidos, com material pronto"}</h3>${cartoes(false)}` : "") + novo(alvo);
+      }
+    };
+    res2.addEventListener("input", (e) => { if (e.target.id === "tema-en") $("#tema-buscas").innerHTML = prontas(alvo, e.target.value.trim(), 1); });
+    res2.addEventListener("click", (e) => { const b = e.target.closest("[data-tipo]"); if (!b) return;
+      b.parentNode.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); $("#tema-modelo").innerHTML = modelo(b.dataset.tipo); });
+    $("#ponto-n").textContent = PONTOS.length;
+    $("#ponto-todos").innerHTML = `<summary>Ver os ${PONTOS.length} temas da lista, por área</summary><div class="corpo">${PONTOS_AREAS.map((a) => `<h4>${esc(a)}</h4><div class="filtros">${PONTOS.filter((p) => COMPLETOS[p.t].a === a).map((p) => `<button type="button">${esc(p.t)}</button>`).join("")}</div>`).join("")}</div>`;
+    const escolhe = (e) => { const b = e.target.closest("button"); if (!b) return; q2.value = b.textContent; mostraPonto(); $("#ponto-form").scrollIntoView({ block: "start" }); };
+    $("#ponto-todos").addEventListener("click", escolhe);
+    $("#ponto-lista").innerHTML = PONTOS.map((p) => `<option value="${esc(p.t)}"></option>`).join("");
+    $("#ponto-sug").innerHTML = ["Multiplicadores de Lagrange", "Teoremas de Sylow", "Funcionais lineares e espaço dual", "Espaços de Sobolev"].map((t) => `<button type="button">${esc(t)}</button>`).join("");
+    $("#ponto-sug").addEventListener("click", escolhe);
+    q2.addEventListener("input", mostraPonto);
+    $("#ponto-form").addEventListener("submit", (e) => { e.preventDefault(); mostraPonto(); });
+  }
+
   // Navegação por #hash
   const VIEWS = ["inicio", "pesquisa", "trabalhos", "aulas", "orientacao", "trajetoria", "recomendacoes", "guias", "concursos", "sobre", "en"];
   function mostra(v, busca) {
@@ -394,8 +496,9 @@
   const rota = () => {
     const h = location.hash.slice(1);
     if (h === "projetos") { history.replaceState(null, "", "#trabalhos"); mostra("trabalhos"); irProjetos(); return; }
-    // Endereço direto das dicas, para compartilhar: #vo-estudar e #vo-bancas
+    // Endereço direto das dicas, para compartilhar: #vo-estudar, #vo-memorial, #vo-plano-aula e #vo-bancas
     if (VARIAVEIS_DICAS.some((g) => g.id === h)) { const d = document.getElementById(h); mostra("trabalhos"); d.open = true; setTimeout(() => d.scrollIntoView({ block: "start" }), 60); return; }
+    if (h === "pontos") { mostra("concursos"); setTimeout(() => document.getElementById("pontos").scrollIntoView({ block: "start" }), 60); return; }
     const v = VIEWS.includes(h) ? h : "inicio";
     if (q.value) { q.value = ""; }
     mostra(v);

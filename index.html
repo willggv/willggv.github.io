@@ -11,7 +11,7 @@
 <meta name="description" content="Willian Velasco, matemático. Pesquisa em ações parciais, categorias inversas e álgebras de Hopf. Trabalhos, aulas e recomendações.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261229k">
+<link rel="stylesheet" href="assets/style.css?v=20261229r">
 <link rel="alternate" type="application/rss+xml" title="Willian Velasco: novidades e textos" href="feed.xml">
 <link rel="canonical" href="https://willianvelasco.com.br/">
 <meta property="og:type" content="profile">
@@ -355,7 +355,29 @@
 
     <h2 class="sec">Para se preparar</h2>
     <p class="larg">No projeto Variáveis ocultas há dicas para quem vai fazer concurso. Nos guias de estudo estão os livros e outros materiais que usei, por assunto.</p>
-    <p class="botoes"><a class="btn" href="#trabalhos" data-ir="vo-estudar" data-abre="1">Como estudar para concursos</a> <a class="btn" href="#guias">Guias de estudo</a></p>
+    <p class="botoes"><a class="btn" href="#trabalhos" data-ir="vo-estudar" data-abre="1">Como estudar para concursos</a> <a class="btn" href="#trabalhos" data-ir="vo-memorial" data-abre="1">Memorial e projeto de pesquisa</a> <a class="btn" href="#trabalhos" data-ir="vo-plano-aula" data-abre="1">Plano de aula, com modelo</a> <a class="btn" href="#guias">Guias de estudo</a></p>
+
+    <h2 class="sec" id="pontos">Referências para o seu ponto</h2>
+    <p class="larg">Está perdido e não sabe por onde começar? Escreva qualquer tema de matemática e veja uma sugestão de caminho.</p>
+    <details class="txt" id="ponto-como" open><summary>Como este buscador funciona</summary><div class="corpo">
+      <p>Você pode digitar qualquer tema. O buscador compara o que você escreveu com uma lista de <span id="ponto-n">84</span> temas comuns em concursos, que está guardada aqui no site, e avisa em qual destes casos você está:</p>
+      <ul>
+        <li><strong>O tema está na lista:</strong> aparece material pronto e específico. O que não pode faltar, o erro comum, um exemplo que foge do comum, um esqueleto do texto, perguntas da banca, sugestões para a aula didática, resumos e livros.</li>
+        <li><strong>O tema não está na lista:</strong> aparecem buscas prontas em outros lugares e um modelo geral de texto e de aula, para um teorema, um conceito ou um método. O modelo é o mesmo para todos os temas desse tipo: o conteúdo quem põe é você. Se houver temas parecidos na lista, eles aparecem antes.</li>
+      </ul>
+      <p><strong>O que ele não faz:</strong> não pesquisa na internet sozinho, não escreve o ponto por você e não é uma receita. Ele é baseado nas minhas <a href="#trabalhos" data-ir="vo-estudar" data-abre="1">dicas de estudo</a> e influenciado pelo meu jeito de estudar e escrever. Cada pessoa tem uma maneira de estudar, e a sua pode ser bem diferente. Se você estiver muito perdido, ele pode ser uma ajuda para dar o primeiro passo.</p>
+      <p><strong>Antes da prova:</strong> os textos de cada tema, os modelos e as sugestões de aula foram escritos com a ajuda de IA. Confira tudo nas fontes e escreva um texto que seja seu. A marca <span class="tag">usei</span> indica o material que estava nas minhas pastas de estudo para concursos.</p>
+    </div></details>
+    <form class="busca-ponto" id="ponto-form" role="search">
+      <label for="ponto-q">Escreva o tema, como está no edital</label>
+      <input type="search" id="ponto-q" list="ponto-lista" placeholder="multiplicadores de Lagrange" autocomplete="off">
+      <datalist id="ponto-lista"></datalist>
+    </form>
+    <p class="nota">Exemplos. O último não está na lista, para você ver a diferença:</p>
+    <div class="filtros" id="ponto-sug" role="group" aria-label="Exemplos de temas"></div>
+    <details class="txt" id="ponto-todos"></details>
+    <p id="ponto-status" role="status"></p>
+    <div id="ponto-res"></div>
 
     <h2 class="sec">Onde mais procurar</h2>
     <p class="larg">O Diário Oficial da União cobre as universidades e os institutos federais. As estaduais e as particulares publicam em outros lugares, que vale visitar:</p>
@@ -370,7 +392,7 @@
     <div class="faixa"><h1>Sobre</h1></div>
     <div class="band">
     <h2 class="sec">Sobre este site</h2>
-    <p class="larg">Esta é a minha página acadêmica: pesquisa, trabalhos, aulas, orientação e recomendações. Ela substitui a antiga página no Google Sites, mantendo os mesmos textos e o mesmo espírito, e é um site estático hospedado no GitHub Pages, com o código aberto em <a href="https://github.com/willggv/willggv.github.io">github.com/willggv/willggv.github.io</a>.</p>
+    <p class="larg">Esta é a minha página acadêmica: pesquisa, trabalhos, aulas, orientação e recomendações. Ela é uma reformulação e uma evolução do <a href="https://sites.google.com/site/willianvelasco">meu site antigo</a>, no Google Sites, de onde vieram os textos, a organização inicial e o espírito. É um site estático, hospedado no GitHub Pages, com o código aberto em <a href="https://github.com/willggv/willggv.github.io">github.com/willggv/willggv.github.io</a>.</p>
     <ul class="temas">
       <li><strong>Textos:</strong> meus, salvo indicação. Os guias de Orientação e de Aulas partem dos meus textos no LEMMA, das aulas de Resolução de Problemas e das leituras listadas abaixo.</li>
       <li><strong>Fontes tipográficas:</strong> IBM Plex Serif no texto e Lato nos títulos, ambas com licença livre (SIL Open Font License).</li>
@@ -477,10 +499,15 @@
 
 <script src="assets/data.js?v=20261229k"></script>
 <script src="assets/textos.js?v=20261223b"></script>
-<script src="assets/guias.js?v=20261229k"></script>
+<script src="assets/guias.js?v=20261229r"></script>
 <script src="assets/estudo.js?v=20261216zl"></script>
 <script src="assets/brasil.js?v=20261215"></script>
-<script src="assets/app.js?v=20261229k"></script>
+<script src="assets/pontos.js?v=20261229r"></script>
+<script src="assets/esqueletos.js?v=20261229r"></script>
+<script src="assets/aulas.js?v=20261229r"></script>
+<script src="assets/completos.js?v=20261229r"></script>
+<script src="assets/tema-novo.js?v=20261229r"></script>
+<script src="assets/app.js?v=20261229r"></script>
 <script src="assets/contador.js?v=20261215"></script>
 </body>
 </html>
