@@ -247,6 +247,7 @@
     $("#mapa-br").addEventListener("keydown", (e) => { const g = e.target.closest(".pt"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); abre(g.dataset.k); } });
     $("#lugares-lista").addEventListener("mouseover", (e) => { const li = e.target.closest("[data-k]"); if (li) abre(li.dataset.k); });
   }
+  const guia = (g) => `<details class="txt"${g.id ? ` id="${g.id}"` : ""}><summary>${esc(g.titulo)}</summary><div class="corpo">${g.html}</div></details>`;
   const itemProj = (ano, tit, url, meta, corpo, links) => [tit, `<li class="item">
       <span class="ano">${ano}</span>
       <div>
@@ -264,7 +265,8 @@
       + sub("Artigos com o Yuri", yuri.length, `<ul class="lista">${yuri.map((t) => itemTrab(t, false, false)).join("")}</ul>`)
       + sub("Textos de divulgação", TEXTOS.length, `<div class="textos">${TEXTOS.map((t) => `<details class="txt"><summary><span class="serie">${esc(t.serie)}</span> ${esc(t.titulo)}</summary><div class="corpo">${t.html}</div></details>`).join("")}</div>`), [["lemmagrp.com", lemma.url]]),
     itemProj("2023", "Variáveis ocultas", "", "De subs para subs · notas (2023; versão 2.0 em 2026) e Cartilha do Professor Substituto (DAMAT/UTFPR, 2026)",
-      `<figure class="foto-proj"><img src="assets/fotos/einstein-godel.jpg" alt="Einstein e Gödel caminhando de costas por um gramado em Princeton, com uma casa ao fundo" loading="lazy"><figcaption>${esc(VARIAVEIS_FOTO)} <span class="credito">Foto: Richard Arens.</span></figcaption></figure>` + VARIAVEIS_TXT.map((p) => `<p class="txt-proj">${esc(p)}</p>`).join(""),
+      `<figure class="foto-proj"><img src="assets/fotos/einstein-godel.jpg" alt="Einstein e Gödel caminhando de costas por um gramado em Princeton, com uma casa ao fundo" loading="lazy"><figcaption>${esc(VARIAVEIS_FOTO)} <span class="credito">Foto: Richard Arens.</span></figcaption></figure>` + VARIAVEIS_TXT.map((p) => `<p class="txt-proj">${esc(p)}</p>`).join("")
+      + `<div class="textos guias">${VARIAVEIS_DICAS.map((g) => guia(g)).join("")}</div>`,
       [["Concursos e seleções em aberto", "#concursos"], ["Notas Variáveis ocultas, v2.0 (PDF)", "materiais/variaveis-ocultas/variaveis-ocultas-v2.pdf"], ["Fonte da v2.0 em LaTeX", "https://github.com/willggv/willggv.github.io/tree/main/materiais/variaveis-ocultas/fonte-v2"], ["Versão 1.0, 2023 (PDF)", "materiais/variaveis-ocultas/variaveis-ocultas-2023.pdf"], ["Cartilha do Professor Substituto (PDF)", "materiais/variaveis-ocultas/cartilha-substitutos-damat.pdf"], ["Fonte da cartilha em LaTeX, para adaptar (.tex)", "materiais/variaveis-ocultas/cartilha-substitutos-damat.tex"]]),
     itemProj("2024", "ACERMAT", "", "UTFPR · projeto de extensão · 2024 a 2025", `<p class="txt-proj">${esc(acermat.txt)}</p>`, []),
   ];
@@ -272,7 +274,6 @@
   const irProjetos = () => setTimeout(() => document.getElementById("t-projetos")?.scrollIntoView({ block: "start" }), 60);
 
   // Guias (Orientação e Aulas)
-  const guia = (g) => `<details class="txt"><summary>${esc(g.titulo)}</summary><div class="corpo">${g.html}</div></details>`;
   $("#guias-orient").innerHTML = GUIAS_ORIENT.map(guia).join("");
   $("#guias-aulas").innerHTML = GUIAS_AULAS.map(guia).join("");
 
@@ -390,6 +391,8 @@
   const rota = () => {
     const h = location.hash.slice(1);
     if (h === "projetos") { history.replaceState(null, "", "#trabalhos"); mostra("trabalhos"); irProjetos(); return; }
+    // Endereço direto das dicas, para compartilhar: #vo-estudar e #vo-bancas
+    if (VARIAVEIS_DICAS.some((g) => g.id === h)) { const d = document.getElementById(h); mostra("trabalhos"); d.open = true; setTimeout(() => d.scrollIntoView({ block: "start" }), 60); return; }
     const v = VIEWS.includes(h) ? h : "inicio";
     if (q.value) { q.value = ""; }
     mostra(v);
