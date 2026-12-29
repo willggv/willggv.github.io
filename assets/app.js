@@ -381,6 +381,52 @@
   q.addEventListener("input", buscar);
   q.addEventListener("keydown", (e) => { if (e.key === "Escape") { q.value = ""; qLimpar.hidden = true; buscar(); } });
 
+  // Buscador de referências por ponto de concurso (dados em pontos.js)
+  {
+    const PARAR = new Set("a o as os e de da do das dos em na no nas nos para por com um uma ou sobre teorema teoremas teoria".split(" "));
+    const chave = (s) => norm(s).replace(/[^a-z0-9]+/g, " ").trim();
+    const fichas = (s) => chave(s).split(" ").filter((w) => w && !PARAR.has(w));
+    const raiz = (w) => (w.length > 4 ? w.replace(/(oes|ao)$/, "a").replace(/(ais|al)$/, "a").replace(/(is|es|s)$/, "") : w);
+    const P = PONTOS.map((p) => ({ p, frases: [p.t, ...p.k].map(chave), pal: [...new Set([p.t, ...p.k, p.en].flatMap(fichas).map(raiz))] }));
+    const livros = new Map(GUIAS_ESTUDO.flatMap((g) => g.ets.flatMap((e) => e[1])).reverse().map((x) => [x.t, x])); // título repetido: vale o primeiro da trilha
+    const acha = (texto) => {
+      const c = ` ${chave(texto)} `, f = fichas(texto).map(raiz);
+      if (!f.length) return [];
+      return P.map((x) => {
+        const frase = Math.max(0, ...x.frases.filter((s) => c.includes(` ${s} `)).map((s) => s.length));
+        const n = f.filter((w) => x.pal.some((v) => v === w || (w.length > 3 && v.startsWith(w)))).length / f.length;
+        const tit = f.filter((w) => fichas(x.p.t).map(raiz).some((v) => v.startsWith(w))).length / f.length;
+        return { p: x.p, s: (frase ? 10 + frase : 0) + (n >= 0.6 ? 5 * n + 3 * tit : 0) };
+      }).filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 4).map((x) => x.p);
+    };
+    const u = encodeURIComponent;
+    const prontas = (pt, en) => `<div class="lks">${[
+      en && ["Surveys no arXiv", `https://arxiv.org/search/math?query=${u(en + " survey")}&searchtype=all`],
+      en && ["Textos expositórios, em inglês", `https://www.google.com/search?q=${u(en + " expository notes filetype:pdf")}`],
+      ["Notas de minicurso, em português", `https://www.google.com/search?q=${u(pt + " notas de minicurso filetype:pdf")}`],
+      ["Google Acadêmico", `https://scholar.google.com.br/scholar?q=${u(pt)}`],
+    ].filter(Boolean).map(([r, h]) => lk(r, h)).join("")}</div>`;
+    const cartao = (p, aberto) => `<details class="txt ponto"${aberto ? " open" : ""}><summary>${esc(p.t)}</summary><div class="corpo">
+      <h4>Um exemplo que foge do comum</h4><p>${esc(p.ex)}</p>
+      ${p.r.length ? `<h4>Resumos e notas</h4><ul>${p.r.map(([t, h, o]) => `<li><a href="${esc(h)}">${esc(t)}</a>${o ? `: ${esc(o)}` : ""}</li>`).join("")}</ul>` : ""}
+      ${p.l.length ? `<h4>Livros para o básico e para outras notações</h4><ul>${p.l.map((t) => livros.get(t)).map((b) => `<li>${esc(b.a.replace(/\.$/, ""))}. ${b.u ? `<a href="${esc(b.u)}"><em>${esc(b.t)}</em></a>` : `<em>${esc(b.t)}</em>`}${b.ed ? `. ${esc(b.ed)}` : ""}</li>`).join("")}</ul>` : ""}
+      <h4>Procurar mais</h4>${prontas(p.t, p.en)}</div></details>`;
+    const q2 = $("#ponto-q"), res2 = $("#ponto-res");
+    const mostraPonto = () => {
+      const v = q2.value.trim();
+      if (v.length < 3) { res2.innerHTML = ""; return; }
+      const a = acha(v);
+      res2.innerHTML = a.length
+        ? `<p class="nota">${a.length === 1 ? "1 ponto encontrado." : a.length + " pontos encontrados, do mais próximo ao mais distante."}</p><div class="textos guias">${a.map((p, i) => cartao(p, i === 0)).join("")}</div>`
+        : `<p>Ainda não tenho uma lista pronta para “${esc(v)}”. Estas buscas podem ajudar, e os <a href="#guias">guias de estudo</a> trazem livros por assunto. Em inglês costuma aparecer mais coisa.</p>${prontas(v, "")}`;
+    };
+    $("#ponto-lista").innerHTML = PONTOS.map((p) => `<option value="${esc(p.t)}"></option>`).join("");
+    $("#ponto-sug").innerHTML = ["Multiplicadores de Lagrange", "Teoremas de Sylow", "Teorema do Ponto Fixo de Banach", "Teoremas de Green, Gauss e Stokes"].map((t) => `<button type="button">${esc(t)}</button>`).join("");
+    $("#ponto-sug").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { q2.value = b.textContent; mostraPonto(); } });
+    q2.addEventListener("input", mostraPonto);
+    $("#ponto-form").addEventListener("submit", (e) => { e.preventDefault(); mostraPonto(); });
+  }
+
   // Navegação por #hash
   const VIEWS = ["inicio", "pesquisa", "trabalhos", "aulas", "orientacao", "trajetoria", "recomendacoes", "guias", "concursos", "sobre", "en"];
   function mostra(v, busca) {
@@ -396,6 +442,7 @@
     if (h === "projetos") { history.replaceState(null, "", "#trabalhos"); mostra("trabalhos"); irProjetos(); return; }
     // Endereço direto das dicas, para compartilhar: #vo-estudar e #vo-bancas
     if (VARIAVEIS_DICAS.some((g) => g.id === h)) { const d = document.getElementById(h); mostra("trabalhos"); d.open = true; setTimeout(() => d.scrollIntoView({ block: "start" }), 60); return; }
+    if (h === "pontos") { mostra("concursos"); setTimeout(() => document.getElementById("pontos").scrollIntoView({ block: "start" }), 60); return; }
     const v = VIEWS.includes(h) ? h : "inicio";
     if (q.value) { q.value = ""; }
     mostra(v);

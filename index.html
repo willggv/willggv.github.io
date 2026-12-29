@@ -11,7 +11,7 @@
 <meta name="description" content="Willian Velasco, matemático. Pesquisa em ações parciais, categorias inversas e álgebras de Hopf. Trabalhos, aulas e recomendações.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261229k">
+<link rel="stylesheet" href="assets/style.css?v=20261229m">
 <link rel="alternate" type="application/rss+xml" title="Willian Velasco: novidades e textos" href="feed.xml">
 <link rel="canonical" href="https://willianvelasco.com.br/">
 <meta property="og:type" content="profile">
@@ -357,6 +357,16 @@
     <p class="larg">No projeto Variáveis ocultas há dicas para quem vai fazer concurso. Nos guias de estudo estão os livros e outros materiais que usei, por assunto.</p>
     <p class="botoes"><a class="btn" href="#trabalhos" data-ir="vo-estudar" data-abre="1">Como estudar para concursos</a> <a class="btn" href="#guias">Guias de estudo</a></p>
 
+    <h2 class="sec" id="pontos">Referências para o seu ponto</h2>
+    <p class="larg">Escreva o ponto que caiu no edital. A busca mostra um exemplo que foge do comum, resumos curtos e livros para montar o seu texto, na linha das <a href="#trabalhos" data-ir="vo-estudar" data-abre="1">dicas de estudo</a>.</p>
+    <form class="busca-ponto" id="ponto-form" role="search">
+      <label for="ponto-q">Ponto do edital</label>
+      <input type="search" id="ponto-q" list="ponto-lista" placeholder="multiplicadores de Lagrange" autocomplete="off">
+      <datalist id="ponto-lista"></datalist>
+    </form>
+    <div class="filtros" id="ponto-sug" role="group" aria-label="Exemplos de pontos"></div>
+    <div id="ponto-res" aria-live="polite"></div>
+
     <h2 class="sec">Onde mais procurar</h2>
     <p class="larg">O Diário Oficial da União cobre as universidades e os institutos federais. As estaduais e as particulares publicam em outros lugares, que vale visitar:</p>
     <ul class="ferr" id="conc-fontes"></ul>
@@ -477,10 +487,11 @@
 
 <script src="assets/data.js?v=20261229k"></script>
 <script src="assets/textos.js?v=20261223b"></script>
-<script src="assets/guias.js?v=20261229k"></script>
+<script src="assets/guias.js?v=20261229m"></script>
 <script src="assets/estudo.js?v=20261216zl"></script>
 <script src="assets/brasil.js?v=20261215"></script>
-<script src="assets/app.js?v=20261229k"></script>
+<script src="assets/pontos.js?v=20261229m"></script>
+<script src="assets/app.js?v=20261229m"></script>
 <script src="assets/contador.js?v=20261215"></script>
 </body>
 </html>

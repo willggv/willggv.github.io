@@ -366,3 +366,10 @@ main,.rodape{zoom:var(--zoom,1)}
 .letra{margin:20px 0 8px}
 .letra h3{margin:0 0 8px;font-size:20px}
 .letra p{margin:0 0 12px}
+
+/* buscador de referências por ponto */
+.busca-ponto{display:grid;gap:6px;max-width:640px;margin:16px 0 12px}
+.busca-ponto label{font-family:Lato,sans-serif;font-size:15px;color:var(--mute)}
+.busca-ponto input{font-size:18px;min-height:48px;padding:8px 18px;border-radius:24px;border:1px solid var(--ink);background:var(--bg2);color:var(--ink);width:100%;box-sizing:border-box}
+#ponto-res{margin-top:16px}
+#pontos{scroll-margin-top:120px}

@@ -150,6 +150,7 @@ const VARIAVEIS_DICAS = [
 <p>Ela ilustra bem os conselhos acima: é curta, foge do livro-padrão, liga álgebra, cálculo e topologia, e deixa claro onde cada fato entra.</p>
 
 <h4>Onde achar bons resumos</h4>
+<p>Já sabe o ponto? Use o <a href="#concursos" data-ir="pontos">buscador de referências por ponto</a>. Estas são as fontes de que mais gosto:</p>
 <ul>
 <li><a href="https://kconrad.math.uconn.edu/blurbs">Keith Conrad, <em>Expository papers</em></a>: dezenas de textos curtos, cada um sobre um tema, com muitos exemplos. É o modelo do que um ponto de concurso pode ser.</li>
 <li><a href="https://plclark.github.io/PeteLClark/Expositions/">Pete L. Clark, <em>Expositions</em></a>: notas e textos expositivos.</li>
