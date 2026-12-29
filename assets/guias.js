@@ -173,7 +173,7 @@ const VARIAVEIS_DICAS = [
 <p><strong>1. Primeira passada: o todo</strong></p>
 <ul class="checar">
 <li>Li o resumo e a introdução antes do resto. O resumo chama à leitura? A introdução dá o contexto, explica a estrutura e diz qual é o resultado principal? <em>(Marcelo)</em></li>
-<li>Entendi o que o texto supõe que o leitor já saiba, e ele deixa isso claro. Ninguém define anel numa dissertação de álgebra, mas é preciso saber onde fica o ponto de partida. <em>(Marcelo)</em></li>
+<li>Entendi o que o texto supõe que o leitor já saiba, e ele deixa isso claro. <em>(Marcelo)</em> Numa dissertação de álgebra, por exemplo, há quem recorde até a definição de anel e há quem já a suponha conhecida. As duas escolhas são boas, desde que o ponto de partida fique claro.</li>
 <li>Anotei o que está bom, com a página. Isso também vai para a devolutiva.</li>
 <li>Escolhi qual numeração de página vou citar: a impressa ou a do PDF.</li>
 </ul>

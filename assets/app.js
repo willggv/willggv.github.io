@@ -406,10 +406,13 @@
       ["Notas de minicurso, em português", `https://www.google.com/search?q=${u(pt + " notas de minicurso filetype:pdf")}`],
       ["Google Acadêmico", `https://scholar.google.com.br/scholar?q=${u(pt)}`],
     ].filter(Boolean).map(([r, h]) => lk(r, h)).join("")}</div>`;
+    const livro = (b) => `${b.a ? esc(b.a.replace(/\.$/, "")) + ". " : ""}${b.u ? `<a href="${esc(b.u)}"><em>${esc(b.t)}</em></a>` : `<em>${esc(b.t)}</em>`}${b.ed ? `. ${esc(b.ed)}` : ""}`;
     const cartao = (p, aberto) => `<details class="txt ponto"${aberto ? " open" : ""}><summary>${esc(p.t)}</summary><div class="corpo">
       <h4>Um exemplo que foge do comum</h4><p>${esc(p.ex)}</p>
+      ${ESQUELETOS[p.t] ? `<h4>Um esqueleto para começar a escrever</h4><p class="nota">Um parágrafo para cada item, com o que deveria aparecer nele. É só para quebrar o gelo: mude a ordem, corte e escreva com as suas palavras.</p><ol class="esqueleto">${[...ESQUELETOS[p.t], ESQUELETO_FIM].map((x, i) => `<li><strong>${ESQUELETO_PARTES[i]}.</strong> ${esc(x)}</li>`).join("")}</ol>` : ""}
       ${p.r.length ? `<h4>Resumos e notas</h4><ul>${p.r.map(([t, h, o]) => `<li><a href="${esc(h)}">${esc(t)}</a>${o ? `: ${esc(o)}` : ""}</li>`).join("")}</ul>` : ""}
-      ${p.l.length ? `<h4>Livros para o básico e para outras notações</h4><ul>${p.l.map((t) => livros.get(t)).map((b) => `<li>${esc(b.a.replace(/\.$/, ""))}. ${b.u ? `<a href="${esc(b.u)}"><em>${esc(b.t)}</em></a>` : `<em>${esc(b.t)}</em>`}${b.ed ? `. ${esc(b.ed)}` : ""}</li>`).join("")}</ul>` : ""}
+      ${p.l.length ? `<h4>Livros para o básico e para outras notações</h4><ul>${p.l.map((t) => livros.get(t)).map((b) => `<li>${livro(b)}</li>`).join("")}</ul>` : ""}
+      ${p.w ? `<h4>O que usei quando estudei este ponto</h4><ul>${p.w.map((x) => (typeof x === "string" ? ["", x, ""] : x)).map(([a, t, ob]) => { const b = a ? null : livros.get(t); return `<li>${livro(b || { a, t })}${ob ? `: ${esc(ob)}` : ""}</li>`; }).join("")}</ul>` : ""}
       <h4>Procurar mais</h4>${prontas(p.t, p.en)}</div></details>`;
     const q2 = $("#ponto-q"), res2 = $("#ponto-res");
     const mostraPonto = () => {

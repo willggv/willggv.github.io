@@ -18,4 +18,5 @@ Os textos de "Sobre" e "Pesquisa" ficam em `index.html`.
 - `assets/app.js`: monta as listas, o filtro de trabalhos e a busca em todo o site.
 - `dados/concursos.json`: editais da página `#concursos`, gravados pelo robô (`tools/coletar-concursos.js`, que roda em `.github/workflows/concursos.yml`). Não edite à mão.
 - `dados/concursos-manuais.json`: editais acrescentados à mão (por exemplo, de universidades estaduais). Cada um tem `tipo` (`concurso` ou `selecao`), `inst`, `sigla`, `uf`, `titulo`, `publicado` e `prazo` (aaaa-mm-dd) e `url`.
-- `assets/pontos.js`: lista do buscador de referências por ponto (`#pontos`). Para um ponto novo, copie um item: `t` título, `k` outras formas de escrever, `ex` exemplo, `r` resumos com link e `l` livros, com o título igual ao de `assets/estudo.js`.
+- `assets/pontos.js`: lista do buscador de referências por ponto (`#pontos`). Para um ponto novo, copie um item: `t` título, `k` outras formas de escrever, `ex` exemplo, `r` resumos com link e `l` livros, com o título igual ao de `assets/estudo.js`. O campo `w`, opcional, lista o que o Will usou naquele ponto.
+- `assets/esqueletos.js`: o esqueleto do texto de cada ponto, com a mesma chave (o título) de `assets/pontos.js`.
