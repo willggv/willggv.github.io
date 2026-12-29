@@ -96,7 +96,7 @@ const CONCURSOS_FONTES = [
 // Dicas do projeto Variáveis ocultas. As de Marcelo e Eliezer são resumos de mensagens que eles mandaram ao Will.
 const VARIAVEIS_DICAS = [
   { id: "vo-estudar", titulo: "Como estudar para concursos", html: `
-<p>Estas dicas valem para concursos efetivos e para seleções de substitutos e temporários. Elas partem do meu caso: o jeito como estudo e os conselhos que recebi dos professores <strong>Marcelo Muniz Alves</strong> (UFPR) e <strong>Eliezer Batista</strong> (UFSC) sobre concursos que fiz. Os conselhos são deles, resumidos por mim, e responderam ao meu caso, com os meus erros. Adapte ao seu cenário.</p>
+<p>Estas dicas valem para concursos efetivos e para seleções de substitutos e temporários. A primeira parte é o jeito como eu estudo. A segunda reúne os conselhos que recebi dos professores <strong>Marcelo Muniz Alves</strong> (UFPR) e <strong>Eliezer Batista</strong> (UFSC). Tudo parte do meu caso, então adapte ao seu cenário.</p>
 
 <h4>Como eu escrevo os pontos</h4>
 <p>O nível muda com a vaga. Do mestrado para baixo, rigor nas definições, muitos exemplos e muitas explicações. Do mestrado para cima, um texto mais técnico, com exemplos mais interessantes e elaborados.</p>
@@ -123,37 +123,13 @@ const VARIAVEIS_DICAS = [
 <li>Toda regra tem exceção: uma vez, na semana da prova, deu um estalo, mudei um ponto inteiro, e foi justo esse que caiu.</li>
 </ul>
 
-<h4>Prova escrita: demonstração e exemplo (Marcelo)</h4>
-<p>Adivinhar o que a banca quer é difícil, e o edital ajuda pouco. O conselho do Marcelo é equilibrar o tempo entre demonstrações e exemplos ou aplicações. Uma demonstração completa rende uma boa nota. Uma demonstração quase completa, que mostra o que você sabe e vem com um exemplo interessante, pode render mais; se o exemplo foge do esperado, mais ainda. Ele avisa que esse é o jeito dele de dar nota, mas acha que funciona com a maioria.</p>
-<p>O exemplo não precisa ser exótico. No ponto de máximos e mínimos, ele preparou o básico sobre pontos críticos, passou aos multiplicadores de Lagrange e, com eles, provou o Teorema Espectral para matrizes simétricas.</p>
-<p>A comparação dele: diz a lenda que Frank Zappa procurava um guitarrista. Satriani tocou muito bem, e Zappa pensou “isso eu também sei fazer”. Depois veio Steve Vai, e ele pensou “isso eu <em>não</em> sei fazer”. Vai ficou com a vaga.</p>
-
-<h4>Prova escrita: o seu texto, não o do livro (Eliezer)</h4>
-<p>Muitos candidatos “psicografam” o mesmo livro, com a mesma notação e a mesma aplicação de sempre, como existência e unicidade de soluções de EDOs no Teorema do Ponto Fixo. O Eliezer sugere estudar por fontes diferentes, com notações diferentes, e escrever antes da prova um texto próprio: ideias principais, motivação, exemplos relevantes, ao menos um exemplo não trivial fora dos livros usuais, e demonstrações comentadas, dizendo o que cada passo faz e por quê. Na prova, você psicografa o seu texto.</p>
-
-<h4>Prova didática (Eliezer)</h4>
-<ul>
-<li><strong>Solte-se das anotações.</strong> Foi um dos meus erros: fiquei preso a elas. A aula deve sair de cabeça, mesmo que isso custe muitos ensaios.</li>
-<li><strong>Mostre que sabe mais do que está expondo.</strong> Traga exemplos além dos essenciais e aponte a ligação com um tópico mais avançado, mesmo sem entrar em detalhes.</li>
-<li><strong>Com prudência.</strong> Cuide do tempo, não fuja do tema e não complique demais.</li>
-<li><strong>Conheça a instituição.</strong> Essa expectativa é de universidades grandes. Num instituto federal ou na UTFPR, ele acredita que a banca queira ver sobretudo a sua didática.</li>
-</ul>
-
-<h4>Memorial (Eliezer)</h4>
-<ul>
-<li>Explique o seu problema de pesquisa com profundidade, além do anedótico, mas com clareza para uma banca que não é da sua área. No meu caso, a apresentação ficou mais perto da propaganda do que da parte técnica.</li>
-<li>Mostre independência do orientador e da tese: quais ideias são suas, que problemas você quer resolver e por quê.</li>
-<li>Situe esses problemas num projeto maior, com colaboradores além do ex-orientador.</li>
-<li>Dose o tempo dado às outras atividades, e publique os artigos do doutorado o quanto antes: não ter publicado os meus pesou contra mim.</li>
-</ul>
-
-<h4>Oncotô, doncovim, proncovô (Eliezer)</h4>
-<p>Para dominar um ponto, na prova escrita, na didática ou na vida de professor, pergunte como o mineiro:</p>
-<ul>
-<li><strong>Onde estou?</strong> No ponto central, quase sempre um teorema. Saiba o enunciado, por que cada hipótese está ali, o que falha sem ela e o que sobra se for enfraquecida. Conheça a anatomia da demonstração: os passos espinhosos, as técnicas não triviais e onde cada hipótese entra.</li>
-<li><strong>De onde vim?</strong> Das motivações, da história e dos casos em que é fácil ver que o resultado vale.</li>
-<li><strong>Para onde vou?</strong> Para as consequências e as aplicações em outras áreas da matemática e fora dela.</li>
-</ul>
+<h4>Conselhos dos professores Marcelo Muniz Alves e Eliezer Batista</h4>
+<p><strong>As dicas a seguir foram dadas pelos professores Marcelo Muniz Alves e Eliezer Batista.</strong> Eles as escreveram para mim, a partir de concursos que fiz e dos erros que cometi. Aqui eu combino e resumo o que os dois disseram.</p>
+<p>Adivinhar o que a banca quer é difícil, e o edital ajuda pouco. Na prova escrita, vale equilibrar o tempo entre demonstrações e exemplos ou aplicações. Uma demonstração completa rende uma boa nota, mas uma demonstração quase completa, que mostra o que você sabe e vem com um exemplo interessante, pode render mais; se o exemplo foge do esperado, mais ainda. Ele não precisa ser exótico: no ponto de máximos e mínimos, dá para fazer o básico sobre pontos críticos, passar aos multiplicadores de Lagrange e, com eles, provar o Teorema Espectral para matrizes simétricas. O que cansa a banca é ler a mesma prova muitas vezes. Muitos candidatos “psicografam” o mesmo livro, com a mesma notação e a mesma aplicação de sempre, como a existência e unicidade de soluções de EDOs no Teorema do Ponto Fixo.</p>
+<p>Por isso, estude por fontes diferentes, com notações diferentes, e escreva antes da prova um texto próprio, com as ideias principais, a motivação, exemplos relevantes e ao menos um exemplo não trivial fora dos livros usuais. Comente as demonstrações, dizendo o que cada passo faz e por quê. Na prova, você psicografa o seu texto, não o do livro. Há uma lenda que ilustra bem isso: Frank Zappa procurava um guitarrista, Satriani tocou muito bem, e Zappa pensou “isso eu também sei fazer”. Depois veio Steve Vai, e ele pensou “isso eu <em>não</em> sei fazer”. Vai ficou com a vaga.</p>
+<p>Para dominar um ponto, pergunte como o mineiro: <em>oncotô, doncovim, proncovô</em>. <strong>Onde estou</strong> é o ponto central, quase sempre um teorema: saiba o enunciado, por que cada hipótese está ali, o que falha sem ela e o que sobra se for enfraquecida, e conheça a anatomia da demonstração, com os passos espinhosos e o lugar onde cada hipótese entra. <strong>De onde vim</strong> são as motivações, a história e os casos em que é fácil ver que o resultado vale. <strong>Para onde vou</strong> são as consequências e as aplicações em outras áreas da matemática e fora dela. Isso serve para a prova escrita, para a didática e para a vida de professor.</p>
+<p>Na prova didática, solte-se das anotações. Foi um dos meus erros: fiquei preso a elas. A aula deve sair de cabeça, mesmo que isso custe muitos ensaios. Mesmo num tema básico, mostre que sabe mais do que está expondo: traga exemplos além dos essenciais e aponte a ligação com um tópico mais avançado, sem precisar entrar em detalhes. Faça isso com prudência, cuidando do tempo, sem fugir do tema e sem complicar demais. E conheça a instituição: essa expectativa é de universidades grandes, enquanto num instituto federal ou na UTFPR é provável que a banca queira ver sobretudo a sua didática.</p>
+<p>No memorial, explique o seu problema de pesquisa com profundidade, além do anedótico, mas com clareza para uma banca que não é da sua área. No meu caso, a apresentação ficou mais perto da propaganda do que da parte técnica. Mostre também independência do orientador e da tese: quais ideias são suas, que problemas você quer resolver e por quê, dentro de um projeto maior e com colaboradores além do ex-orientador. Dose o tempo dado às outras atividades, e publique os artigos do doutorado o quanto antes: não ter publicado os meus pesou contra mim.</p>
 
 <h4>Um exemplo de preparação: o Teorema Fundamental da Álgebra</h4>
 <p>Uma das provas mais conhecidas usa o Teorema de Liouville. Uma alternativa que pode interessar à banca é a de <a href="https://arxiv.org/abs/2101.11406">Ricardo Pérez-Marco</a>, que tem cerca de uma página e não usa análise complexa. Ela usa só três fatos: um polinômio tem um número finito de raízes, o Teorema da Função Implícita, e o plano menos um número finito de pontos é aberto e conexo.</p>
