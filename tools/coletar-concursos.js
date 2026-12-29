@@ -184,14 +184,14 @@ function processar(materias, anteriores, hoje) {
   for (const m of materias) {
     const inst = instituicaoDe(m.orgao);
     const abertura = m.titulo + ". " + m.texto.slice(0, 1500);
-    if (/prorroga/.test(norm(abertura))) prorrogacoes.push({ inst: inst.inst, url: m.url, publicado: m.publicado, nums: numerosDe(abertura), prazo: prazoDe(m.texto, m.publicado) });
+    if (/prorroga/.test(norm(abertura))) prorrogacoes.push({ id: m.id, inst: inst.inst, url: m.url, publicado: m.publicado, nums: numerosDe(abertura), prazo: prazoDe(m.texto, m.publicado) });
     const c = classificar(m, m.texto);
     if (c.fora) { conta[c.fora] = (conta[c.fora] || 0) + 1; continue; }
     itens.set(m.id, { id: m.id, ...c, ...inst, titulo: m.titulo, numero: numeroDoEdital(m.titulo, m.publicado), publicado: m.publicado, prazo: prazoDe(m.texto, m.publicado), trecho: trechoDe(m.texto), url: m.url });
   }
   // Prorrogação: vale para o edital de mesmo número na mesma instituição.
   for (const p of prorrogacoes) for (const i of itens.values()) {
-    if (p.prazo && i.numero && i.inst === p.inst && p.nums.includes(i.numero) && p.publicado >= i.publicado && (!i.prazo || p.prazo > i.prazo) && i.url !== p.url) Object.assign(i, { prazo: p.prazo, prorrogado: p.url });
+    if (p.prazo && i.numero && i.inst === p.inst && p.nums.includes(i.numero) && p.publicado >= i.publicado && (!i.prazo || p.prazo > i.prazo) && i.id !== p.id) Object.assign(i, { prazo: p.prazo, prorrogado: p.url });
   }
   const lista = [...itens.values()]
     .filter((i) => (i.prazo ? i.prazo >= somaDias(hoje, -15) : i.publicado >= somaDias(hoje, -DIAS_SEM_PRAZO))) // 15 dias de folga: pode sair prorrogação
