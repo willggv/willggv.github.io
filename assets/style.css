@@ -342,3 +342,7 @@ main,.rodape{zoom:var(--zoom,1)}
 .ia-nota p{margin:0 0 .9em}
 .ia-nota p:last-child{margin:0}
 @media (max-width:720px){.ia-preceitos{grid-template-columns:1fr}}
+/* checklist e exemplo de devolutiva (Variáveis ocultas) */
+.guias .corpo ul.checar{list-style:"☐  ";padding-left:1.6em}
+.guias .corpo blockquote{margin:.4em 0 1em;padding:10px 16px;border-left:2px solid var(--mute);background:rgba(127,127,127,.08)}
+.guias .corpo blockquote p{margin:.3em 0}

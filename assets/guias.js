@@ -167,36 +167,86 @@ const VARIAVEIS_DICAS = [
 <li><a href="https://www.imaginary.org/snapshots"><em>Snapshots of modern mathematics</em>, Oberwolfach</a>: textos curtos de pesquisadores para não especialistas, bons para achar motivação e conexões.</li>
 <li>As notas dos meus <a href="#trabalhos" data-filtro="minicurso">minicursos</a>, em Trabalhos.</li>
 </ul>` },
-  { id: "vo-bancas", titulo: "Como participar de uma banca", html: `
-<p>Quando fui convidado para uma banca de mestrado, recém-doutor, recebi conselhos do professor <strong>Marcelo Muniz Alves</strong> (UFPR). As dicas abaixo são dele, resumidas por mim, e foram dadas para aquele cenário. Todas aparecem naturalmente se você pensar em como estuda um artigo e em como gostaria que ele estivesse escrito. É subjetivo, e é por isso que existe uma banca: se todos esperassem a mesma coisa, bastava chamar uma pessoa.</p>
+  { id: "vo-bancas", titulo: "Como ler um trabalho e participar de uma banca", html: `
+<p>Estas dicas servem para bancas de TCC, mestrado e iniciação científica e para pareceres de relatório. Elas juntam duas fontes: os conselhos que recebi do professor <strong>Marcelo Muniz Alves</strong> (UFPR) quando fui convidado para uma banca de mestrado, recém-doutor, resumidos por mim e dados para aquele cenário; e o roteiro que uso para revisar os relatórios dos meus orientandos.</p>
+<p>O Marcelo lembra que os critérios aparecem naturalmente se você pensar em como estuda um artigo e em como gostaria que ele estivesse escrito. É subjetivo, e é por isso que existe uma banca: se todos esperassem a mesma coisa, bastava chamar uma pessoa.</p>
 
-<h4>A postura</h4>
+<h4>A postura (Marcelo)</h4>
 <ul>
 <li>De um recém-doutor se espera, antes de tudo, que leia o texto inteiro com atenção, desde o início.</li>
 <li>Fale numa boa com o candidato: em geral, ele está apavorado.</li>
 <li>Às vezes não está. Observe a reação dele, para saber se leva a sério as correções.</li>
+<li>Lembre o nível do trabalho. Muitas vezes o aluno trabalha localmente e não tem muita ideia do que há em volta.</li>
 </ul>
 
-<h4>A apresentação do texto</h4>
-<ul>
-<li>As notações são homogêneas? Espaços vetoriais não podem ser U, V, W num capítulo e A, B, C no outro.</li>
-<li>As equações estão bem diagramadas?</li>
-<li>Há muitos ou poucos erros de escrita?</li>
-<li>O texto cita as referências e deixa claro que artigo ou livro foi usado em cada parte?</li>
+<h4>Checklist de leitura</h4>
+<p><strong>1. Primeira passada: o todo</strong></p>
+<ul class="checar">
+<li>Li o resumo e a introdução antes do resto. O resumo chama à leitura? A introdução dá o contexto, explica a estrutura e diz qual é o resultado principal? <em>(Marcelo)</em></li>
+<li>Entendi o que o texto supõe que o leitor já saiba, e ele deixa isso claro. Ninguém define anel numa dissertação de álgebra, mas é preciso saber onde fica o ponto de partida. <em>(Marcelo)</em></li>
+<li>Anotei o que está bom, com a página. Isso também vai para a devolutiva.</li>
+<li>Escolhi qual numeração de página vou citar: a impressa ou a do PDF.</li>
+</ul>
+<p><strong>2. Segunda passada: a matemática</strong></p>
+<ul class="checar">
+<li>As definições e os enunciados estão claros, e conferi cada definição com uma fonte.</li>
+<li>Segui as demonstrações passo a passo. Onde entra cada hipótese?</li>
+<li>Conferi os diagramas e as figuras.</li>
+<li>Sei de que resultado cada resultado depende, e não há círculo.</li>
+<li>As definições e os resultados têm exemplos. <em>(Marcelo)</em></li>
+<li>Separei o que o texto demonstra, o que cita da literatura e o que é só intuição. Alguma afirmação é mais forte do que aquilo que a sustenta?</li>
+</ul>
+<p><strong>3. Terceira passada: o texto</strong></p>
+<ul class="checar">
+<li>A notação é homogênea? Espaços vetoriais não podem ser U, V, W num capítulo e A, B, C no outro. <em>(Marcelo)</em></li>
+<li>As equações estão bem diagramadas? <em>(Marcelo)</em></li>
+<li>Há muitos ou poucos erros de escrita? <em>(Marcelo)</em></li>
+<li>Siglas, maiúsculas e expressões coloquiais estão cuidadas.</li>
+<li>Fica claro que artigo ou livro foi usado em cada parte? <em>(Marcelo)</em></li>
+<li>Tudo o que é citado está na lista de referências, e tudo o que está na lista é citado. Autor, título, ano e páginas conferem.</li>
+</ul>
+<p><strong>4. Antes de fechar</strong></p>
+<ul class="checar">
+<li>Reli o resumo e a introdução. O texto entrega o que eles prometem? O ideal é ler os dois duas vezes; na prática, diz o Marcelo, uma já está bom demais.</li>
+<li>Separei os erros que afetam a matemática dos detalhes de escrita.</li>
+<li>Marquei como “não verificado” o que não consegui conferir.</li>
 </ul>
 
-<h4>O conteúdo</h4>
-<ul>
-<li>As definições e os enunciados estão claros?</li>
-<li>O que o texto supõe que o leitor já saiba, e ele deixa isso claro? Ninguém define anel numa dissertação de álgebra, mas é preciso entender onde fica o ponto de partida.</li>
-<li>As definições e os resultados são ilustrados com exemplos? Esse critério também é usado na avaliação de artigos.</li>
-</ul>
+<h4>A crítica sanduíche</h4>
+<p>Uma coisa boa, uma coisa não boa, uma coisa boa. O elogio de abertura mostra que você leu e tira o medo; a crítica vem no meio, com um caminho para resolver; o fechamento lembra o que já funciona e dá vontade de continuar. Por exemplo:</p>
+<blockquote>
+<p><strong>Boa:</strong> “O exemplo da página 12 deixa a definição muito clara.”</p>
+<p><strong>Não boa:</strong> “Na proposição seguinte, a volta não está demonstrada. Sugiro começar pelo caso finito, que você já tem.”</p>
+<p><strong>Boa:</strong> “A ideia da prova está certa, e com esse passo ela fica completa.”</p>
+</blockquote>
+<p>Dois cuidados. O elogio precisa ser verdadeiro e específico: “bom trabalho” não ajuda ninguém. E o recheio não pode sumir: se há um erro na matemática, o aluno deve sair sabendo qual é, onde está e como começar a corrigir.</p>
 
-<h4>O resumo e a introdução</h4>
+<h4>Roteiro para escrever a devolutiva</h4>
+<ol>
+<li><strong>Abertura.</strong> Um parágrafo curto: o que está bom, o tamanho do que falta e qual numeração de página você usou.</li>
+<li><strong>Os pontos mais importantes.</strong> Uma lista curta do que afeta a matemática, uma linha para cada um, e a ordem em que você sugere resolver.</li>
+<li><strong>Correções por página.</strong> Em ordem crescente, cada item com um rótulo (matemática, escrita, citação, figura). Sempre que der, junte uma sugestão de texto e a fonte que você consultou.</li>
+<li><strong>Resultados.</strong> Para cada um, diga se está certo, se falta um passo ou se há erro, com uma dica. O que está certo também merece ser dito.</li>
+<li><strong>Referências.</strong> O que corrigir, o que acrescentar e o que só o aluno pode resolver, voltando às fontes dele.</li>
+<li><strong>Perguntas de escrita.</strong> Em vez de reescrever pelo aluno, pergunte: “de quem se fala aqui?”, “o que o leitor precisa saber antes deste parágrafo?”.</li>
+<li><strong>Fechamento.</strong> Volte ao que está bom, lembre que não é preciso resolver tudo de uma vez e diga por onde começar.</li>
+</ol>
+
+<h4>Como dizer</h4>
+<div class="tab-wrap"><table class="tab-texto">
+<thead><tr><th>Em vez de</th><th>Experimente</th></tr></thead>
+<tbody>
+<tr><td>“Você não entendeu a definição.”</td><td>“Com esta definição, o exemplo 2 fica de fora. Era essa a intenção?”</td></tr>
+<tr><td>“A prova está errada.”</td><td>“O passo da linha 5 usa que G é finito. Onde isso foi suposto?”</td></tr>
+<tr><td>“Texto confuso.”</td><td>“Eu me perdi neste parágrafo. Sugiro dizer antes aonde ele quer chegar.”</td></tr>
+<tr><td>“Faltam referências.”</td><td>“De onde vem este resultado? Vale citar o livro e o número do teorema.”</td></tr>
+</tbody></table></div>
+<p>Aponte o efeito no leitor ou na matemática, nunca a pessoa. Verbos como “sugiro”, “vale” e “podemos” ajudam.</p>
+
+<h4>Como devolver</h4>
 <ul>
-<li>O resumo chama à leitura.</li>
-<li>A introdução detalha o resumo, dá o contexto, explica a estrutura do texto e, se for o caso, diz qual é o resultado principal. Às vezes o principal é uma teoria, e não um ou dois resultados.</li>
-<li>Lembre que é uma dissertação: muitas vezes o aluno trabalha localmente e não tem muita ideia do que há em volta.</li>
-<li>O ideal é ler os dois duas vezes, antes e depois do resto do texto. Na prática, diz o Marcelo, uma vez já está bom demais.</li>
+<li><strong>Na defesa:</strong> comece por uma coisa boa, leve poucas perguntas, as que rendem conversa, e termine por outra coisa boa. Os erros de digitação vão por escrito.</li>
+<li><strong>Por escrito:</strong> entregue as anotações organizadas ao aluno e ao orientador, com os pontos importantes separados dos detalhes.</li>
+<li><strong>Depois:</strong> deixe claro o que é correção necessária e o que é sugestão, e fique à disposição para conversar.</li>
 </ul>` },
 ];
