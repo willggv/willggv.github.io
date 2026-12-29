@@ -377,3 +377,10 @@ main,.rodape{zoom:var(--zoom,1)}
 .ponto .aula{border-top:1px solid rgba(127,127,127,.35);padding:8px 0}
 .ponto .aula summary{font-size:17px}
 .ponto .aula .min{color:var(--mute)}
+#ponto-form{scroll-margin-top:170px}
+#tema-buscas{margin-bottom:.9em}
+#ponto-status:not(:empty){margin:18px 0 0;padding:12px 16px;border-left:3px solid var(--ink);background:rgba(127,127,127,.12)}
+#ponto-todos{margin:14px 0}
+#ponto-todos h4{margin:1em 0 .4em;font-size:17px}
+#ponto-res h3{margin:1.2em 0 .5em}
+.tema-novo{border-top:1px solid rgba(127,127,127,.35);margin-top:14px}

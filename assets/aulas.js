@@ -369,4 +369,105 @@ const AULAS_PONTOS = {
     d: "A soma dos graus e o Teorema de Euler, nas duas direções.",
     m: "Desenhe as pontes, demonstre a direção fácil de Euler, construa um circuito num exemplo e tire dele a ideia da outra direção.",
     f: "Numa festa, o número de pessoas que apertaram um número ímpar de mãos pode ser ímpar?" },
+  // Acrescentados em 29/12/2026
+  "Equações diferenciais parciais: calor, onda e Laplace": {
+    x: "A barra com dado inicial sen(πx/L), que só decai; um dado com dois senos, em que o mais rápido some primeiro; a corda vibrante, para comparar.",
+    d: "A unicidade para a equação do calor pelo método da energia: derive a integral de w² no tempo e integre por partes.",
+    m: "Resolva o caso de um só seno, some dois deles, conjecture a solução geral e demonstre a unicidade pela energia.",
+    f: "Se eu aquecer só um ponto da barra, quanto tempo leva para a outra ponta sentir?" },
+  "Transformada de Laplace": {
+    x: "As transformadas de 1, e^(at) e sen(at); a equação y″ + y = 0 com dados iniciais; a mesma equação com uma força que liga em t = π.",
+    d: "A transformada da derivada, com as hipóteses, e o Teorema da Convolução por Fubini.",
+    m: "Calcule duas transformadas, demonstre a regra da derivada e use-a para resolver uma equação com força descontínua.",
+    f: "Por que a condição inicial aparece sozinha quando usamos este método?" },
+  "Estabilidade de equilíbrios e funções de Lyapunov": {
+    x: "x′ = −x e x′ = x; um centro; x′ = −x³, em que a linearização não decide e V = x² resolve; o pêndulo pela energia.",
+    d: "O teorema da estabilidade de Lyapunov, com o argumento do mínimo na esfera.",
+    m: "Comece pelo pêndulo sem atrito, veja a energia constante, enuncie o teorema, demonstre a estabilidade e volte ao caso com atrito.",
+    f: "A energia não aumenta. Isso já garante que o pêndulo para?" },
+  "Espaços de Hilbert": {
+    x: "A projeção em ℝ³; a projeção de uma função no espaço das constantes, que dá a média; a melhor aproximação por senos e cossenos.",
+    d: "O teorema da projeção pela identidade do paralelogramo e, como consequência, a representação de Riesz.",
+    m: "Calcule a projeção sobre as constantes em L², enuncie o teorema geral, demonstre a existência e deixe Riesz como aplicação.",
+    f: "Se o subespaço não for fechado, o que pode dar errado?" },
+  "Teorema de Hahn–Banach": {
+    x: "Um funcional numa reta de ℝ² com a norma do máximo, com várias extensões; o mesmo com a norma euclidiana, com uma só; a separação de um ponto e um convexo no plano.",
+    d: "O passo de uma dimensão em detalhe e a conclusão pelo Lema de Zorn.",
+    m: "Estenda um funcional no plano, veja que há liberdade na escolha, faça o passo geral e explique em palavras como Zorn conclui.",
+    f: "Quando a extensão é única?" },
+  "Interpolação polinomial": {
+    x: "A reta por dois pontos; a parábola por três; o seno aproximado em cinco pontos; o exemplo de Runge, para mostrar o limite do método.",
+    d: "Existência e unicidade, e a fórmula do erro pelo Teorema de Rolle.",
+    m: "Construa a parábola por três pontos na forma de Lagrange, generalize, demonstre a unicidade e mostre o exemplo de Runge.",
+    f: "Com mais pontos a aproximação é sempre melhor?" },
+  "Integração numérica": {
+    x: "A integral de x² pelo trapézio com 1, 2 e 4 partes; a de x³ por Simpson, que sai exata; a de e^(−x²) em [0, 1], com controle do erro.",
+    d: "O erro do trapézio num subintervalo e a soma para a regra composta.",
+    m: "Compare trapézio e Simpson num exemplo, veja o erro cair ao dividir h por 2, conjecture a ordem e demonstre a do trapézio.",
+    f: "Se eu dobrar o número de partes, por quanto o erro é dividido?" },
+  "Métodos numéricos para equações diferenciais ordinárias": {
+    x: "y′ = y com h = 1, 1/2 e 1/4, comparando com e; o oscilador harmônico; y′ = −50y, em que h grande faz a solução explodir.",
+    d: "A convergência do método de Euler, com o erro local e a desigualdade discreta.",
+    m: "Faça a tabela de y′ = y com três passos, observe o erro cair pela metade, enuncie a convergência e demonstre a estimativa.",
+    f: "Por que o erro de cada passo é h² e o erro no fim é só h?" },
+  "Espaços topológicos e topologia quociente": {
+    x: "O círculo a partir do intervalo; o toro e a faixa de Möbius a partir do quadrado; a reta com a relação “x − y é racional”, em que a topologia quociente é a trivial.",
+    d: "A propriedade universal e o homeomorfismo entre o intervalo colado e o círculo.",
+    m: "Cole o intervalo, conjecture que dá o círculo, enuncie a propriedade universal, demonstre o homeomorfismo e mostre o quadrado como desafio.",
+    f: "Colar pontos pode estragar a separação de Hausdorff?" },
+  "Funcionais lineares e espaço dual": {
+    x: "Os funcionais em ℝ² desenhados por retas de nível; a base dual de (1, 1) e (1, −1); a avaliação e a integral em polinômios de grau até 2.",
+    d: "A base dual e o isomorfismo natural com o bidual, dizendo o que “natural” quer dizer.",
+    m: "Calcule uma base dual em ℝ², generalize, demonstre a dimensão do dual e termine com a avaliação e o bidual.",
+    f: "Todo funcional em ℝⁿ é o produto interno com algum vetor?" },
+  "Vetores, retas e planos": {
+    x: "A reta por dois pontos; o plano por três pontos; duas retas reversas numa caixa de sapatos; a distância de um ponto a um plano.",
+    d: "A distância de um ponto a um plano por projeção e o critério das retas coplanares pelo produto misto.",
+    m: "Use a caixa de sapatos para ver retas reversas, traduza em vetores, demonstre o critério e calcule uma distância.",
+    f: "Duas retas que não se encontram são sempre paralelas?" },
+  "Variedades diferenciáveis": {
+    x: "A esfera por projeções estereográficas; a esfera como pré-imagem de 1; o grupo das matrizes ortogonais como pré-imagem da identidade.",
+    d: "O teorema do valor regular e a aplicação ao grupo ortogonal.",
+    m: "Mostre a esfera por cartas e depois por uma equação, compare o trabalho, enuncie o valor regular e demonstre com a função implícita.",
+    f: "Por que xy = 0 não é uma variedade?" },
+  "Formas diferenciais e Teorema de Stokes": {
+    x: "O gradiente e a integral de linha; ω = x dy e a área de uma região; a forma do ângulo no plano sem a origem.",
+    d: "Stokes no semiespaço, em detalhe, e a passagem ao caso geral por partição da unidade.",
+    m: "Reescreva Green com formas, enuncie Stokes, demonstre no semiespaço e aplique à área de uma elipse.",
+    f: "Se dω = 0, a forma ω é sempre a derivada de alguma outra?" },
+  "Equações diofantinas": {
+    x: "Notas de 5 e 20; 6x + 10y = 14, com todas as soluções; as ternas 3, 4, 5 e 5, 12, 13 e uma fórmula que as produz.",
+    d: "O critério do mdc com a solução geral ou a parametrização das ternas pitagóricas.",
+    m: "Resolva 6x + 10y = 14 por tentativa, organize com Euclides, demonstre o critério e termine com as ternas pitagóricas como convite.",
+    f: "Como provar que uma equação não tem solução inteira?" },
+  "Contagem e princípio da casa dos pombos": {
+    x: "Meias na gaveta; cinco pontos num quadrado de lado 2, com dois a distância no máximo √2; a soma de números consecutivos divisível por n.",
+    d: "Entre n inteiros quaisquer, alguns consecutivos têm soma divisível por n, pelos restos das somas parciais.",
+    m: "Comece pelas meias, passe aos cinco pontos no quadrado, enuncie a versão geral, demonstre e resolva o das somas.",
+    f: "Neste problema, quem são os pombos e quem são as casas?" },
+  "Probabilidade condicional e independência": {
+    x: "Dois dados com a informação “a soma é 8”; o exame médico com uma população de 10 000 pessoas; o problema de Monty Hall.",
+    d: "A probabilidade total, Bayes e um exemplo de três eventos independentes dois a dois e não em conjunto.",
+    m: "Resolva o exame com uma tabela de 10 000 pessoas, reconheça a fórmula, demonstre Bayes e volte ao exame com outra prevalência.",
+    f: "Se eu repetir o exame e der positivo de novo, o que muda?" },
+  "Variáveis aleatórias e teoremas limite": {
+    x: "A moeda com 10, 100 e 1000 lançamentos; a soma de dois e de três dados, com o histograma ganhando forma de sino; uma margem de erro de pesquisa.",
+    d: "Chebyshev e a Lei Fraca dos Grandes Números, com o cálculo da variância da média.",
+    m: "Veja a soma de dados ganhar forma de sino, demonstre a Lei Fraca e enuncie o Teorema Central do Limite como a explicação do sino.",
+    f: "Depois de dez caras seguidas, coroa fica mais provável?" },
+  "Números complexos": {
+    x: "Multiplicar por i como giro de 90°; as raízes cúbicas de 8 no plano; cos 3θ a partir de De Moivre.",
+    d: "De Moivre e a descrição das n raízes, com a prova de que são n e distintas.",
+    m: "Multiplique alguns números por i, conjecture que é um giro, demonstre a regra do módulo e do argumento e ache as raízes cúbicas de 8.",
+    f: "Quantas soluções tem zⁿ = 1, e que figura elas formam?" },
+  "Funções exponencial e logarítmica": {
+    x: "Dobras do papel; juros compostos cada vez mais frequentes, até o número e; a meia-vida de um remédio, com o logaritmo dando o tempo.",
+    d: "A caracterização da exponencial pela equação funcional, dos racionais aos reais.",
+    m: "Compare crescimento linear e exponencial numa tabela, isole a propriedade f(x + y) = f(x)f(y), demonstre a caracterização e aplique à meia-vida.",
+    f: "O que quer dizer 2 elevado a √2?" },
+  "Resolução de problemas no ensino de matemática": {
+    x: "Os quadrados no tabuleiro; o problema dos apertos de mão; um problema aberto, com mais de uma resposta certa.",
+    d: "A fundamentação: Pólya, as três abordagens e o que a pesquisa em educação matemática diz sobre elas, com referências.",
+    m: "Resolva o tabuleiro com a turma, discuta duas estratégias, formalize a soma de quadrados e feche nomeando as etapas que foram usadas.",
+    f: "O que você faria com um aluno que achou a resposta certa por um caminho errado?" },
 };

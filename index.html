@@ -11,7 +11,7 @@
 <meta name="description" content="Willian Velasco, matemático. Pesquisa em ações parciais, categorias inversas e álgebras de Hopf. Trabalhos, aulas e recomendações.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261229q">
+<link rel="stylesheet" href="assets/style.css?v=20261229r">
 <link rel="alternate" type="application/rss+xml" title="Willian Velasco: novidades e textos" href="feed.xml">
 <link rel="canonical" href="https://willianvelasco.com.br/">
 <meta property="og:type" content="profile">
@@ -355,25 +355,29 @@
 
     <h2 class="sec">Para se preparar</h2>
     <p class="larg">No projeto Variáveis ocultas há dicas para quem vai fazer concurso. Nos guias de estudo estão os livros e outros materiais que usei, por assunto.</p>
-    <p class="botoes"><a class="btn" href="#trabalhos" data-ir="vo-estudar" data-abre="1">Como estudar para concursos</a> <a class="btn" href="#guias">Guias de estudo</a></p>
+    <p class="botoes"><a class="btn" href="#trabalhos" data-ir="vo-estudar" data-abre="1">Como estudar para concursos</a> <a class="btn" href="#trabalhos" data-ir="vo-memorial" data-abre="1">Memorial e projeto de pesquisa</a> <a class="btn" href="#trabalhos" data-ir="vo-plano-aula" data-abre="1">Plano de aula, com modelo</a> <a class="btn" href="#guias">Guias de estudo</a></p>
 
     <h2 class="sec" id="pontos">Referências para o seu ponto</h2>
-    <p class="larg">Está perdido e não sabe por onde começar? Escreva o ponto que caiu no edital e veja uma sugestão de caminho.</p>
+    <p class="larg">Está perdido e não sabe por onde começar? Escreva qualquer tema de matemática e veja uma sugestão de caminho.</p>
     <details class="txt" id="ponto-como" open><summary>Como este buscador funciona</summary><div class="corpo">
+      <p>Você pode digitar qualquer tema. O buscador compara o que você escreveu com uma lista de <span id="ponto-n">84</span> temas comuns em concursos, que está guardada aqui no site, e avisa em qual destes casos você está:</p>
       <ul>
-        <li><strong>O que ele faz:</strong> procura o que você escreveu numa lista fixa de pontos comuns em concursos de matemática. Para cada ponto há um exemplo que foge do comum, um esqueleto do texto, parágrafo a parágrafo, sugestões para a aula didática, resumos e livros. Se o ponto não está na lista, aparecem buscas prontas em outros lugares.</li>
-        <li><strong>De onde ele vem:</strong> é baseado nas minhas <a href="#trabalhos" data-ir="vo-estudar" data-abre="1">dicas de estudo</a> e influenciado pelo meu jeito de estudar e escrever. A marca <span class="tag">usei</span> indica o material que estava nas minhas pastas de estudo para concursos.</li>
-        <li><strong>O que ele não é:</strong> uma receita. Cada pessoa tem uma maneira de estudar, e a sua pode ser bem diferente da minha. Use o que servir e deixe o resto. Se você estiver muito perdido, ele pode ser uma ajuda para dar o primeiro passo.</li>
-        <li><strong>Antes da prova:</strong> os exemplos, os esqueletos e as sugestões de aula foram escritos com a ajuda de IA. Confira tudo nas fontes e escreva um texto que seja seu.</li>
+        <li><strong>O tema está na lista:</strong> aparece material pronto e específico. O que não pode faltar, o erro comum, um exemplo que foge do comum, um esqueleto do texto, perguntas da banca, sugestões para a aula didática, resumos e livros.</li>
+        <li><strong>O tema não está na lista:</strong> aparecem buscas prontas em outros lugares e um modelo geral de texto e de aula, para um teorema, um conceito ou um método. O modelo é o mesmo para todos os temas desse tipo: o conteúdo quem põe é você. Se houver temas parecidos na lista, eles aparecem antes.</li>
       </ul>
+      <p><strong>O que ele não faz:</strong> não pesquisa na internet sozinho, não escreve o ponto por você e não é uma receita. Ele é baseado nas minhas <a href="#trabalhos" data-ir="vo-estudar" data-abre="1">dicas de estudo</a> e influenciado pelo meu jeito de estudar e escrever. Cada pessoa tem uma maneira de estudar, e a sua pode ser bem diferente. Se você estiver muito perdido, ele pode ser uma ajuda para dar o primeiro passo.</p>
+      <p><strong>Antes da prova:</strong> os textos de cada tema, os modelos e as sugestões de aula foram escritos com a ajuda de IA. Confira tudo nas fontes e escreva um texto que seja seu. A marca <span class="tag">usei</span> indica o material que estava nas minhas pastas de estudo para concursos.</p>
     </div></details>
     <form class="busca-ponto" id="ponto-form" role="search">
-      <label for="ponto-q">Ponto do edital</label>
+      <label for="ponto-q">Escreva o tema, como está no edital</label>
       <input type="search" id="ponto-q" list="ponto-lista" placeholder="multiplicadores de Lagrange" autocomplete="off">
       <datalist id="ponto-lista"></datalist>
     </form>
-    <div class="filtros" id="ponto-sug" role="group" aria-label="Exemplos de pontos"></div>
-    <div id="ponto-res" aria-live="polite"></div>
+    <p class="nota">Exemplos. O último não está na lista, para você ver a diferença:</p>
+    <div class="filtros" id="ponto-sug" role="group" aria-label="Exemplos de temas"></div>
+    <details class="txt" id="ponto-todos"></details>
+    <p id="ponto-status" role="status"></p>
+    <div id="ponto-res"></div>
 
     <h2 class="sec">Onde mais procurar</h2>
     <p class="larg">O Diário Oficial da União cobre as universidades e os institutos federais. As estaduais e as particulares publicam em outros lugares, que vale visitar:</p>
@@ -495,13 +499,15 @@
 
 <script src="assets/data.js?v=20261229k"></script>
 <script src="assets/textos.js?v=20261223b"></script>
-<script src="assets/guias.js?v=20261229q"></script>
+<script src="assets/guias.js?v=20261229r"></script>
 <script src="assets/estudo.js?v=20261216zl"></script>
 <script src="assets/brasil.js?v=20261215"></script>
-<script src="assets/pontos.js?v=20261229q"></script>
-<script src="assets/esqueletos.js?v=20261229q"></script>
-<script src="assets/aulas.js?v=20261229q"></script>
-<script src="assets/app.js?v=20261229q"></script>
+<script src="assets/pontos.js?v=20261229r"></script>
+<script src="assets/esqueletos.js?v=20261229r"></script>
+<script src="assets/aulas.js?v=20261229r"></script>
+<script src="assets/completos.js?v=20261229r"></script>
+<script src="assets/tema-novo.js?v=20261229r"></script>
+<script src="assets/app.js?v=20261229r"></script>
 <script src="assets/contador.js?v=20261215"></script>
 </body>
 </html>

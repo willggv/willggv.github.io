@@ -459,4 +459,145 @@ const ESQUELETOS = {
     "Teorema de Euler: um grafo conexo tem um circuito que passa uma vez por cada aresta se, e só se, todos os graus são pares. Volte às pontes e responda.",
     "Uma direção é contar entradas e saídas em cada vértice. Na outra, tome um circuito, retire as suas arestas e emende circuitos no que sobrou, por indução. Comente que passar uma vez por cada vértice é um problema muito mais difícil.",
   ],
+  // Acrescentados em 29/12/2026
+  "Equações diferenciais parciais: calor, onda e Laplace": [
+    "Uma barra com as pontas em temperatura zero: como o calor inicial se distribui com o tempo? Diga que a resposta vai pedir séries de Fourier.",
+    "Equação linear de segunda ordem, condição inicial e condição de fronteira. Mostre as três equações, uma linha de interpretação para cada uma e uma solução simples.",
+    "O princípio da superposição e o problema de autovalor X″ + λX = 0 com X(0) = X(L) = 0, cujas soluções são os senos.",
+    "Para dado inicial contínuo, de classe C¹ por partes e nulo nas pontas, a série com senos e exponenciais decrescentes resolve o problema do calor, e a solução é única.",
+    "Separe as variáveis, use Fourier no dado inicial, justifique a derivação termo a termo para t > 0 pelas exponenciais e termine com a unicidade, pelo princípio do máximo ou pela energia."
+  ],
+  "Transformada de Laplace": [
+    "Um circuito ou uma mola que recebe uma força ligada de repente. Pergunte como tratar uma força descontínua sem resolver por pedaços.",
+    "A transformada como integral imprópria, funções contínuas por partes e de ordem exponencial. Calcule a de e^(at) e diga por que a de e^(t²) não existe.",
+    "Linearidade, deslocamentos e a transformada da derivada, com a integração por partes que faz aparecer f(0).",
+    "O Teorema da Convolução ou o da unicidade: funções contínuas de ordem exponencial com a mesma transformada são iguais. Escolha um e diga onde a ordem exponencial é usada.",
+    "Para a convolução, escreva o produto como integral dupla, troque a ordem com Fubini, justificado pela convergência absoluta, e faça a mudança de variável."
+  ],
+  "Estabilidade de equilíbrios e funções de Lyapunov": [
+    "Um pêndulo parado embaixo e um parado em cima: os dois estão em equilíbrio, mas só um volta quando empurrado. Diga que o texto vai transformar isso em definição.",
+    "Equilíbrio, estabilidade e estabilidade assintótica. Exemplos no plano: centro, foco e sela, dizendo qual é qual.",
+    "O caso linear, pelas partes reais dos autovalores, e a linearização de um campo num equilíbrio.",
+    "Se V tem mínimo estrito no equilíbrio e não cresce ao longo das órbitas, ele é estável. Se V decresce estritamente fora dele, é assintoticamente estável. Diga o que se perde sem o mínimo estrito.",
+    "Tome o mínimo de V numa esfera pequena, que é positivo por compacidade, e mostre que uma órbita que começa com V menor que ele não atravessa a esfera."
+  ],
+  "Espaços de Hilbert": [
+    "No plano, o ponto de uma reta mais próximo de outro é o pé da perpendicular. Pergunte se isso continua valendo num espaço de funções.",
+    "Produto interno, norma associada e completude. Exemplos: ℝⁿ, ℓ² e L². Não exemplo: funções contínuas com a norma da integral.",
+    "Cauchy–Schwarz, identidade do paralelogramo e o complemento ortogonal.",
+    "O teorema da projeção: num convexo fechado e não vazio há um único ponto mais próximo. Como consequência, a representação de Riesz. Mostre o que falha sem fechado ou sem completude.",
+    "Tome uma sequência minimizante e use o paralelogramo para mostrar que ela é de Cauchy. Para Riesz, use um vetor ortogonal ao núcleo do funcional."
+  ],
+  "Teorema de Hahn–Banach": [
+    "Em dimensão finita, há funcionais de sobra: basta usar as coordenadas. Pergunte se um espaço normado qualquer tem algum funcional contínuo não nulo.",
+    "Funcional linear, funcional sublinear, dual topológico e norma do funcional. Exemplo: a avaliação em um ponto em C[0, 1].",
+    "A extensão de um subespaço para outro com uma dimensão a mais, com a escolha do valor no vetor novo.",
+    "Todo funcional num subespaço, dominado por um sublinear, estende-se ao espaço inteiro com a mesma dominação. Comente a versão com norma e que a extensão em geral não é única.",
+    "Faça o passo de uma dimensão, ordene as extensões e aplique o Lema de Zorn. Termine mostrando que o elemento maximal está definido no espaço todo."
+  ],
+  "Interpolação polinomial": [
+    "Três medidas de temperatura ao longo do dia: que valor supor para um horário sem medida? Diga que o texto procura um polinômio que passe pelos dados.",
+    "Nós, polinômio interpolador e os polinômios básicos de Lagrange. Faça o caso de dois pontos, que é a reta.",
+    "A matriz de Vandermonde ou os polinômios de Lagrange como base; as diferenças divididas de Newton.",
+    "Existe um único polinômio de grau no máximo n por n + 1 pontos com abscissas distintas, e o erro é dado pela derivada de ordem n + 1. Mostre o que falha com abscissas repetidas.",
+    "Existência pela fórmula de Lagrange e unicidade pelo número de raízes. Para o erro, aplique o Teorema de Rolle várias vezes a uma função auxiliar."
+  ],
+  "Integração numérica": [
+    "A integral de e^(−x²) não tem primitiva elementar, mas aparece em toda tabela da normal. Pergunte como esses números foram calculados.",
+    "Fórmula de quadratura, nós, pesos e grau de exatidão. Mostre o trapézio e Simpson num mesmo exemplo.",
+    "As regras como integral do polinômio interpolador, e a passagem para as regras compostas.",
+    "O erro do trapézio composto é da ordem de h², para f de classe C², e o de Simpson, da ordem de h⁴, para f de classe C⁴. Diga o que acontece com √x perto de zero.",
+    "Integre o erro da interpolação num subintervalo, use o valor médio para integrais e some, com o valor intermediário para juntar as derivadas."
+  ],
+  "Métodos numéricos para equações diferenciais ordinárias": [
+    "A maior parte das equações diferenciais não tem solução em fórmula. Mostre um problema de valor inicial e pergunte como fazer uma tabela de valores da solução.",
+    "Malha, passo, método de um passo, erro local e erro global. O método de Euler, com um desenho da poligonal.",
+    "Consistência e uma desigualdade discreta do tipo Gronwall. Mostre o erro local de Euler por Taylor.",
+    "Se f é Lipschitz na segunda variável e a solução é de classe C², o erro global de Euler é limitado por uma constante vezes h. Comente a ordem 4 do Runge–Kutta clássico.",
+    "Escreva a recorrência do erro, some a contribuição de cada passo e use a desigualdade discreta. Mostre onde entra a constante de Lipschitz."
+  ],
+  "Espaços topológicos e topologia quociente": [
+    "Uma tira de papel com as pontas coladas vira um cilindro ou uma faixa de Möbius. Pergunte que topologia o objeto colado deve ter.",
+    "Topologia, base e continuidade; relação de equivalência, projeção e topologia quociente. Exemplo: o intervalo com as pontas identificadas. Não exemplo: um quociente que não é de Hausdorff.",
+    "A propriedade universal: uma função no quociente é contínua se, e somente se, a composta com a projeção é contínua.",
+    "Se X é compacto, Y é de Hausdorff e f de X em Y é contínua e sobrejetiva, então Y é homeomorfo ao quociente de X pela relação f(x) = f(x′). Mostre o que falha sem compacidade.",
+    "Passe f ao quociente pela propriedade universal, note que ela é bijetiva e use que bijeção contínua de compacto em Hausdorff é homeomorfismo."
+  ],
+  "Funcionais lineares e espaço dual": [
+    "Uma equação linear como 2x − y + 3z = 0 pode ser vista como um plano ou como uma função. Diga que o texto vai levar a sério a segunda leitura.",
+    "Funcional linear, espaço dual e anulador. Exemplos: coordenadas, traço, avaliação e integral. Não exemplo: a norma.",
+    "O núcleo de um funcional não nulo é um hiperplano; a construção da base dual.",
+    "Em dimensão finita, a base dual é base do dual, dim W + dim W⁰ = dim V, e V é naturalmente isomorfo ao bidual. Comente por que o isomorfismo com o dual depende de escolhas.",
+    "Defina os funcionais da base dual, mostre independência aplicando nos vetores da base e geração pelos valores. Para o bidual, use a avaliação e compare dimensões."
+  ],
+  "Vetores, retas e planos": [
+    "Dois aviões seguem em linha reta: as rotas se cruzam? Eles colidem? Diga que são perguntas diferentes e que vetores separam as duas.",
+    "Vetor, soma e produto por escalar; produto escalar e vetorial, com o significado geométrico. Mostre um exemplo numérico de cada.",
+    "Equação vetorial e paramétrica da reta, equação geral do plano e o vetor normal.",
+    "As posições relativas de duas retas no espaço, decididas pelas direções e pelo produto misto. Se preferir, a fórmula da distância de um ponto a um plano.",
+    "Separe em direções paralelas ou não e, no segundo caso, use o produto misto com o vetor que liga as retas: ele é zero exatamente quando elas são coplanares."
+  ],
+  "Variedades diferenciáveis": [
+    "Um mapa da Terra nunca mostra tudo sem distorcer, mas um atlas resolve. Diga que a definição de variedade é essa ideia escrita com cuidado.",
+    "Carta, atlas, mudança de coordenadas suave e estrutura diferenciável. Exemplos: esfera e espaço projetivo. Não exemplo: duas retas que se cruzam.",
+    "Funções suaves entre variedades, espaço tangente e derivada.",
+    "O teorema do valor regular: se c é valor regular de f, a pré-imagem de c, quando não vazia, é subvariedade de dimensão igual à diferença das dimensões. Mostre xy = 0 como o que pode falhar.",
+    "Leia f em cartas, aplique a forma local das submersões, que vem da função implícita, e obtenha as cartas da pré-imagem."
+  ],
+  "Formas diferenciais e Teorema de Stokes": [
+    "Os teoremas de Green, Gauss e Stokes dizem a mesma coisa com notações diferentes. Prometa um só enunciado que contém os três.",
+    "Formas em ℝⁿ, produto exterior, derivada exterior e pullback, com um exemplo em ℝ². Diga o que é orientação e bordo.",
+    "d² = 0, o pullback comuta com d, e a mudança de variáveis para integrais de formas.",
+    "Se M é compacta, orientada, com bordo, e ω é suave de grau dim M − 1, a integral de dω em M é a de ω no bordo. Mostre com a forma do ângulo que não se pode tirar a origem de graça.",
+    "Use partição da unidade para reduzir ao semiespaço. Ali, integre cada termo pelo Teorema Fundamental do Cálculo e veja que só sobra o do bordo."
+  ],
+  "Equações diofantinas": [
+    "De quantas maneiras dá para pagar uma conta só com notas de 5 e de 20? E uma conta de 32? Diga que o texto procura soluções inteiras.",
+    "Equação diofantina, solução particular e solução geral. Exemplo: 5x + 20y = 35. Sem solução: 5x + 20y = 32.",
+    "Bézout e o algoritmo de Euclides, que dão a solução particular.",
+    "ax + by = c, com a e b não ambos nulos, tem solução se, e somente se, o mdc de a e b divide c, e aí se conhecem todas. Se quiser ir além, descreva as ternas pitagóricas primitivas.",
+    "A ida é direta. Na volta, multiplique Bézout. Para a solução geral, subtraia duas soluções e use que a/d e b/d são primos entre si."
+  ],
+  "Contagem e princípio da casa dos pombos": [
+    "Em uma cidade grande, há duas pessoas com o mesmo número de fios de cabelo. Diga que dá para garantir isso sem contar os fios de ninguém.",
+    "Princípios aditivo e multiplicativo, combinações e a casa dos pombos. Dê um exemplo em que a ordem importa e um em que não importa.",
+    "A contagem dupla e a versão geral da casa dos pombos.",
+    "A casa dos pombos, na versão geral: com mais de kn objetos em n caixas, alguma caixa tem pelo menos k + 1. Se preferir, o binômio de Newton ou a inclusão e exclusão.",
+    "Suponha o contrário e some as caixas. Depois mostre a escolha das “casas” num problema que não é óbvio, porque é ali que está a dificuldade."
+  ],
+  "Probabilidade condicional e independência": [
+    "Um exame deu positivo. Qual é a chance de a pessoa estar doente? Peça um palpite antes de qualquer conta.",
+    "Espaço de probabilidade, eventos, probabilidade condicional e independência. Use dois dados como exemplo.",
+    "A regra do produto e a probabilidade total, com uma árvore ou uma tabela.",
+    "O Teorema de Bayes, com as hipóteses de uma partição em eventos de probabilidade positiva. Mostre como a resposta muda quando a doença é mais comum.",
+    "Escreva a interseção de duas maneiras e divida. A prova é curta, então gaste o tempo na interpretação."
+  ],
+  "Variáveis aleatórias e teoremas limite": [
+    "Uma moeda lançada mil vezes dá perto de metade de caras, mas quase nunca exatamente metade. Diga que o texto explica as duas coisas.",
+    "Variável aleatória, distribuição, esperança e variância. Exemplos: Bernoulli e binomial. Diga em que sentido uma sequência de variáveis converge.",
+    "Linearidade da esperança, variância da soma de independentes e a desigualdade de Chebyshev.",
+    "A Lei Fraca dos Grandes Números para variáveis independentes, de mesma distribuição e variância finita. Depois, o enunciado do Teorema Central do Limite, dizendo o que cada um acrescenta.",
+    "Calcule a variância da média, que cai como 1/n, e aplique Chebyshev. Para o Teorema Central do Limite, explique a ideia pelas funções características."
+  ],
+  "Números complexos": [
+    "A fórmula de Cardano para x³ = 15x + 4 passa por √−121, mas a equação tem a solução 4. Pergunte como contas com um número “impossível” dão um resultado certo.",
+    "ℂ como pares de reais, com soma e produto; conjugado, módulo e argumento. Faça um produto nas duas formas.",
+    "A multiplicação como rotação com dilatação, a partir das fórmulas do seno e do cosseno da soma.",
+    "A fórmula de De Moivre e as n raízes de um complexo não nulo, que formam um polígono regular. Diga o que acontece com o zero.",
+    "Indução para De Moivre. Para as raízes, iguale módulos e argumentos a menos de 2π e mostre que há exatamente n distintas."
+  ],
+  "Funções exponencial e logarítmica": [
+    "Uma folha dobrada 42 vezes, se fosse possível, passaria da distância da Terra à Lua. Use isso para mostrar como o crescimento por fatores engana a intuição.",
+    "O logaritmo como área sob 1/x ou a exponencial como limite por racionais. Escolha uma e diga por que a outra leva ao mesmo lugar.",
+    "Monotonicidade, continuidade e a existência da função inversa.",
+    "A exponencial de base a é a única função contínua não nula com f(x + y) = f(x)f(y) e f(1) = a, para a > 0. Diga que, sem a continuidade, há outras.",
+    "Mostre que f é positiva, calcule nos naturais, inteiros e racionais e passe aos reais pela continuidade e pela densidade de ℚ."
+  ],
+  "Resolução de problemas no ensino de matemática": [
+    "Comece por um problema que o leitor possa tentar, como o número de quadrados num tabuleiro 8 × 8, e só depois diga por que ele serve para ensinar.",
+    "Problema e exercício; ensinar para, sobre e por meio da resolução de problemas. Dê um exemplo de cada um.",
+    "As quatro etapas de Pólya e o papel do professor em cada uma.",
+    "No lugar de um teorema, defenda uma tese: por exemplo, que o problema pode vir antes do conteúdo. Cite quem sustenta isso e diga em que condições funciona.",
+    "Sustente a tese com uma sequência de aula: o problema, o trabalho em grupo, a discussão das estratégias, a formalização e a avaliação. Antecipe duas respostas erradas e o que fazer com elas."
+  ],
 };
