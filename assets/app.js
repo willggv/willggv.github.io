@@ -137,10 +137,12 @@
     setTimeout(() => (e.target.textContent = "Copiar e-mail"), 2000);
   });
   document.querySelectorAll(".email-o").forEach((a) => { a.textContent = PERFIL.email; a.href = "mailto:" + PERFIL.email; });
+  // Miniaturas de slides: cada uma abre o PDF na página correspondente
+  const slidesDe = (s) => `<div class="slides">${s.itens.map(([n, t]) => `<a href="${esc(s.pdf)}#page=${n}"><img src="${esc(s.pasta)}/slide-${String(n).padStart(2, "0")}.webp" width="900" height="506" alt="Slide ${n}: ${esc(t)}" loading="lazy"></a>`).join("")}</div><p class="leg">Alguns slides da apresentação. Clique em um deles para abrir o PDF.</p>`;
   if (ORIENTANDOS.length) {
     $("#orientandos-bloco").hidden = false;
     $("#orientandos").innerHTML = ORIENTANDOS.map((o) => `<li class="orientando">
-      ${o.foto ? `<figure><img src="${esc(o.foto)}" alt="${esc(o.legenda || o.nome)}" loading="lazy"><figcaption>${esc(o.legenda || "")}</figcaption></figure>` : ""}
+      ${o.foto ? `<figure><img src="${esc(o.foto)}" alt="${esc(o.legenda || o.nome)}" loading="lazy"><figcaption>${esc(o.legenda || "")}</figcaption>${o.slides ? slidesDe(o.slides) : ""}</figure>` : ""}
       <div>
         <p class="rot">${esc(o.nivel)} · ${esc(o.inst)} · ${esc(o.ano)}</p>
         <h3>${esc(o.nome)}</h3>

@@ -354,3 +354,10 @@ main,.rodape{zoom:var(--zoom,1)}
 .convite .rot{margin:0;font-size:14px;color:inherit;opacity:.8}
 .convite .ver{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .convite:hover .ver{text-decoration-thickness:2px}
+
+/* miniaturas dos slides, no box de cada orientando */
+.slides{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.slides a{display:block;border-radius:6px;outline-offset:2px}
+.slides img{border:1px solid var(--linha);transition:opacity .2s}
+.slides a:hover img{opacity:.85}
+.orientando .leg{color:var(--mute);font-size:14px;margin:6px 0 0}
