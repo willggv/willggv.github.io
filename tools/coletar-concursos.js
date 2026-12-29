@@ -88,7 +88,7 @@ const NAO_ABRE = /resultado|homologa|convoca|extrato|contrato|aditivo|nomea|resc
 const MAT = /(?<!\b(?:modelagem|modelagens|linguagem|formulacao|notacao|logica|fisica|ferramenta|expressao) )\bmatematica\b/;
 const FORMACAO = "(?:graduac|graduad|licenciat|bacharel|mestr|doutor|especializa|formac|titulac|diploma)";
 // Matemática como área da vaga: "área: Matemática", "Departamento de Matemática", ou no início de uma célula de tabela.
-const AREA = new RegExp(String.raw`(?:\b(?:area|disciplina|materia|setor|departamento|instituto|faculdade|curso|unidade)s?\b(?:(?!${FORMACAO})[^.;|]){0,90}|\|\s*(?:(?:educacao|ensino de|\d+[.) -]*)\s*)?)${MAT.source}(?!\s*(?:ou|,)\s)`);
+const AREA = new RegExp(String.raw`(?:\b(?:area|disciplina|materia|setor|departamento|instituto|faculdade|curso|unidade)s?\b(?:(?!${FORMACAO})[^.;|]){0,90}|\|\s*(?:(?:educacao|ensino de|\d+[.) -]*)\s*)?)${MAT.source}(?!\s+ou\b|\s*(?:computacional\s+|aplicada\s+)?e\s+${FORMACAO})`);
 
 function classificar(item, texto) {
   const titulo = norm(item.titulo);
