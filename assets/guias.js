@@ -123,6 +123,14 @@ const VARIAVEIS_DICAS = [
 <li>Toda regra tem exceção: uma vez, na semana da prova, deu um estalo, mudei um ponto inteiro, e foi justo esse que caiu.</li>
 </ul>
 
+<h4>Conheça a instituição e a banca</h4>
+<p>Conhecer o lugar é parte importante do estudo, tanto quanto preparar os pontos.</p>
+<ul>
+<li><strong>A instituição:</strong> veja os cursos que ela oferece, as disciplinas que o departamento atende, se há pós-graduação e quais são os grupos de pesquisa.</li>
+<li><strong>A banca:</strong> quando os nomes saírem, estude a especialidade de cada professor. Isso ajuda a escolher exemplos e aplicações e a imaginar as perguntas.</li>
+<li><strong>Quem está lá:</strong> se possível, fale com um amigo que seja aluno ou professor do lugar, ou mande um e-mail a alguém que <strong>não esteja na banca</strong>. Apresente-se, diga que vai fazer o concurso e peça dicas.</li>
+</ul>
+
 <h4>Conselhos dos professores Marcelo Muniz Alves e Eliezer Batista</h4>
 <p><strong>As dicas a seguir foram dadas pelos professores Marcelo Muniz Alves e Eliezer Batista.</strong> Eles as escreveram para mim, a partir de concursos que fiz e dos erros que cometi. Aqui eu combino e resumo o que os dois disseram.</p>
 <p>Adivinhar o que a banca quer é difícil, e o edital ajuda pouco. Na prova escrita, vale equilibrar o tempo entre demonstrações e exemplos ou aplicações. Uma demonstração completa rende uma boa nota, mas uma demonstração quase completa, que mostra o que você sabe e vem com um exemplo interessante, pode render mais; se o exemplo foge do esperado, mais ainda. Ele não precisa ser exótico: no ponto de máximos e mínimos, dá para fazer o básico sobre pontos críticos, passar aos multiplicadores de Lagrange e, com eles, provar o Teorema Espectral para matrizes simétricas. O que cansa a banca é ler a mesma prova muitas vezes. Muitos candidatos “psicografam” o mesmo livro, com a mesma notação e a mesma aplicação de sempre, como a existência e unicidade de soluções de EDOs no Teorema do Ponto Fixo.</p>
