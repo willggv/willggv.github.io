@@ -232,5 +232,8 @@ const VARIAVEIS_DICAS = [
 <li><strong>Na defesa:</strong> comece por uma coisa boa, leve poucas perguntas, as que rendem conversa, e termine por outra coisa boa. Os erros de digitação vão por escrito.</li>
 <li><strong>Por escrito:</strong> entregue as anotações organizadas ao aluno e ao orientador, com os pontos importantes separados dos detalhes.</li>
 <li><strong>Depois:</strong> deixe claro o que é correção necessária e o que é sugestão, e fique à disposição para conversar.</li>
-</ul>` },
+</ul>
+
+<h4>Antes da defesa: mande as perguntas</h4>
+<p>Se possível, é de bom tom enviar ao aluno, alguns dias antes da defesa, as suas considerações e as perguntas que você pretende fazer. Assim ele pode se preparar e chega sem medo.</p>` },
 ];
