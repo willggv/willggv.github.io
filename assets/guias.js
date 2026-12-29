@@ -88,6 +88,7 @@ const CONCURSOS_FONTES = [
   ["IME-USP", "https://www.ime.usp.br/category/concursos/", "concursos do Instituto de Matemática e Estatística"],
   ["Unicamp", "https://www.sg.unicamp.br/concursos/?status=abertos", "concursos docentes abertos, na Secretaria Geral"],
   ["IMECC-Unicamp", "https://www.ime.unicamp.br/en/administracao/concursos-processos-seletivos/abertos", "concursos e processos seletivos do instituto"],
+  ["UENP", "https://uenp.edu.br/", "site da universidade, com os editais da Pró-Reitoria de Recursos Humanos"],
   ["UEM", "https://prh.uem.br/res/em-andamento-docentes", "processos seletivos para docentes em andamento"],
   ["Unioeste", "https://concursos.unioeste.br/concurso", "concursos públicos e processos seletivos"],
   ["PCI Concursos", "https://www.pciconcursos.com.br/vagas/professor-matematica", "vagas de professor de matemática em todo o país e em todos os níveis"],

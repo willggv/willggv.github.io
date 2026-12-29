@@ -338,7 +338,7 @@
         <div>
           <p class="tit"><span class="tag">${i.tipo === "concurso" ? "Concurso" : "Processo seletivo"}</span>${i.ebtt ? `<span class="tag">EBTT</span>` : ""}${esc(i.inst)}${i.sigla ? ` (${esc(i.sigla)}${i.uf ? ", " + esc(i.uf) : ""})` : ""}</p>
           <p class="meta">${esc(i.titulo)}</p>
-          <p class="meta">${i.prazo ? `Inscrições até ${br(i.prazo)}, ${falta(i.prazo)}` : "Prazo não identificado: veja o edital"} · publicado em ${br(i.publicado)}${i.aderencia === "formacao" ? " · Matemática entre as formações" : ""}</p>
+          <p class="meta">${i.prazo && i.inicio > hoje ? `Inscrições de ${br(i.inicio)} a ${br(i.prazo)}` : i.prazo ? `Inscrições até ${br(i.prazo)}, ${falta(i.prazo)}` : "Prazo não identificado: veja o edital"} · publicado em ${br(i.publicado)}${i.aderencia === "formacao" ? " · Matemática entre as formações" : ""}</p>
           ${i.trecho ? `<details class="abstract"><summary>Trecho do edital</summary><p>${esc(i.trecho)}</p></details>` : ""}
           <div class="lks">${url(i.url) ? lk("Edital", i.url) : ""}${url(i.prorrogado) ? lk("Prorrogação", i.prorrogado) : ""}</div>
         </div>
