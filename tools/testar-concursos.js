@@ -46,4 +46,5 @@ assert.strictEqual(lista[0].prazo, "2027-01-15");
 assert.strictEqual(lista[0].tipo, "selecao");
 assert.strictEqual(c.processar([], lista, "2027-03-01").lista.length, 0, "vencidos saem da lista");
 assert.match(c.trechoDe("Vaga na área de Matemática, em Curitiba"), /área de Matemática/);
+assert.deepStrictEqual(c.arquivosDoDia('<a href="?p=2026-12-28&dl=2026-12-28-DO3.zip">2026-12-28-DO3.zip</a> 2026-12-28-DO1.zip 2026-12-24-DO3.zip', "2026-12-28"), ["2026-12-28-DO3.zip"]);
 console.log("ok");

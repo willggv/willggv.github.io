@@ -10,7 +10,8 @@
 //   --dias N    relê os últimos N dias (o INLABS guarda 4 meses)
 //   --simular   mostra o que acharia, sem gravar nada
 //
-// Se o INLABS falhar ou mudar de formato, o script termina com erro e não toca nos dados já gravados.
+// Se um arquivo não vier, o dia fica em "pendentes" e é tentado de novo na próxima coleta.
+// Se o INLABS cair ou mudar de formato, o script termina com erro e não toca nos dados já gravados.
 const fs = require("fs");
 const path = require("path");
 const os = require("os");
@@ -18,8 +19,8 @@ const { execFileSync } = require("child_process");
 const { INSTITUICOES } = require("./instituicoes.js");
 
 const INLABS = "https://inlabs.in.gov.br/";
-const SECOES = ["DO3", "DO3E"]; // Seção 3 e as suas edições extras
 const DIAS_INICIAIS = 60;       // primeira coleta
+const DIAS_TENTANDO = 10;       // por quanto tempo insiste num arquivo que o INLABS não entregou
 const DIAS_SEM_PRAZO = 30;      // por quanto tempo fica na lista um edital cujo prazo não foi lido
 
 // ---------- texto ----------
@@ -163,13 +164,22 @@ async function entrar() {
   return c;
 }
 
-// XML de uma seção num dia, ou null se não houve edição.
-async function baixarEdicao(cookie, dia, secao) {
-  const r = await pedir(`${INLABS}index.php?p=${dia}&dl=${dia}-${secao}.zip`, { headers: { Cookie: cookie, origem: "736372697074" } });
-  if (r.status === 404) return null;
-  if (!r.ok) throw new Error(`HTTP ${r.status} ao baixar ${dia}-${secao}`);
+const comSessao = (cookie) => ({ headers: { Cookie: cookie, origem: "736372697074" } });
+
+// Arquivos da Seção 3 num dia: DO3 e, se houver, a edição extra DO3E.
+async function listarEdicoes(cookie, dia) {
+  const r = await pedir(`${INLABS}index.php?p=${dia}`, comSessao(cookie));
+  if (r.status === 404) return [];
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return arquivosDoDia(await r.text(), dia);
+}
+const arquivosDoDia = (html, dia) => [...new Set([...html.matchAll(/(\d{4}-\d\d-\d\d)-DO3E?\.zip/g)].filter((m) => m[1] === dia).map((m) => m[0]))];
+
+async function baixarEdicao(cookie, dia, nome) {
+  const r = await pedir(`${INLABS}index.php?p=${dia}&dl=${nome}`, comSessao(cookie));
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
   const zip = Buffer.from(await r.arrayBuffer());
-  if (zip.subarray(0, 2).toString() !== "PK") return null; // sem edição, vem uma página comum
+  if (zip.subarray(0, 2).toString() !== "PK") throw new Error("a resposta não é um zip")
   const arq = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "dou-")), "edicao.zip");
   fs.writeFileSync(arq, zip);
   try { return execFileSync("unzip", ["-p", arq, "*.xml"], { encoding: "utf8", maxBuffer: 2 ** 30 }); }
@@ -213,26 +223,33 @@ async function main() {
 
   console.log(`Diário Oficial da União, Seção 3, de ${de} a ${hoje}`);
   const cookie = await entrar();
-  const materias = [];
+  const materias = [], falhas = [];
   let edicoes = 0;
-  for (let dia = de; dia <= hoje; dia = somaDias(dia, 1)) for (const secao of SECOES) {
-    const xml = await baixarEdicao(cookie, dia, secao);
-    if (!xml) continue;
-    const l = lerMaterias(xml).filter((m) => m.publicado && m.url);
-    if (!l.length) throw new Error(`o XML de ${dia}-${secao} mudou de formato: nenhuma matéria lida`);
-    console.log(`  ${dia} ${secao}: ${l.length} matérias`);
-    edicoes++;
-    materias.push(...l);
+  const porLer = new Set((antes.pendentes || []).filter((d) => d < de && d >= somaDias(hoje, -DIAS_TENTANDO)));
+  for (let dia = de; dia <= hoje; dia = somaDias(dia, 1)) porLer.add(dia);
+  for (const dia of porLer) {
+    let nomes = [];
+    try { nomes = await listarEdicoes(cookie, dia); } catch (e) { falhas.push(dia); console.warn(`  ${dia}: ${e.message}`); continue; }
+    for (const nome of nomes) {
+      let xml;
+      try { xml = await baixarEdicao(cookie, dia, nome); } catch (e) { falhas.push(dia); console.warn(`  ${nome}: ${e.message}`); continue; }
+      const l = lerMaterias(xml).filter((m) => m.publicado && m.url);
+      if (!l.length) throw new Error(`o XML de ${nome} mudou de formato: nenhuma matéria lida`);
+      console.log(`  ${nome}: ${l.length} matérias`);
+      edicoes++;
+      materias.push(...l);
+    }
   }
-  if (!edicoes) throw new Error(`nenhuma edição entre ${de} e ${hoje}`);
+  if (!edicoes) throw new Error(`nenhuma edição lida entre ${de} e ${hoje}`);
+  if (falhas.length > edicoes) throw new Error(`${falhas.length} arquivos falharam e só ${edicoes} foram lidos; nada foi gravado`);
 
   const { lista, conta } = processar(materias, antes.itens, hoje);
   const abertos = lista.filter((i) => !i.prazo || i.prazo >= hoje);
   console.log(`${materias.length} matérias lidas. Descartadas:`, conta);
   console.log(`${abertos.length} editais em aberto`);
   if (simular) { for (const i of abertos) console.log(`- [${i.tipo}/${i.aderencia}] ${i.sigla || i.inst} · ${i.titulo.slice(0, 90)} · prazo ${i.prazo || "?"}\n    ${i.trecho}\n    ${i.url}`); return; }
-  fs.writeFileSync(arquivo, JSON.stringify({ atualizado: hoje, itens: lista }, null, 1) + "\n");
+  fs.writeFileSync(arquivo, JSON.stringify({ atualizado: hoje, pendentes: [...new Set(falhas)], itens: lista }, null, 1) + "\n");
 }
 
-module.exports = { prazoDe, classificar, trechoDe, lerMaterias, processar, instituicaoDe, numeroDoEdital, numerosDe };
+module.exports = { arquivosDoDia, prazoDe, classificar, trechoDe, lerMaterias, processar, instituicaoDe, numeroDoEdital, numerosDe };
 if (require.main === module) main().catch((e) => { console.error("ERRO: " + e.message); process.exit(1); });
