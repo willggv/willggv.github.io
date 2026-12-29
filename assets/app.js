@@ -496,7 +496,7 @@
   const rota = () => {
     const h = location.hash.slice(1);
     if (h === "projetos") { history.replaceState(null, "", "#trabalhos"); mostra("trabalhos"); irProjetos(); return; }
-    // Endereço direto das dicas, para compartilhar: #vo-estudar, #vo-memorial, #vo-plano-aula e #vo-bancas
+    // Endereço direto das dicas, para compartilhar: #vo-estudar, #vo-memorial, #vo-projeto, #vo-plano-aula e #vo-bancas
     if (VARIAVEIS_DICAS.some((g) => g.id === h)) { const d = document.getElementById(h); mostra("trabalhos"); d.open = true; setTimeout(() => d.scrollIntoView({ block: "start" }), 60); return; }
     if (h === "pontos") { mostra("concursos"); setTimeout(() => document.getElementById("pontos").scrollIntoView({ block: "start" }), 60); return; }
     const v = VIEWS.includes(h) ? h : "inicio";

@@ -384,3 +384,4 @@ main,.rodape{zoom:var(--zoom,1)}
 #ponto-todos h4{margin:1em 0 .4em;font-size:17px}
 #ponto-res h3{margin:1.2em 0 .5em}
 .tema-novo{border-top:1px solid rgba(127,127,127,.35);margin-top:14px}
+.lks + p{margin-top:.9em}

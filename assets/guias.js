@@ -138,7 +138,7 @@ const VARIAVEIS_DICAS = [
 <p>Para dominar um ponto, vale a piada do irreverente professor Eliezer: pergunte como o mineiro, <em>oncotô, doncovim, proncovô</em>. Brincadeira à parte, as três perguntas funcionam. <strong>Onde estou</strong> é o ponto central, quase sempre um teorema: saiba o enunciado, por que cada hipótese está ali, o que falha sem ela e o que sobra se for enfraquecida, e conheça a anatomia da demonstração, com os passos espinhosos e o lugar onde cada hipótese entra. <strong>De onde vim</strong> são as motivações, a história e os casos em que é fácil ver que o resultado vale. <strong>Para onde vou</strong> são as consequências e as aplicações em outras áreas da matemática e fora dela. Isso serve para a prova escrita, para a didática e para a vida de professor.</p>
 <p>Na prova didática, solte-se das anotações. Foi um dos meus erros: fiquei preso a elas. A aula deve sair de cabeça, mesmo que isso custe muitos ensaios. Mesmo num tema básico, mostre que sabe mais do que está expondo: traga exemplos além dos essenciais e aponte a ligação com um tópico mais avançado, sem precisar entrar em detalhes. Faça isso com prudência, cuidando do tempo, sem fugir do tema e sem complicar demais. E conheça a instituição: essa expectativa é de universidades grandes, enquanto num instituto federal ou na UTFPR é provável que a banca queira ver sobretudo a sua didática.</p>
 <p>No memorial, explique o seu problema de pesquisa com profundidade, além do anedótico, mas com clareza para uma banca que não é da sua área. No meu caso, a apresentação ficou mais perto da propaganda do que da parte técnica. Mostre também independência do orientador e da tese: quais ideias são suas, que problemas você quer resolver e por quê, dentro de um projeto maior e com colaboradores além do ex-orientador. Dose o tempo dado às outras atividades, e publique os artigos do doutorado o quanto antes: não ter publicado os meus pesou contra mim.</p>
-<p>Há um roteiro para cada documento em <a href="#trabalhos" data-ir="vo-memorial" data-abre="1">Como preparar o memorial e o projeto de pesquisa</a> e em <a href="#trabalhos" data-ir="vo-plano-aula" data-abre="1">Como fazer um plano de aula</a>.</p>
+<p>Há um roteiro para cada documento em <a href="#trabalhos" data-ir="vo-memorial" data-abre="1">Como preparar o memorial e o plano de trabalho</a>, em <a href="#trabalhos" data-ir="vo-projeto" data-abre="1">Como escrever um projeto de pesquisa</a> e em <a href="#trabalhos" data-ir="vo-plano-aula" data-abre="1">Como fazer um plano de aula</a>.</p>
 
 <h4>Um exemplo de preparação: o Teorema Espectral com multiplicadores de Lagrange</h4>
 <p>Esta dica é do professor Marcelo: usar os multiplicadores de Lagrange para demonstrar o Teorema Espectral. A demonstração pode ser encontrada no <em>Curso de Análise</em>, vol. 2, de Elon Lages Lima (IMPA, Projeto Euclides).</p>
@@ -158,8 +158,8 @@ const VARIAVEIS_DICAS = [
 <li><a href="https://www.imaginary.org/snapshots"><em>Snapshots of modern mathematics</em>, Oberwolfach</a>: textos curtos de pesquisadores para não especialistas, bons para achar motivação e conexões.</li>
 <li>As notas dos meus <a href="#trabalhos" data-filtro="minicurso">minicursos</a>, em Trabalhos.</li>
 </ul>` },
-  { id: "vo-memorial", titulo: "Como preparar o memorial e o projeto de pesquisa", html: `
-<p>Estas dicas saíram da estrutura dos memoriais, projetos e planos que escrevi para os meus concursos mais recentes. Tirei o que era só meu e deixei o esqueleto, para você preencher com a sua história e a sua pesquisa. É um ponto de partida, não um modelo oficial.</p>
+  { id: "vo-memorial", titulo: "Como preparar o memorial e o plano de trabalho", html: `
+<p>Estas dicas saíram da estrutura dos memoriais e planos que escrevi para os meus concursos mais recentes. Tirei o que era só meu e deixei o esqueleto, para você preencher com a sua história. É um ponto de partida, não um modelo oficial.</p>
 <blockquote>
 <p><strong>Antes de escrever: edital e barema.</strong> Cada instituição tem o seu modelo, os seus pesos e até os seus nomes para esses documentos. O barema, que é a tabela de pontos da banca, diz o que vai ser avaliado e quanto vale. Leia-o antes da primeira linha, volte a ele durante a escrita e confira tudo de novo antes de entregar. Se algo daqui for diferente do edital, vale o edital.</p>
 </blockquote>
@@ -209,30 +209,8 @@ const VARIAVEIS_DICAS = [
 <blockquote><p>“Entre [ano] e [ano], fiz [atividade] em [lugar]. O desafio era [problema]. Com isso aprendi [o que ficou], e foi o que me levou a [próxima etapa].”</p></blockquote>
 <p>Mudou de área, trabalhou fora da universidade ou passou um tempo sem bolsa? Conte com naturalidade e diga o que essa experiência lhe deu. Uma mudança explicada mostra maturidade; um buraco sem explicação vira pergunta da banca.</p>
 
-<h4>O projeto de pesquisa</h4>
-<ol>
-<li><strong>Tema e problema.</strong> Um parágrafo que um matemático de outra área entenda: qual é a pergunta, onde está a dificuldade e por que ela importa.</li>
-<li><strong>Contexto.</strong> O que já se sabe, quem fez e o que falta. Defina só o que o projeto usa e dê um exemplo.</li>
-<li><strong>O que você já fez.</strong> Seus resultados, artigos e preprints, com a situação de cada um.</li>
-<li><strong>Os problemas.</strong> Poucos e separados por prazo, como no quadro abaixo.</li>
-<li><strong>Como vai trabalhar.</strong> Seminários, colaborações, visitas, leitura, cronograma e, se houver pedido de recursos, o orçamento.</li>
-<li><strong>Resultados esperados.</strong> Artigos, apresentações e formação de alunos, em quantidade que caiba no prazo.</li>
-<li><strong>Onde entram os alunos.</strong> Temas para iniciação científica, TCC e mestrado que saiam do projeto.</li>
-<li><strong>Por que ali.</strong> Os grupos, a pós-graduação e as pessoas com quem o projeto conversa.</li>
-<li><strong>Referências.</strong> As que você usou, com os trabalhos recentes da área.</li>
-</ol>
-<div class="tab-wrap"><table class="tab-texto">
-<thead><tr><th>Prazo</th><th>Que problema colocar</th><th>O que escrever sobre ele</th></tr></thead>
-<tbody>
-<tr><td>Curto</td><td>Uma continuação natural do que você já fez, com caminho conhecido.</td><td>A pergunta, o que já está pronto e o que falta.</td></tr>
-<tr><td>Médio</td><td>Uma extensão que pede uma ferramenta nova ou um colaborador.</td><td>Por que deve funcionar, com quem e qual caso particular vem primeiro.</td></tr>
-<tr><td>Longo</td><td>A pergunta ambiciosa, que dá direção ao resto.</td><td>Por que importa e o que se aprende mesmo que não se resolva por inteiro.</td></tr>
-</tbody></table></div>
-<p>Pelo menos um dos problemas deve ser claramente seu, e não só uma continuação da tese. É um dos conselhos que recebi e que está em <a href="#trabalhos" data-ir="vo-estudar" data-abre="1">Como estudar para concursos</a>.</p>
-
-<h4>O orçamento também é avaliado</h4>
-<p>Esta dica é da professora <strong>Thaísa Raupp Tamusiunas</strong> (UFRGS): num projeto de pesquisa se avalia não só a matemática, mas também a organização dos recursos financeiros. Se o projeto pede recursos, é importante ter uma previsão realista, com referências para os valores. Não sei dizer em que generalidade isso se aplica, já que nem todo concurso pede orçamento, mas é bom ter em mente.</p>
-<p>Uma tabela simples resolve: o item, a quantidade, o valor, de onde veio o valor (a tabela da agência de fomento, um orçamento, um preço com a data da consulta) e para qual parte do projeto ele serve.</p>
+<h4>Se pedirem um projeto de pesquisa</h4>
+<p>O projeto tem o seu próprio roteiro, com exemplo e modelo para baixar, em <a href="#trabalhos" data-ir="vo-projeto" data-abre="1">Como escrever um projeto de pesquisa</a>. O cuidado principal é que os dois textos contem a mesma história: a pesquisa que termina o memorial é a que começa o projeto.</p>
 
 <h4>Se pedirem um plano de trabalho ou de atividades</h4>
 <p>Aí a pesquisa é só uma parte. O esqueleto costuma ser o tripé da universidade mais a gestão:</p>
@@ -266,6 +244,139 @@ const VARIAVEIS_DICAS = [
 <li>Complete o parágrafo-modelo para essas cinco. Você já tem metade do memorial.</li>
 <li>Só depois junte o resto e os comprovantes.</li>
 </ol>` },
+  { id: "vo-projeto", titulo: "Como escrever um projeto de pesquisa", html: `
+<p>Estas dicas saíram dos projetos que escrevi desde o fim do doutorado, para bolsas e pós-doutorados, e do que aprendi com quem leu e comentou cada um. O primeiro tinha seis problemas e começava quase do zero. Os seguintes ficaram com três ou quatro e saíam do que eu já sabia fazer. Boa parte do que está aqui vem dessa mudança.</p>
+<blockquote>
+<p><strong>Leia a chamada antes de tudo.</strong> Cada edital tem o seu modelo, os seus critérios e o seu limite de tamanho. Se algo daqui for diferente do que ele pede, vale o edital.</p>
+</blockquote>
+
+<h4>Cada chamada pede uma coisa</h4>
+<p>Alguns exemplos de chamadas que li ou para as quais escrevi:</p>
+<div class="tab-wrap"><table class="tab-texto">
+<thead><tr><th>Chamada</th><th>O que pedia</th><th>O que isso muda no texto</th></tr></thead>
+<tbody>
+<tr><td>USP, edital 001/2023, pós-doutorado</td><td>Até 10 páginas, com resumo, palavras-chave, área, objetivos gerais e específicos, metodologia, cronograma e justificativa.</td><td>Cada item da lista precisa de um lugar visível.</td></tr>
+<tr><td>Unicamp, pós-doutorado em Matemática, 2023</td><td>De preferência até 20 páginas, com o enunciado dos problemas, resultados esperados e formas de divulgação, além de um plano de atividades didáticas.</td><td>O plano de ensino também recebe nota e não pode ficar para o último dia.</td></tr>
+<tr><td>INCTMat, 2023</td><td>Formulário com campos de 2.300 caracteres, contexto sem fórmulas para um público matemático amplo e até 20 referências.</td><td>O projeto inteiro vira meia dúzia de parágrafos.</td></tr>
+<tr><td>FAPESC, 2024</td><td>Relação com os Objetivos de Desenvolvimento Sustentável e com as demandas do estado.</td><td>Pede uma seção que um projeto de matemática pura normalmente não teria.</td></tr>
+</tbody></table></div>
+<p class="nota">Essas regras valeram para aqueles editais e podem ter mudado. Confira também se você cumpre os requisitos: há chamadas que exigem artigo publicado ou um tempo máximo desde o doutorado.</p>
+
+<h4>O esqueleto</h4>
+<ol>
+<li><strong>Título.</strong> Diz o objeto e o que se quer saber dele.</li>
+<li><strong>Resumo.</strong> Dois ou três objetivos numerados: “Este projeto destina-se a (I)…, (II)… e (III)…”. São os mesmos problemas que aparecem depois, na mesma ordem.</li>
+<li><strong>Contexto.</strong> De onde vem o assunto, quem trabalha nele e o que falta. Comece pelo que um matemático de outra área conhece e vá estreitando até a sua pergunta.</li>
+<li><strong>O que você já fez.</strong> Os resultados que servem de base para o projeto, ditos com clareza.</li>
+<li><strong>Problemas e estratégias.</strong> O coração do texto. Cada problema em destaque, como um teorema, seguido de um comentário sobre como atacá-lo.</li>
+<li><strong>Por que ali.</strong> A relação com o supervisor, o grupo, o programa ou o departamento.</li>
+<li><strong>O que a chamada pedir a mais.</strong> Impacto, atividades didáticas, formação de alunos, orçamento.</li>
+<li><strong>Cronograma e resultados esperados.</strong></li>
+<li><strong>Referências.</strong></li>
+</ol>
+
+<h4>A primeira página</h4>
+<p>Quem avalia pode ser de outra área e ter muitos projetos para ler. A primeira página precisa fazer essa pessoa querer continuar. Um exemplo pequeno, só para mostrar a diferença:</p>
+<div class="tab-wrap"><table class="tab-texto">
+<tbody>
+<tr><th>Correto, mas fechado</th><td>“Este projeto destina-se a classificar, a menos de isomorfismo, as ações parciais de grupos cíclicos finitos em conjuntos finitos.”</td></tr>
+<tr><th>O mesmo, com a porta aberta</th><td>“Imagine um colar de contas que pode girar. Se todas as contas estão à vista, cada giro é uma simetria comum. Se uma parte está coberta, um giro só faz sentido para as contas que continuam visíveis depois dele. Essa é a ideia de uma ação parcial. Quantas situações diferentes existem para um colar de n contas? Este projeto propõe descrever todas.”</td></tr>
+</tbody></table></div>
+<p>A frase técnica não some: ela vem logo depois. Algumas coisas que ajudam no contexto:</p>
+<ul>
+<li>Use pouca matemática e escolha bem: a definição principal, um exemplo e um resultado importante.</li>
+<li>Defina cada objeto antes de usá-lo, do mais conhecido para o mais novo.</li>
+<li>Mostre que a área está viva, com trabalhos clássicos e também recentes.</li>
+<li>Diga por que o assunto interessa. Gostar dele basta para você começar, mas não para convencer outra pessoa.</li>
+<li>Pare antes de virar um survey. O contexto existe para chegar aos problemas.</li>
+</ul>
+
+<h4>Diga o que é seu</h4>
+<p>O que você já fez é a melhor prova de que consegue fazer o que propõe. Escreva “na minha tese, mostrei que…” ou “o proponente mostrou que…”, com o resultado em uma frase, e diga o que ele melhora ou reúne do que existia. Não deixe isso escondido numa citação numerada no meio de um parágrafo. Vale também para o que ainda não foi publicado, desde que a situação esteja clara: tese, preprint, artigo submetido ou aceito.</p>
+
+<h4>De onde tirar os problemas</h4>
+<ul>
+<li>Uma pergunta que ficou aberta na tese ou no último artigo.</li>
+<li>Um resultado seu que usa uma hipótese forte. Ela é mesmo necessária?</li>
+<li>Duas construções que parecem a mesma coisa e que ninguém comparou.</li>
+<li>Um caso particular que você sabe resolver e que sugere o geral.</li>
+<li>Uma conversa com quem vai supervisionar ou colaborar. Muitas vezes ela muda o recorte para melhor.</li>
+</ul>
+<p>Escolher a definição que você vai usar não é um problema de pesquisa. Isso se resolve com uma frase no contexto.</p>
+<p><strong>Quantos?</strong> Para um ano, três já é bastante. Faça a conta com sinceridade: quanto tempo levou o seu último artigo? Terminar um trabalho em andamento também pode entrar, desde que você diga o que falta. Se houver uma ideia mais ousada, coloque-a por último, com um “se o tempo permitir”. Um projeto para concurso costuma olhar mais longe, e aí ajuda separar por prazo:</p>
+<div class="tab-wrap"><table class="tab-texto">
+<thead><tr><th>Prazo</th><th>Que problema colocar</th><th>O que escrever sobre ele</th></tr></thead>
+<tbody>
+<tr><td>Curto</td><td>Uma continuação natural do que você já fez, com caminho conhecido.</td><td>A pergunta, o que já está pronto e o que falta.</td></tr>
+<tr><td>Médio</td><td>Uma extensão que pede uma ferramenta nova ou um colaborador.</td><td>Por que deve funcionar, com quem e qual caso particular vem primeiro.</td></tr>
+<tr><td>Longo</td><td>A pergunta ambiciosa, que dá direção ao resto.</td><td>Por que importa e o que se aprende mesmo que não se resolva por inteiro.</td></tr>
+</tbody></table></div>
+<p>Pelo menos um dos problemas deve ser claramente seu, e não só uma continuação da tese. É um dos conselhos que recebi e que está em <a href="#trabalhos" data-ir="vo-estudar" data-abre="1">Como estudar para concursos</a>.</p>
+
+<h4>Um problema bem apresentado</h4>
+<p>Continuando o exemplo do colar, que é pequeno demais para um projeto de verdade, mas mostra o formato:</p>
+<blockquote>
+<p><strong>Problema 1.</strong> Descrever, a menos de isomorfismo, as ações parciais de um grupo cíclico finito em conjuntos finitos.</p>
+<p><strong>O que se sabe.</strong> Toda ação parcial em um conjunto é a restrição de uma ação usual a um subconjunto que encontra todas as órbitas [referência].</p>
+<p><strong>Estratégia.</strong> Estudar uma órbita de cada vez. Ela corresponde a um colar com contas visíveis e cobertas, com pelo menos uma visível.</p>
+<p><strong>Primeiro caso.</strong> Grupos de ordem prima p, em que cada órbita tem 1 ou p elementos.</p>
+<p><strong>Se não sair por inteiro.</strong> A lista completa para ordens pequenas já serve de exemplo e de tema para iniciação científica.</p>
+</blockquote>
+<p>Quando for possível, ligue um problema ao outro: a resposta do primeiro ajuda no segundo. Se a ligação não existir, não force.</p>
+
+<h4>Por que ali</h4>
+<p>“O professor trabalha na área” é pouco. Diga qual trabalho dele conversa com qual problema seu, cite esse trabalho nas referências e mencione os grupos, os seminários e as outras pessoas do lugar. Uma lista de pesquisadores do mundo inteiro ajuda menos do que uma boa conexão com quem está lá. E converse com o supervisor antes de enviar.</p>
+
+<h4>O cronograma</h4>
+<p>Um cronograma útil diz o que será feito em cada problema e o que fica pronto em cada etapa. Para um ano, ele pode ser assim:</p>
+<div class="tab-wrap"><table class="tab-texto">
+<thead><tr><th>Meses</th><th>O que fazer</th><th>O que fica pronto</th></tr></thead>
+<tbody>
+<tr><td>1 e 2</td><td>Leitura dirigida e seminários com o grupo.</td><td>Notas do seminário e exemplos do Problema 1.</td></tr>
+<tr><td>3 a 5</td><td>Problema 1, a partir do primeiro caso.</td><td>Primeiro resultado escrito.</td></tr>
+<tr><td>6 a 8</td><td>Problema 2; palestra ou minicurso num evento.</td><td>Rascunho do artigo.</td></tr>
+<tr><td>9 a 11</td><td>Problema 3 e revisão do artigo.</td><td>Preprint e submissão.</td></tr>
+<tr><td>12</td><td>Relatório e apresentação final.</td><td>Relatório entregue e lista do que ficou aberto.</td></tr>
+</tbody></table></div>
+<p>Aproveite o calendário do lugar, como a escola de verão, o simpósio e o seminário do grupo. Comece a escrever cedo: deixar o texto para o último mês quase nunca dá certo.</p>
+
+<h4>O orçamento também é avaliado</h4>
+<p>Esta dica é da professora <strong>Thaísa Raupp Tamusiunas</strong> (UFRGS): num projeto de pesquisa se avalia não só a matemática, mas também a organização dos recursos financeiros. Se o projeto pede recursos, é importante ter uma previsão realista, com referências para os valores. Não sei dizer em que generalidade isso se aplica, já que nem toda chamada pede orçamento, mas é bom ter em mente.</p>
+<p>Uma tabela simples resolve: o item, a quantidade, o valor, de onde veio o valor (a tabela da agência de fomento, um orçamento, um preço com a data da consulta) e para qual parte do projeto ele serve.</p>
+
+<h4>Um projeto, várias chamadas</h4>
+<p>Não é preciso começar do zero a cada edital. O contexto e os resultados anteriores podem ser quase os mesmos; o recorte dos problemas e a relação com o lugar é que mudam.</p>
+<div class="tab-wrap"><table class="tab-texto">
+<thead><tr><th>Costuma ficar</th><th>Precisa mudar</th></tr></thead>
+<tbody>
+<tr><td>O contexto e as definições</td><td>O título e o resumo, conforme o recorte</td></tr>
+<tr><td>Os seus resultados</td><td>A situação dos seus artigos</td></tr>
+<tr><td>A parte comum dos problemas</td><td>O problema que conversa com o supervisor ou com o departamento</td></tr>
+<tr><td>A base das referências</td><td>Os trabalhos recentes e os de quem está lá</td></tr>
+<tr><td>A ideia do cronograma</td><td>As datas, a duração e os eventos</td></tr>
+</tbody></table></div>
+<p>Vale guardar três tamanhos do mesmo projeto: o texto completo, uma versão de duas páginas e uma de dois mil caracteres sem fórmulas. Formulários na internet quase sempre pedem a menor, e cortar com pressa é difícil.</p>
+<p>Se a chamada pedir impacto social ou relação com os Objetivos de Desenvolvimento Sustentável, escreva uma ligação que você consiga defender numa conversa. Formação de professores e de alunos, material aberto e colaboração entre instituições são contribuições reais da matemática. Não prometa uma aplicação que o projeto não vai fazer.</p>
+
+<h4>Peça para alguém ler</h4>
+<p>Foi o que mais melhorou os meus. O ideal são duas leituras: uma pessoa da área, para dizer se os problemas são bons e cabem no prazo, e outra de fora, para dizer onde se perdeu. Pergunte à segunda: “qual é a pergunta deste projeto?”. Se a resposta demorar, volte à primeira página.</p>
+
+<h4>Antes de enviar</h4>
+<ul class="checar">
+<li>Os objetivos do resumo são os mesmos problemas do texto, na mesma ordem.</li>
+<li>Nome da instituição, do supervisor, número do edital e datas do cronograma são os desta chamada, e não os da anterior.</li>
+<li>As palavras-chave estão preenchidas, e nenhuma citação ficou como [?].</li>
+<li>As referências têm ano e editora ou revista, e os nomes próprios nos títulos estão com maiúscula. No BibTeX, isso pede chaves: {M}öbius.</li>
+<li>A situação de cada artigo é a mesma no projeto, no memorial e no Lattes.</li>
+<li>Os colaboradores citados sabem disso e concordaram. O resumo pode ficar público.</li>
+<li>O prazo e a declaração sobre recursos estão certos: dizer que não precisa de nada pode deixar o projeto fora de editais futuros.</li>
+<li>O arquivo respeita páginas, fonte, espaçamento e número de caracteres.</li>
+</ul>
+
+<h4>Um modelo para começar</h4>
+<p>O modelo tem o esqueleto acima, com uma instrução curta em cada parte. Preencha, apague as instruções e adapte ao edital.</p>
+<div class="lks"><a href="materiais/concursos/modelo-projeto-de-pesquisa.docx">Baixar o modelo em Word (.docx)</a> <a href="materiais/concursos/modelo-projeto-de-pesquisa.tex">Baixar o modelo em LaTeX (.tex)</a></div>
+<p><strong>Para sair do zero hoje:</strong> escreva três perguntas que ficaram da sua tese. Para cada uma, anote o que já se sabe, qual é o caso mais simples e quanto tempo levaria. Fique com as que cabem no prazo. O contexto se escreve depois, para chegar até elas.</p>` },
   { id: "vo-plano-aula", titulo: "Como fazer um plano de aula, com um modelo", html: `
 <p>O plano de aula é um texto curto, de uma ou duas páginas, que responde a três perguntas: o que o aluno vai saber fazer no fim, como a aula chega lá e como você vai saber se deu certo.</p>
 <blockquote>
