@@ -92,3 +92,111 @@ const CONCURSOS_FONTES = [
   ["Unioeste", "https://concursos.unioeste.br/concurso", "concursos públicos e processos seletivos"],
   ["PCI Concursos", "https://www.pciconcursos.com.br/vagas/professor-matematica", "vagas de professor de matemática em todo o país e em todos os níveis"],
 ];
+
+// Dicas do projeto Variáveis ocultas. As de Marcelo e Eliezer são resumos de mensagens que eles mandaram ao Will.
+const VARIAVEIS_DICAS = [
+  { id: "vo-estudar", titulo: "Como estudar para concursos", html: `
+<p>Estas dicas valem para concursos efetivos e para seleções de substitutos e temporários. Elas partem do meu caso: o jeito como estudo e os conselhos que recebi dos professores <strong>Marcelo Muniz Alves</strong> (UFPR) e <strong>Eliezer Batista</strong> (UFSC) sobre concursos que fiz. Os conselhos são deles, resumidos por mim, e responderam ao meu caso, com os meus erros. Adapte ao seu cenário.</p>
+
+<h4>Como eu escrevo os pontos</h4>
+<p>O nível muda com a vaga. Do mestrado para baixo, rigor nas definições, muitos exemplos e muitas explicações. Do mestrado para cima, um texto mais técnico, com exemplos mais interessantes e elaborados.</p>
+<p>A estrutura é uma história que leva a um grande teorema:</p>
+<ol>
+<li>contexto histórico;</li>
+<li>problema motivador, se houver;</li>
+<li>roteiro do que será feito, comentando a bibliografia;</li>
+<li>definições, com exemplos e não exemplos;</li>
+<li>proposições, com exemplos, não exemplos e a justificativa das hipóteses;</li>
+<li>amarração dos conceitos para o grande teorema;</li>
+<li>o teorema mais importante, também com exemplos, não exemplos e a justificativa das hipóteses;</li>
+<li>encerramento: revisão do que foi feito e, se houver, um exemplo simples que aplica o teorema em outra área, para mostrar conexão.</li>
+</ol>
+
+<h4>Onde eu procuro referências</h4>
+<p>Sempre em notas de minicurso, <em>surveys</em> e artigos de resumo, que em geral são autocontidos. Livro, nunca: é abrangente demais para um ponto de prova.</p>
+
+<h4>Como eu memorizo</h4>
+<ul>
+<li>Escrevo tudo à mão. Consigo lembrar de umas 5 a 7 páginas, frente e verso; mais do que isso, não vou.</li>
+<li>Primeiro escrevo uma versão de todos os pontos. Depois releio em ciclos, uns três resumos por dia.</li>
+<li>Nessa fase faço uma única reescrita, com poucos acertos. É tentador demais ficar revisando e melhorando infinitamente: escrevo uma, reescrevo outra e pronto.</li>
+<li>Toda regra tem exceção: uma vez, na semana da prova, deu um estalo, mudei um ponto inteiro, e foi justo esse que caiu.</li>
+</ul>
+
+<h4>Prova escrita: demonstração e exemplo (Marcelo)</h4>
+<p>Adivinhar o que a banca quer é difícil, e o edital ajuda pouco. O conselho do Marcelo é equilibrar o tempo entre demonstrações e exemplos ou aplicações. Uma demonstração completa rende uma boa nota. Uma demonstração quase completa, que mostra o que você sabe e vem com um exemplo interessante, pode render mais; se o exemplo foge do esperado, mais ainda. Ele avisa que esse é o jeito dele de dar nota, mas acha que funciona com a maioria.</p>
+<p>O exemplo não precisa ser exótico. No ponto de máximos e mínimos, ele preparou o básico sobre pontos críticos, passou aos multiplicadores de Lagrange e, com eles, provou o Teorema Espectral para matrizes simétricas.</p>
+<p>A comparação dele: diz a lenda que Frank Zappa procurava um guitarrista. Satriani tocou muito bem, e Zappa pensou “isso eu também sei fazer”. Depois veio Steve Vai, e ele pensou “isso eu <em>não</em> sei fazer”. Vai ficou com a vaga.</p>
+
+<h4>Prova escrita: o seu texto, não o do livro (Eliezer)</h4>
+<p>Muitos candidatos “psicografam” o mesmo livro, com a mesma notação e a mesma aplicação de sempre, como existência e unicidade de soluções de EDOs no Teorema do Ponto Fixo. O Eliezer sugere estudar por fontes diferentes, com notações diferentes, e escrever antes da prova um texto próprio: ideias principais, motivação, exemplos relevantes, ao menos um exemplo não trivial fora dos livros usuais, e demonstrações comentadas, dizendo o que cada passo faz e por quê. Na prova, você psicografa o seu texto.</p>
+
+<h4>Prova didática (Eliezer)</h4>
+<ul>
+<li><strong>Solte-se das anotações.</strong> Foi um dos meus erros: fiquei preso a elas. A aula deve sair de cabeça, mesmo que isso custe muitos ensaios.</li>
+<li><strong>Mostre que sabe mais do que está expondo.</strong> Traga exemplos além dos essenciais e aponte a ligação com um tópico mais avançado, mesmo sem entrar em detalhes.</li>
+<li><strong>Com prudência.</strong> Cuide do tempo, não fuja do tema e não complique demais.</li>
+<li><strong>Conheça a instituição.</strong> Essa expectativa é de universidades grandes. Num instituto federal ou na UTFPR, ele acredita que a banca queira ver sobretudo a sua didática.</li>
+</ul>
+
+<h4>Memorial (Eliezer)</h4>
+<ul>
+<li>Explique o seu problema de pesquisa com profundidade, além do anedótico, mas com clareza para uma banca que não é da sua área. No meu caso, a apresentação ficou mais perto da propaganda do que da parte técnica.</li>
+<li>Mostre independência do orientador e da tese: quais ideias são suas, que problemas você quer resolver e por quê.</li>
+<li>Situe esses problemas num projeto maior, com colaboradores além do ex-orientador.</li>
+<li>Dose o tempo dado às outras atividades, e publique os artigos do doutorado o quanto antes: não ter publicado os meus pesou contra mim.</li>
+</ul>
+
+<h4>Oncotô, doncovim, proncovô (Eliezer)</h4>
+<p>Para dominar um ponto, na prova escrita, na didática ou na vida de professor, pergunte como o mineiro:</p>
+<ul>
+<li><strong>Onde estou?</strong> No ponto central, quase sempre um teorema. Saiba o enunciado, por que cada hipótese está ali, o que falha sem ela e o que sobra se for enfraquecida. Conheça a anatomia da demonstração: os passos espinhosos, as técnicas não triviais e onde cada hipótese entra.</li>
+<li><strong>De onde vim?</strong> Das motivações, da história e dos casos em que é fácil ver que o resultado vale.</li>
+<li><strong>Para onde vou?</strong> Para as consequências e as aplicações em outras áreas da matemática e fora dela.</li>
+</ul>
+
+<h4>Um exemplo de preparação: o Teorema Fundamental da Álgebra</h4>
+<p>Uma das provas mais conhecidas usa o Teorema de Liouville. Uma alternativa que pode interessar à banca é a de <a href="https://arxiv.org/abs/2101.11406">Ricardo Pérez-Marco</a>, que tem cerca de uma página e não usa análise complexa. Ela usa só três fatos: um polinômio tem um número finito de raízes, o Teorema da Função Implícita, e o plano menos um número finito de pontos é aberto e conexo.</p>
+<p>A ideia: tire do plano o conjunto finito <em>D</em> dos valores críticos de <em>P</em> e olhe para os valores <em>c</em> fora de <em>D</em> para os quais <em>P</em>(<em>z</em>) = <em>c</em> tem solução. Esse conjunto é não vazio, é aberto (função implícita) e é fechado em ℂ − <em>D</em> (as raízes ficam limitadas). Por conexidade, ele é ℂ − <em>D</em> inteiro. Se 0 não está em <em>D</em>, há raiz; se está, 0 é valor crítico e, portanto, também é atingido.</p>
+<p>Ela ilustra bem os conselhos acima: é curta, foge do livro-padrão, liga álgebra, cálculo e topologia, e deixa claro onde cada fato entra.</p>
+
+<h4>Onde achar bons resumos</h4>
+<ul>
+<li><a href="https://kconrad.math.uconn.edu/blurbs">Keith Conrad, <em>Expository papers</em></a>: dezenas de textos curtos, cada um sobre um tema, com muitos exemplos. É o modelo do que um ponto de concurso pode ser.</li>
+<li><a href="https://plclark.github.io/PeteLClark/Expositions/">Pete L. Clark, <em>Expositions</em></a>: notas e textos expositivos.</li>
+<li><a href="https://www.imaginary.org/snapshots"><em>Snapshots of modern mathematics</em>, Oberwolfach</a>: textos curtos de pesquisadores para não especialistas, bons para achar motivação e conexões.</li>
+<li>As notas dos meus <a href="#trabalhos" data-filtro="minicurso">minicursos</a>, em Trabalhos.</li>
+</ul>` },
+  { id: "vo-bancas", titulo: "Como participar de uma banca", html: `
+<p>Quando fui convidado para uma banca de mestrado, recém-doutor, recebi conselhos do professor <strong>Marcelo Muniz Alves</strong> (UFPR). As dicas abaixo são dele, resumidas por mim, e foram dadas para aquele cenário. Todas aparecem naturalmente se você pensar em como estuda um artigo e em como gostaria que ele estivesse escrito. É subjetivo, e é por isso que existe uma banca: se todos esperassem a mesma coisa, bastava chamar uma pessoa.</p>
+
+<h4>A postura</h4>
+<ul>
+<li>De um recém-doutor se espera, antes de tudo, que leia o texto inteiro com atenção, desde o início.</li>
+<li>Fale numa boa com o candidato: em geral, ele está apavorado.</li>
+<li>Às vezes não está. Observe a reação dele, para saber se leva a sério as correções.</li>
+</ul>
+
+<h4>A apresentação do texto</h4>
+<ul>
+<li>As notações são homogêneas? Espaços vetoriais não podem ser U, V, W num capítulo e A, B, C no outro.</li>
+<li>As equações estão bem diagramadas?</li>
+<li>Há muitos ou poucos erros de escrita?</li>
+<li>O texto cita as referências e deixa claro que artigo ou livro foi usado em cada parte?</li>
+</ul>
+
+<h4>O conteúdo</h4>
+<ul>
+<li>As definições e os enunciados estão claros?</li>
+<li>O que o texto supõe que o leitor já saiba, e ele deixa isso claro? Ninguém define anel numa dissertação de álgebra, mas é preciso entender onde fica o ponto de partida.</li>
+<li>As definições e os resultados são ilustrados com exemplos? Esse critério também é usado na avaliação de artigos.</li>
+</ul>
+
+<h4>O resumo e a introdução</h4>
+<ul>
+<li>O resumo chama à leitura.</li>
+<li>A introdução detalha o resumo, dá o contexto, explica a estrutura do texto e, se for o caso, diz qual é o resultado principal. Às vezes o principal é uma teoria, e não um ou dois resultados.</li>
+<li>Lembre que é uma dissertação: muitas vezes o aluno trabalha localmente e não tem muita ideia do que há em volta.</li>
+<li>O ideal é ler os dois duas vezes, antes e depois do resto do texto. Na prática, diz o Marcelo, uma vez já está bom demais.</li>
+</ul>` },
+];
