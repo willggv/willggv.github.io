@@ -265,7 +265,7 @@
       + sub("Textos de divulgação", TEXTOS.length, `<div class="textos">${TEXTOS.map((t) => `<details class="txt"><summary><span class="serie">${esc(t.serie)}</span> ${esc(t.titulo)}</summary><div class="corpo">${t.html}</div></details>`).join("")}</div>`), [["lemmagrp.com", lemma.url]]),
     itemProj("2023", "Variáveis ocultas", "", "De subs para subs · notas (2023; versão 2.0 em 2026) e Cartilha do Professor Substituto (DAMAT/UTFPR, 2026)",
       `<figure class="foto-proj"><img src="assets/fotos/einstein-godel.jpg" alt="Einstein e Gödel caminhando de costas por um gramado em Princeton, com uma casa ao fundo" loading="lazy"><figcaption>${esc(VARIAVEIS_FOTO)} <span class="credito">Foto: Richard Arens.</span></figcaption></figure>` + VARIAVEIS_TXT.map((p) => `<p class="txt-proj">${esc(p)}</p>`).join(""),
-      [["Notas Variáveis ocultas, v2.0 (PDF)", "materiais/variaveis-ocultas/variaveis-ocultas-v2.pdf"], ["Fonte da v2.0 em LaTeX", "https://github.com/willggv/willggv.github.io/tree/main/materiais/variaveis-ocultas/fonte-v2"], ["Versão 1.0, 2023 (PDF)", "materiais/variaveis-ocultas/variaveis-ocultas-2023.pdf"], ["Cartilha do Professor Substituto (PDF)", "materiais/variaveis-ocultas/cartilha-substitutos-damat.pdf"], ["Fonte da cartilha em LaTeX, para adaptar (.tex)", "materiais/variaveis-ocultas/cartilha-substitutos-damat.tex"]]),
+      [["Concursos e seleções em aberto", "#concursos"], ["Notas Variáveis ocultas, v2.0 (PDF)", "materiais/variaveis-ocultas/variaveis-ocultas-v2.pdf"], ["Fonte da v2.0 em LaTeX", "https://github.com/willggv/willggv.github.io/tree/main/materiais/variaveis-ocultas/fonte-v2"], ["Versão 1.0, 2023 (PDF)", "materiais/variaveis-ocultas/variaveis-ocultas-2023.pdf"], ["Cartilha do Professor Substituto (PDF)", "materiais/variaveis-ocultas/cartilha-substitutos-damat.pdf"], ["Fonte da cartilha em LaTeX, para adaptar (.tex)", "materiais/variaveis-ocultas/cartilha-substitutos-damat.tex"]]),
     itemProj("2024", "ACERMAT", "", "UTFPR · projeto de extensão · 2024 a 2025", `<p class="txt-proj">${esc(acermat.txt)}</p>`, []),
   ];
   $("#proj-trab").innerHTML = `<details class="grupo" id="t-projetos" open><summary><h2>Projetos <small>${projs.length}</small></h2></summary><ul class="lista">${projs.sort((x, y) => x[0].localeCompare(y[0], "pt")).map((x) => x[1]).join("")}</ul></details>`;
@@ -319,6 +319,46 @@
     ...COLABORADORES.map(([n, i, u]) => ({ txt: n + " " + i + " colaborador", html: `<li class="item"><span class="ano">Pessoa</span><div><p class="tit">${lk(n, u)}</p><p class="meta">Colaborador · ${esc(i)}</p></div></li>` })),
   ].map((x) => ({ ...x, n: norm(x.txt) }));
 
+  // Concursos: dados/concursos.json é escrito pelo robô; dados/concursos-manuais.json, à mão
+  {
+    $("#conc-fontes").innerHTML = CONCURSOS_FONTES.map(([n, u, d]) => `<li>${lk(n, u)} <span>${esc(d)}</span></li>`).join("");
+    const hoje = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+    const br = (s) => s.split("-").reverse().join("/");
+    const entre = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+    const falta = (p) => { const n = entre(hoje, p); return n === 0 ? "encerra hoje" : n === 1 ? "encerra amanhã" : `encerra em ${n} dias`; };
+    const url = (u) => (/^https?:\/\//.test(u || "") ? u : "");
+    const FILTROS = [["todos", "Tudo", () => true], ["concurso", "Concursos (efetivo)", (i) => i.tipo === "concurso"], ["selecao", "Processos seletivos", (i) => i.tipo === "selecao"], ["superior", "Magistério superior", (i) => !i.ebtt], ["ebtt", "Institutos federais (EBTT)", (i) => i.ebtt], ["area", "Só área de Matemática", (i) => i.aderencia !== "formacao"]];
+    let itens = [], filtro = "todos";
+    const itemConc = (i) => `<li class="item">
+        <span class="ano">${i.prazo ? esc(br(i.prazo).slice(0, 5)) : "—"}</span>
+        <div>
+          <p class="tit"><span class="tag">${i.tipo === "concurso" ? "Concurso" : "Processo seletivo"}</span>${i.ebtt ? `<span class="tag">EBTT</span>` : ""}${esc(i.inst)}${i.sigla ? ` (${esc(i.sigla)}${i.uf ? ", " + esc(i.uf) : ""})` : ""}</p>
+          <p class="meta">${esc(i.titulo)}</p>
+          <p class="meta">${i.prazo ? `Inscrições até ${br(i.prazo)}, ${falta(i.prazo)}` : "Prazo não identificado: veja o edital"} · publicado em ${br(i.publicado)}${i.aderencia === "formacao" ? " · Matemática entre as formações" : ""}</p>
+          ${i.trecho ? `<details class="abstract"><summary>Trecho do edital</summary><p>${esc(i.trecho)}</p></details>` : ""}
+          <div class="lks">${url(i.url) ? lk("Edital", i.url) : ""}${url(i.prorrogado) ? lk("Prorrogação", i.prorrogado) : ""}</div>
+        </div>
+      </li>`;
+    const desenha = () => {
+      $("#conc-filtros").innerHTML = FILTROS.map(([k, r, f]) => `<button type="button" data-c="${k}" aria-pressed="${k === filtro}">${r} (${itens.filter(f).length})</button>`).join("");
+      const l = itens.filter(FILTROS.find(([k]) => k === filtro)[2]);
+      $("#conc-lista").innerHTML = l.length ? l.map(itemConc).join("") : `<li class="nota">Nenhum edital em aberto encontrado${filtro === "todos" ? "" : " com este filtro"}.</li>`;
+    };
+    $("#conc-filtros").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { filtro = b.dataset.c; desenha(); $(`#conc-filtros [data-c="${filtro}"]`).focus(); } });
+    const ler = (f) => fetch(f, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    Promise.all([ler("dados/concursos.json"), ler("dados/concursos-manuais.json").catch(() => [])]).then(([d, manuais]) => {
+      // Os vencidos somem aqui mesmo, no navegador, ainda que o robô atrase.
+      itens = [...d.itens, ...manuais]
+        .filter((i) => (i.prazo ? i.prazo >= hoje : entre(i.publicado, hoje) <= 30))
+        .sort((a, b) => (a.prazo || "9999").localeCompare(b.prazo || "9999") || b.publicado.localeCompare(a.publicado));
+      const velho = d.atualizado && entre(d.atualizado, hoje) > 5;
+      $("#conc-quando").textContent = !d.atualizado ? "A primeira coleta ainda não foi feita."
+        : `Última atualização: ${br(d.atualizado)}.` + (velho ? " A atualização automática está atrasada: podem faltar editais recentes." : "");
+      if (d.atualizado || itens.length) desenha();
+      INDICE.push(...itens.map((i) => ({ n: norm(["concurso processo seletivo edital vaga", i.inst, i.sigla, i.uf, i.titulo].join(" ")), html: itemConc(i) })));
+    }).catch(() => { $("#conc-quando").textContent = "Não foi possível carregar os editais agora. Tente recarregar a página."; });
+  }
+
   const q = $("#q");
   let antes = "inicio";
   const buscar = () => {
@@ -338,12 +378,12 @@
   q.addEventListener("keydown", (e) => { if (e.key === "Escape") { q.value = ""; qLimpar.hidden = true; buscar(); } });
 
   // Navegação por #hash
-  const VIEWS = ["inicio", "pesquisa", "trabalhos", "aulas", "orientacao", "trajetoria", "recomendacoes", "guias", "sobre", "en"];
+  const VIEWS = ["inicio", "pesquisa", "trabalhos", "aulas", "orientacao", "trajetoria", "recomendacoes", "guias", "concursos", "sobre", "en"];
   function mostra(v, busca) {
     if (!busca) antes = v;
     document.querySelectorAll(".view").forEach((s) => (s.hidden = s.id !== "v-" + v));
     document.querySelectorAll(".abas a").forEach((a) => {
-      if (a.getAttribute("href") === "#" + (v === "guias" ? "recomendacoes" : v)) a.setAttribute("aria-current", "page");
+      if (a.getAttribute("href") === "#" + (v === "guias" ? "recomendacoes" : v === "concursos" ? "trabalhos" : v)) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
   }

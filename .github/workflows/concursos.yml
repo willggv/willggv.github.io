@@ -1,0 +1,73 @@
+# De segunda a sexta procura no Diário Oficial da União editais para professor de matemática
+# e atualiza dados/concursos.json, que a página #concursos lê. Não precisa de PR nem de merge.
+# Precisa de uma conta gratuita em inlabs.in.gov.br, guardada em Settings > Secrets and variables >
+# Actions com os nomes INLABS_EMAIL e INLABS_SENHA. Sem ela, o robô não coleta e só deixa um aviso.
+# Se a coleta falhar, os dados anteriores continuam no ar e o GitHub avisa por e-mail.
+name: Atualizar concursos
+on:
+  schedule:
+    - cron: "23 12 * * 1-5"   # 9h23 em Brasília
+  workflow_dispatch:
+    inputs:
+      dias:
+        description: "Reler os últimos N dias (vazio = só o que é novo)"
+        required: false
+  pull_request:
+    paths: ["tools/coletar-concursos.js", "tools/instituicoes.js", "tools/testar-concursos.js", ".github/workflows/concursos.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: concursos-${{ github.ref }}
+env:
+  TEM_CONTA: ${{ secrets.INLABS_EMAIL != '' && secrets.INLABS_SENHA != '' }}
+jobs:
+  # Num PR que mexe no coletor: testa e mostra no log o que ele acharia, sem gravar nada.
+  simular:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node tools/testar-concursos.js
+      - name: Simular a coleta
+        if: env.TEM_CONTA == 'true'
+        env:
+          INLABS_EMAIL: ${{ secrets.INLABS_EMAIL }}
+          INLABS_SENHA: ${{ secrets.INLABS_SENHA }}
+        run: node tools/coletar-concursos.js --simular --dias 30
+      - if: env.TEM_CONTA != 'true'
+        run: echo "::warning::Coleta não testada, faltam os segredos INLABS_EMAIL e INLABS_SENHA."
+  atualizar:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node tools/testar-concursos.js
+      - if: env.TEM_CONTA != 'true'
+        run: echo "::warning::Nada foi coletado, faltam os segredos INLABS_EMAIL e INLABS_SENHA."
+      - name: Coletar
+        if: env.TEM_CONTA == 'true'
+        env:
+          INLABS_EMAIL: ${{ secrets.INLABS_EMAIL }}
+          INLABS_SENHA: ${{ secrets.INLABS_SENHA }}
+          DIAS: ${{ inputs.dias }}
+        run: node tools/coletar-concursos.js ${DIAS:+--dias "$DIAS"}
+      - name: Salvar se mudou
+        run: |
+          git add dados
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Atualiza concursos"
+            git pull --rebase origin main
+            git push
+          fi

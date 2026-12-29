@@ -16,3 +16,5 @@ Os textos de "Sobre" e "Pesquisa" ficam em `index.html`.
 - `index.html`: página única com as abas Saudações, Pesquisa, Trabalhos, Aulas e Recomendações (endereços `#pesquisa`, `#trabalhos` etc.).
 - `assets/style.css`: visual (tema claro e escuro automáticos).
 - `assets/app.js`: monta as listas, o filtro de trabalhos e a busca em todo o site.
+- `dados/concursos.json`: editais da página `#concursos`, gravados pelo robô (`tools/coletar-concursos.js`, que roda em `.github/workflows/concursos.yml`). Não edite à mão.
+- `dados/concursos-manuais.json`: editais acrescentados à mão (por exemplo, de universidades estaduais). Cada um tem `tipo` (`concurso` ou `selecao`), `inst`, `sigla`, `uf`, `titulo`, `publicado` e `prazo` (aaaa-mm-dd) e `url`.
