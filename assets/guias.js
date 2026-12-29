@@ -82,3 +82,13 @@ const VARIAVEIS_TXT = [
   "Em 2026 o projeto ganhou uma segunda peça: a Cartilha do Professor Substituto do DAMAT/UTFPR Curitiba. Ela reúne o que todo sub deveria saber ao chegar: a Lei 8.745/1993 e o intervalo entre contratos, direitos (remuneração, auxílios, férias, 13.º, licenças), deveres, o papel do SINDUTF-PR, dicas de atuação e os contatos do campus. A ideia central das notas de 2023 continua lá: um semestre bem planejado começa pelo último dia, e o cronograma se monta de trás para frente.",
 ];
 const VARIAVEIS_FOTO = "Em Princeton, Einstein e Gödel faziam juntos, quase todos os dias, o caminho a pé entre o Instituto de Estudos Avançados e suas casas. Já no fim da vida, Einstein teria dito que ia ao Instituto só para ter o privilégio de voltar caminhando com Gödel. Muito do que importa no ofício não está nos regimentos nem nos artigos: passa nessas conversas de corredor, de colega para colega. As Variáveis ocultas querem ser essa caminhada, de subs para subs. O nome também vem deles: Einstein defendeu que a mecânica quântica escondia “variáveis ocultas”, fatores que não aparecem na teoria mas determinam o resultado; Gödel mostrou que todo sistema formal suficientemente rico tem verdades que ele próprio não consegue provar. Nas reprovações de Cálculo e Álgebra Linear, a variável oculta é quem está na frente da turma; e há coisas sobre ser sub que nenhum edital diz.";
+
+// Página Concursos: onde procurar o que não sai no Diário Oficial da União.
+const CONCURSOS_FONTES = [
+  ["IME-USP", "https://www.ime.usp.br/category/concursos/", "concursos do Instituto de Matemática e Estatística"],
+  ["Unicamp", "https://www.sg.unicamp.br/concursos/?status=abertos", "concursos docentes abertos, na Secretaria Geral"],
+  ["IMECC-Unicamp", "https://www.ime.unicamp.br/en/administracao/concursos-processos-seletivos/abertos", "concursos e processos seletivos do instituto"],
+  ["UEM", "https://prh.uem.br/res/em-andamento-docentes", "processos seletivos para docentes em andamento"],
+  ["Unioeste", "https://concursos.unioeste.br/concurso", "concursos públicos e processos seletivos"],
+  ["PCI Concursos", "https://www.pciconcursos.com.br/vagas/professor-matematica", "vagas de professor de matemática em todo o país e em todos os níveis"],
+];

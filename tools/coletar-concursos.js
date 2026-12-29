@@ -1,0 +1,238 @@
+// Coleta editais de concurso (efetivo) e de processo seletivo (substituto, temporário, visitante)
+// para professor de matemática no magistério superior, publicados na Seção 3 do Diário Oficial da União.
+// Grava dados/concursos.json, que a página #concursos lê.
+//
+// Fonte: INLABS (inlabs.in.gov.br), o serviço da Imprensa Nacional feito para download automático do
+// Diário Oficial em XML. A conta é gratuita; o acesso vem das variáveis INLABS_EMAIL e INLABS_SENHA.
+// A busca de www.in.gov.br não serve: o robots.txt de lá não aceita robôs.
+//
+// Uso: node tools/coletar-concursos.js [--dias N] [--simular]
+//   --dias N    relê os últimos N dias (o INLABS guarda 4 meses)
+//   --simular   mostra o que acharia, sem gravar nada
+//
+// Se o INLABS falhar ou mudar de formato, o script termina com erro e não toca nos dados já gravados.
+const fs = require("fs");
+const path = require("path");
+const os = require("os");
+const { execFileSync } = require("child_process");
+const { INSTITUICOES } = require("./instituicoes.js");
+
+const INLABS = "https://inlabs.in.gov.br/";
+const SECOES = ["DO3", "DO3E"]; // Seção 3 e as suas edições extras
+const DIAS_INICIAIS = 60;       // primeira coleta
+const DIAS_SEM_PRAZO = 30;      // por quanto tempo fica na lista um edital cujo prazo não foi lido
+
+// ---------- texto ----------
+const norm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const ENT = { nbsp: " ", amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", ordm: "º", ordf: "ª", ndash: "–", mdash: "—" };
+const semTags = (h) => String(h || "")
+  .replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ")
+  .replace(/<\/t[dh]>/gi, " | ")
+  .replace(/<\/(p|div|tr|h\d|li)>|<br\s*\/?>/gi, "\n")
+  .replace(/<[^>]+>/g, "")
+  .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+  .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
+  .replace(/&([a-z]+);/gi, (m, n) => ENT[n.toLowerCase()] ?? m)
+  .normalize("NFC")
+  .replace(/[ \t\u00a0]+/g, " ").replace(/ *\n\s*/g, "\n").trim();
+
+// Matérias de um ou mais XML do INLABS. Uma matéria longa vem em pedaços, com o mesmo idMateria.
+function lerMaterias(xml) {
+  const cdata = (x) => String(x || "").replace(/<!\[CDATA\[|\]\]>/g, "");
+  const campo = (corpo, t) => semTags(cdata((new RegExp(`<${t}>([\\s\\S]*?)</${t}>`, "i").exec(corpo) || [])[1])).replace(/\s+/g, " ");
+  const materias = new Map();
+  for (const [, cabeca, corpo] of String(xml).matchAll(/<article\b((?:[^>"]|"[^"]*")*)>([\s\S]*?)<\/article>/g)) {
+    const a = Object.fromEntries([...cabeca.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, k, v]) => [k, semTags(v)]));
+    const id = a.idMateria || a.id;
+    const texto = semTags(cdata((/<Texto>([\s\S]*?)<\/Texto>/i.exec(corpo) || [])[1]));
+    const antes = materias.get(id);
+    if (antes) { antes.texto += "\n" + texto; continue; }
+    materias.set(id, { id, titulo: campo(corpo, "Identifica") || campo(corpo, "Titulo") || a.artType || "Edital", orgao: a.artCategory || "", publicado: daPublicacao(a.pubDate), url: String(a.pdfPage || "").replace(/^http:/, "https:"), texto });
+  }
+  return [...materias.values()];
+}
+
+// ---------- datas ----------
+const MESES = ["janeiro", "fevereiro", "marco", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+const iso = (a, m, d) => {
+  const x = new Date(Date.UTC(a, m - 1, d));
+  return x.getUTCMonth() === m - 1 && x.getUTCDate() === +d ? x.toISOString().slice(0, 10) : null;
+};
+const somaDias = (s, n) => new Date(Date.parse(s + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+const hojeBR = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+const daPublicacao = (s) => { const m = /(\d{2})\/(\d{2})\/(\d{4})/.exec(s || ""); return m ? iso(+m[3], +m[2], +m[1]) : null; };
+
+const DATA = String.raw`(?:(\d{1,2})[/.](\d{1,2})[/.](\d{4}|\d{2})(?!\d)|(\d{1,2})[ºo°]?\s+de\s+(${MESES.join("|")})(?:\s+de)?\s+(\d{4}))`;
+// Fim do período: uma data que vem depois de "a", "até", "ao dia", "às 23h59 de" ou de um travessão.
+const FIM = new RegExp(String.raw`(?:\b(?:ate|a|ao|as|e)\b|[-–—])\s*(?:o\s+|as\s+)?(?:\d{1,2}\s*(?:h|:)\s*(?:\d{2})?\s*(?:min(?:utos)?|horas?|h)?\s*(?:\([^)]*\)\s*)?)?,?\s*(?:d[eo]\s+)?(?:dia\s+)?${DATA}`, "g");
+
+// Último dia de inscrição, ou null se o texto não disser de forma clara.
+function prazoDe(texto, publicado) {
+  const t = norm(texto).replace(/\s+/g, " ");
+  const max = somaDias(publicado, 240);
+  for (const ins of t.matchAll(/inscric(?:ao|oes)/g)) {
+    const janela = t.slice(ins.index, ins.index + 420);
+    for (const m of janela.matchAll(FIM)) {
+      if (/isenc|homologa|resultado|recurso|provas? (?:sera|serao|escrita)/.test(janela.slice(0, m.index))) break;
+      const d = m[1] ? iso(+m[3] < 100 ? 2000 + +m[3] : +m[3], +m[2], +m[1]) : iso(+m[6], MESES.indexOf(m[5]) + 1, +m[4]);
+      if (d && d >= publicado && d <= max) return d;
+    }
+  }
+  return null;
+}
+
+// ---------- classificação ----------
+const NAO_ABRE = /resultado|homologa|convoca|extrato|contrato|aditivo|nomea|rescis|retifica|revoga|cancela|suspens|anula|licitac|pregao/;
+const MAT = /\bmatematica\b/;
+
+function classificar(item, texto) {
+  const titulo = norm(item.titulo);
+  const t = norm(texto).replace(/\s+/g, " ");
+  const abertura = t.slice(0, 700);
+  if (!MAT.test(t)) return { fora: "sem matemática" };
+  if (NAO_ABRE.test(titulo) || /torna(?:r)? publico (?:o|a) (?:resultado|homologacao|retificacao)|homologa(?:r)? o resultado/.test(abertura)) return { fora: "não é abertura" };
+  if (!/inscric(?:ao|oes)/.test(t)) return { fora: "sem inscrições" };
+  if (!/\bprofessor|\bdocente|magisterio/.test(t)) return { fora: "não é para docente" };
+  // Institutos federais contratam quase sempre para o EBTT; só ficam os editais que falam em magistério superior.
+  const superior = /magisterio superior|professor visitante/.test(t);
+  if (!/universidade|ensino superior/.test(norm(item.orgao)) && !superior) return { fora: "não é magistério superior" };
+  if (/tecnico[- ]administrativ/.test(abertura) && !superior) return { fora: "técnico-administrativo" };
+
+  const temporario = /processo seletivo|selecao simplificada|substitut|temporari|visitante/;
+  const tipo = temporario.test(titulo) ? "selecao"
+    : /concurso publico/.test(titulo) ? "concurso"
+    : temporario.test(abertura) || /8\.?745/.test(abertura) ? "selecao"
+    : /concurso publico/.test(t) ? "concurso" : "selecao";
+
+  // "area": Matemática é a área da vaga. "formacao": aparece só entre as formações aceitas.
+  const area = /(?:area|disciplina|materia|setor|departamento|instituto|faculdade|curso|unidade)s?\b[^.;|\n]{0,90}\bmatematica\b/.test(t)
+    || /\|\s*(?:educacao |ensino de |\d+[.) -]*)?matematica\b/.test(t);
+  return { tipo, aderencia: area ? "area" : "formacao" };
+}
+
+// Um pedaço do edital em torno da palavra "Matemática", para quem lê julgar a vaga.
+function trechoDe(texto) {
+  const plano = texto.replace(/\s*\n\s*/g, " ").replace(/(\s*\|\s*)+/g, " | ");
+  // Sem acentos, letra a letra, para que as posições continuem valendo no texto original.
+  const chave = [...plano].map((c) => { const n = norm(c); return n.length === c.length ? n : c; }).join("");
+  const i = chave.search(MAT);
+  if (i < 0) return "";
+  let a = Math.max(0, i - 150), b = Math.min(plano.length, i + 210);
+  if (a) a = plano.indexOf(" ", a) + 1;
+  if (b < plano.length) b = plano.lastIndexOf(" ", b);
+  return (a ? "… " : "") + plano.slice(a, b).trim() + (b < plano.length ? " …" : "");
+}
+
+const instituicaoDe = (orgao) => {
+  const partes = String(orgao || "").split("/").map((s) => s.trim()).filter(Boolean);
+  const nome = partes.find((p) => /universidade|instituto federal|centro federal|colegio/i.test(p)) || partes[1] || partes[0] || "";
+  const n = norm(nome);
+  const achada = INSTITUICOES.filter(([x]) => n.includes(norm(x))).sort((x, y) => y[0].length - x[0].length)[0];
+  return achada ? { inst: achada[0], sigla: achada[1], uf: achada[2] } : { inst: nome, sigla: "", uf: "" };
+};
+
+const numerosDe = (s) => [...norm(s).matchAll(/edital[^.;]{0,60}?n?[.º°o]*\s*(\d{1,4})\s*[/-]\s*(20\d{2})/g)].map((m) => `${+m[1]}/${m[2]}`);
+function numeroDoEdital(titulo, publicado) {
+  const direto = numerosDe(titulo)[0];
+  if (direto) return direto;
+  const m = /edital[^\d]{0,40}(\d{1,4})\b/.exec(norm(titulo));
+  return m ? `${+m[1]}/${(/\b(20\d{2})\b/.exec(titulo) || [, publicado.slice(0, 4)])[1]}` : null;
+}
+
+// ---------- INLABS ----------
+const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
+async function pedir(url, opcoes) {
+  let erro;
+  for (let k = 0; k < 4; k++) {
+    await dormir(k ? 5000 * 3 ** (k - 1) : 1000);
+    try {
+      const r = await fetch(url, { ...opcoes, signal: AbortSignal.timeout(180000) });
+      if (r.status < 500) return r;
+      erro = new Error(`HTTP ${r.status}`);
+    } catch (e) { erro = new Error(e.cause?.code || e.message); }
+  }
+  throw new Error(`o INLABS não respondeu (${erro.message})`);
+}
+
+async function entrar() {
+  const { INLABS_EMAIL: email, INLABS_SENHA: password } = process.env;
+  if (!email || !password) throw new Error("faltam INLABS_EMAIL e INLABS_SENHA");
+  const r = await pedir(INLABS + "logar.php", { method: "POST", redirect: "manual", body: new URLSearchParams({ email, password }) });
+  const c = r.headers.getSetCookie().map((x) => x.split(";")[0]).find((x) => x.startsWith("inlabs_session_cookie="));
+  if (!c) throw new Error("o INLABS recusou o login: confira INLABS_EMAIL e INLABS_SENHA");
+  return c;
+}
+
+// XML de uma seção num dia, ou null se não houve edição.
+async function baixarEdicao(cookie, dia, secao) {
+  const r = await pedir(`${INLABS}index.php?p=${dia}&dl=${dia}-${secao}.zip`, { headers: { Cookie: cookie, origem: "736372697074" } });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`HTTP ${r.status} ao baixar ${dia}-${secao}`);
+  const zip = Buffer.from(await r.arrayBuffer());
+  if (zip.subarray(0, 2).toString() !== "PK") return null; // sem edição, vem uma página comum
+  const arq = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "dou-")), "edicao.zip");
+  fs.writeFileSync(arq, zip);
+  try { return execFileSync("unzip", ["-p", arq, "*.xml"], { encoding: "utf8", maxBuffer: 2 ** 30 }); }
+  finally { fs.rmSync(path.dirname(arq), { recursive: true, force: true }); }
+}
+
+// ---------- principal ----------
+// Junta as matérias novas aos itens que já estavam na lista.
+function processar(materias, anteriores, hoje) {
+  const itens = new Map(anteriores.map((i) => [i.id, i]));
+  const conta = {}, prorrogacoes = [];
+  for (const m of materias) {
+    const inst = instituicaoDe(m.orgao);
+    const abertura = m.titulo + ". " + m.texto.slice(0, 1500);
+    if (/prorroga/.test(norm(abertura))) prorrogacoes.push({ inst: inst.inst, url: m.url, publicado: m.publicado, nums: numerosDe(abertura), prazo: prazoDe(m.texto, m.publicado) });
+    const c = classificar(m, m.texto);
+    if (c.fora) { conta[c.fora] = (conta[c.fora] || 0) + 1; continue; }
+    itens.set(m.id, { id: m.id, ...c, ...inst, titulo: m.titulo, numero: numeroDoEdital(m.titulo, m.publicado), publicado: m.publicado, prazo: prazoDe(m.texto, m.publicado), trecho: trechoDe(m.texto), url: m.url });
+  }
+  // Prorrogação: vale para o edital de mesmo número na mesma instituição.
+  for (const p of prorrogacoes) for (const i of itens.values()) {
+    if (p.prazo && i.numero && i.inst === p.inst && p.nums.includes(i.numero) && p.publicado >= i.publicado && (!i.prazo || p.prazo > i.prazo) && i.url !== p.url) Object.assign(i, { prazo: p.prazo, prorrogado: p.url });
+  }
+  const lista = [...itens.values()]
+    .filter((i) => (i.prazo ? i.prazo >= somaDias(hoje, -15) : i.publicado >= somaDias(hoje, -DIAS_SEM_PRAZO))) // 15 dias de folga: pode sair prorrogação
+    .sort((a, b) => (a.prazo || "9999").localeCompare(b.prazo || "9999") || b.publicado.localeCompare(a.publicado) || a.id.localeCompare(b.id));
+  return { lista, conta };
+}
+
+async function main() {
+  const arg = process.argv.slice(2);
+  const simular = arg.includes("--simular");
+  const dias = arg.includes("--dias") ? Number(arg[arg.indexOf("--dias") + 1]) : 0;
+  if (arg.includes("--dias") && !(dias > 0 && dias <= 120)) throw new Error("--dias pede um número de 1 a 120");
+
+  const arquivo = path.join(__dirname, "..", "dados", "concursos.json");
+  const antes = JSON.parse(fs.readFileSync(arquivo, "utf8"));
+  const hoje = hojeBR();
+  // Volta alguns dias além da última coleta, para não perder edição extra nem dia de falha.
+  const de = dias ? somaDias(hoje, -dias) : antes.atualizado ? somaDias(antes.atualizado, -4) : somaDias(hoje, -DIAS_INICIAIS);
+
+  console.log(`Diário Oficial da União, Seção 3, de ${de} a ${hoje}`);
+  const cookie = await entrar();
+  const materias = [];
+  let edicoes = 0;
+  for (let dia = de; dia <= hoje; dia = somaDias(dia, 1)) for (const secao of SECOES) {
+    const xml = await baixarEdicao(cookie, dia, secao);
+    if (!xml) continue;
+    const l = lerMaterias(xml).filter((m) => m.publicado && m.url);
+    if (!l.length) throw new Error(`o XML de ${dia}-${secao} mudou de formato: nenhuma matéria lida`);
+    console.log(`  ${dia} ${secao}: ${l.length} matérias`);
+    edicoes++;
+    materias.push(...l);
+  }
+  if (!edicoes) throw new Error(`nenhuma edição entre ${de} e ${hoje}`);
+
+  const { lista, conta } = processar(materias, antes.itens, hoje);
+  const abertos = lista.filter((i) => !i.prazo || i.prazo >= hoje);
+  console.log(`${materias.length} matérias lidas. Descartadas:`, conta);
+  console.log(`${abertos.length} editais em aberto`);
+  if (simular) { for (const i of abertos) console.log(`- [${i.tipo}/${i.aderencia}] ${i.sigla || i.inst} · ${i.titulo.slice(0, 90)} · prazo ${i.prazo || "?"}\n    ${i.trecho}\n    ${i.url}`); return; }
+  fs.writeFileSync(arquivo, JSON.stringify({ atualizado: hoje, itens: lista }, null, 1) + "\n");
+}
+
+module.exports = { prazoDe, classificar, trechoDe, lerMaterias, processar, instituicaoDe, numeroDoEdital, numerosDe };
+if (require.main === module) main().catch((e) => { console.error("ERRO: " + e.message); process.exit(1); });

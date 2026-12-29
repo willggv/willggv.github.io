@@ -48,7 +48,7 @@ const SEP = "\x1f";
 git("log", "--first-parent", "--no-merges", `--format=%H${SEP}%aI${SEP}%s`, "HEAD")
   .split("\n").filter(Boolean)
   .map((l) => l.split(SEP))
-  .filter(([, d, s]) => new Date(d) >= INICIO_SITE && !/^Atualiza feed\.xml$/.test(s))
+  .filter(([, d, s]) => new Date(d) >= INICIO_SITE && !/^Atualiza (feed\.xml|concursos)$/.test(s))
   .forEach(([h, d, s]) => {
     const pr = s.match(/\(#(\d+)\)\s*$/) || s.match(/\(PR #(\d+)\)\s*$/);
     const titulo = s.replace(/\s*\((PR )?#\d+\)\s*$/, "");

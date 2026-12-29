@@ -316,6 +316,30 @@
     </div>
   </section>
 
+  <!-- CONCURSOS (projeto Variáveis ocultas) -->
+  <section id="v-concursos" class="view" hidden>
+    <div class="faixa"><h1>Concursos</h1></div>
+    <div class="band">
+    <p class="larg">Concursos e processos seletivos em aberto para professor de matemática no ensino superior: vagas efetivas do magistério superior e contratos de substituto, temporário ou visitante. Esta página faz parte do projeto <a href="#projetos">Variáveis ocultas</a> e se atualiza sozinha, de segunda a sexta, a partir do Diário Oficial da União.</p>
+    <p class="nota" id="conc-quando" role="status">Carregando os editais…</p>
+    <div class="filtros" id="conc-filtros" role="group" aria-label="Filtrar editais"></div>
+    <ul class="lista concursos" id="conc-lista"></ul>
+
+    <h2 class="sec">Onde mais procurar</h2>
+    <p class="larg">O Diário Oficial da União cobre as universidades federais. As estaduais e as particulares publicam em outros lugares, que vale visitar:</p>
+    <ul class="ferr" id="conc-fontes"></ul>
+
+    <h2 class="sec">Como esta página funciona</h2>
+    <ul class="temas">
+      <li>Um robô lê os editais da Seção 3 do Diário Oficial que falam em professor e em matemática. O prazo, o tipo da vaga e o trecho são extraídos automaticamente e podem ter erros: <strong>o que vale é sempre o edital</strong>.</li>
+      <li>“Matemática entre as formações” marca os editais de outra área que aceitam, ou só citam, formação em matemática.</li>
+      <li>Quando o robô não encontra o prazo no texto, o edital fica na lista por 30 dias depois da publicação.</li>
+      <li>Vagas dos institutos federais para o ensino básico, técnico e tecnológico (EBTT) não entram.</li>
+    </ul>
+    <p class="nota"><a href="#projetos">← Voltar para Projetos</a></p>
+    </div>
+  </section>
+
   <!-- SOBRE -->
   <section id="v-sobre" class="view" hidden>
     <div class="faixa"><h1>Sobre</h1></div>
@@ -428,10 +452,10 @@
 
 <script src="assets/data.js?v=20261224"></script>
 <script src="assets/textos.js?v=20261223b"></script>
-<script src="assets/guias.js?v=20261215"></script>
+<script src="assets/guias.js?v=20261229"></script>
 <script src="assets/estudo.js?v=20261216zl"></script>
 <script src="assets/brasil.js?v=20261215"></script>
-<script src="assets/app.js?v=20261218"></script>
+<script src="assets/app.js?v=20261229"></script>
 <script src="assets/contador.js?v=20261215"></script>
 </body>
 </html>
