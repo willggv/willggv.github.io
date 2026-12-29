@@ -18,12 +18,16 @@ const prazos = [
 ];
 for (const [t, d] of prazos) assert.strictEqual(c.prazoDe(t, P), d, t);
 
-const cl = (titulo, orgao, texto) => { const r = c.classificar({ titulo, orgao }, texto); return r.fora ? "fora" : `${r.tipo}/${r.aderencia}`; };
+const cl = (titulo, orgao, texto) => { const r = c.classificar({ titulo, orgao }, texto); return r.fora ? "fora" : `${r.tipo}/${r.aderencia}${r.ebtt ? "/ebtt" : ""}`; };
 const UF = "Ministério da Educação/Universidade Federal do Paraná", IF = "Ministério da Educação/Instituto Federal do Paraná";
 assert.strictEqual(cl("EDITAL Nº 5/2026 - PROCESSO SELETIVO SIMPLIFICADO", UF, "Contratação de professor substituto. Área de conhecimento: Matemática. Inscrições de 1 a 5"), "selecao/area");
 assert.strictEqual(cl("EDITAL Nº 9/2026 - CONCURSO PÚBLICO", UF, "Professor do magistério superior. Área: Computação. Formação: graduação em Física. Mestrado em Matemática. Inscrições"), "concurso/formacao");
 assert.strictEqual(cl("EDITAL DE HOMOLOGAÇÃO", UF, "Resultado, professor, área Matemática, inscrições"), "fora");
-assert.strictEqual(cl("EDITAL Nº 1/2026", IF, "Professor EBTT, área Matemática, inscrições, processo seletivo"), "fora");
+assert.strictEqual(cl("EDITAL Nº 1/2026", IF, "Professor EBTT, área Matemática, inscrições, processo seletivo"), "selecao/area/ebtt");
+assert.strictEqual(cl("EDITAL Nº 2/2026", IF, "EDITAL Nº 2/2026 RETIFICAÇÃO DO EDITAL Nº 1/2026. Professor EBTT, área Matemática, inscrições"), "fora");
+assert.strictEqual(cl("EDITAL Nº 3/2026", IF, "Concurso público para técnico-administrativo em educação. Inscrições. Matemática. Professor"), "fora");
+assert.strictEqual(cl("EDITAL Nº 1/2026", "Estado do Ceará/Prefeitura de X", "Professor, área Matemática, inscrições, processo seletivo"), "fora");
+assert.strictEqual(c.instituicaoDe("Ministério da Educação/Instituto Federal de Educação, Ciência e Tecnologia do Paraná").inst, "Instituto Federal do Paraná");
 assert.strictEqual(cl("EDITAL Nº 1/2026 - CONCURSO PÚBLICO", UF, "Professor do magistério superior, área História. Inscrições"), "fora");
 
 assert.strictEqual(cl("EDITAL Nº 1/2026", UF, "Processo seletivo, professor substituto. Área | Titulação | Linguagens de Programação | Especialização em Computação, Matemática ou afins | inscrições"), "selecao/formacao");

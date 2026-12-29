@@ -327,12 +327,12 @@
     const entre = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
     const falta = (p) => { const n = entre(hoje, p); return n === 0 ? "encerra hoje" : n === 1 ? "encerra amanhã" : `encerra em ${n} dias`; };
     const url = (u) => (/^https?:\/\//.test(u || "") ? u : "");
-    const FILTROS = [["todos", "Tudo", () => true], ["concurso", "Concursos (efetivo)", (i) => i.tipo === "concurso"], ["selecao", "Processos seletivos", (i) => i.tipo === "selecao"], ["area", "Só área de Matemática", (i) => i.aderencia !== "formacao"]];
+    const FILTROS = [["todos", "Tudo", () => true], ["concurso", "Concursos (efetivo)", (i) => i.tipo === "concurso"], ["selecao", "Processos seletivos", (i) => i.tipo === "selecao"], ["superior", "Magistério superior", (i) => !i.ebtt], ["ebtt", "Institutos federais (EBTT)", (i) => i.ebtt], ["area", "Só área de Matemática", (i) => i.aderencia !== "formacao"]];
     let itens = [], filtro = "todos";
     const itemConc = (i) => `<li class="item">
         <span class="ano">${i.prazo ? esc(br(i.prazo).slice(0, 5)) : "—"}</span>
         <div>
-          <p class="tit"><span class="tag">${i.tipo === "concurso" ? "Concurso" : "Processo seletivo"}</span>${esc(i.inst)}${i.sigla ? ` (${esc(i.sigla)}${i.uf ? ", " + esc(i.uf) : ""})` : ""}</p>
+          <p class="tit"><span class="tag">${i.tipo === "concurso" ? "Concurso" : "Processo seletivo"}</span>${i.ebtt ? `<span class="tag">EBTT</span>` : ""}${esc(i.inst)}${i.sigla ? ` (${esc(i.sigla)}${i.uf ? ", " + esc(i.uf) : ""})` : ""}</p>
           <p class="meta">${esc(i.titulo)}</p>
           <p class="meta">${i.prazo ? `Inscrições até ${br(i.prazo)}, ${falta(i.prazo)}` : "Prazo não identificado: veja o edital"} · publicado em ${br(i.publicado)}${i.aderencia === "formacao" ? " · Matemática entre as formações" : ""}</p>
           ${i.trecho ? `<details class="abstract"><summary>Trecho do edital</summary><p>${esc(i.trecho)}</p></details>` : ""}

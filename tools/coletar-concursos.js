@@ -1,5 +1,5 @@
 // Coleta editais de concurso (efetivo) e de processo seletivo (substituto, temporário, visitante)
-// para professor de matemática no magistério superior, publicados na Seção 3 do Diário Oficial da União.
+// para professor de matemática nas universidades (magistério superior) e nos institutos federais (EBTT), publicados na Seção 3 do Diário Oficial da União.
 // Grava dados/concursos.json, que a página #concursos lê.
 //
 // Fonte: INLABS (inlabs.in.gov.br), o serviço da Imprensa Nacional feito para download automático do
@@ -98,9 +98,12 @@ function classificar(item, texto) {
   if (NAO_ABRE.test(titulo) || /torna(?:r)? publico (?:o|a) (?:resultado|homologacao|retificacao)|homologa(?:r)? o resultado|resultado (?:final|definitivo|preliminar|provisorio) d/.test(abertura)) return { fora: "não é abertura" };
   if (!/inscric(?:ao|oes)/.test(t)) return { fora: "sem inscrições" };
   if (!/\bprofessor|\bdocente|magisterio/.test(t)) return { fora: "não é para docente" };
-  // Institutos federais contratam quase sempre para o EBTT; só ficam os editais que falam em magistério superior.
+  // Cabeçalho em maiúsculas depois do número do edital: "RETIFICAÇÃO DO EDITAL...", "HOMOLOGAÇÃO DO RESULTADO..."
+  if (/RETIFICAÇÃO|HOMOLOGAÇÃO|RESULTADO FINAL|CONVOCAÇÃO|PRORROGAÇÃO DE VALIDADE/.test(texto.slice(0, 250))) return { fora: "não é abertura" };
   const superior = /magisterio superior/.test(t);
-  if (!/universidade|ensino superior/.test(norm(item.orgao)) && !superior) return { fora: "não é magistério superior" };
+  const universidade = /universidade|ensino superior/.test(norm(item.orgao));
+  const ebtt = !universidade && !superior && /instituto federal|centro federal|colegio pedro/.test(norm(item.orgao));
+  if (!universidade && !superior && !ebtt) return { fora: "não é instituição federal de ensino" };
   if (/tecnico[- ]administrativ/.test(abertura) && !superior) return { fora: "técnico-administrativo" };
 
   if (/vestibular|\bsisu\b|processo seletivo (?:para|de) (?:ingresso|estudantes|discentes)|lingua portuguesa \|.{0,60}\| matematica \|/.test(t) && !superior) return { fora: "seleção de estudantes" };
@@ -114,7 +117,7 @@ function classificar(item, texto) {
 
   // "area": Matemática é a área da vaga. "formacao": aparece só entre as formações aceitas.
   const area = AREA.test(t);
-  return { tipo, aderencia: area ? "area" : "formacao" };
+  return { tipo, aderencia: area ? "area" : "formacao", ...(ebtt ? { ebtt } : {}) };
 }
 
 // Um pedaço do edital em torno da palavra "Matemática", para quem lê julgar a vaga.
@@ -136,7 +139,7 @@ const instituicaoDe = (orgao) => {
   const nome = partes.find((p) => /universidade|instituto federal|centro federal|colegio/i.test(p)) || partes[1] || partes[0] || "";
   const n = norm(nome);
   const achada = INSTITUICOES.filter(([x]) => n.includes(norm(x))).sort((x, y) => y[0].length - x[0].length)[0];
-  return achada ? { inst: achada[0], sigla: achada[1], uf: achada[2] } : { inst: nome, sigla: "", uf: "" };
+  return achada ? { inst: achada[0], sigla: achada[1], uf: achada[2] } : { inst: nome.replace(/^(Instituto Federal) de Educação, Ciência e Tecnologia/i, "$1"), sigla: "", uf: "" };
 };
 
 const numerosDe = (s) => [...norm(s).matchAll(/edital[^.;]{0,60}?n?[.º°o]*\s*(\d{1,4})\s*[/-]\s*(20\d{2})/g)].map((m) => `${+m[1]}/${m[2]}`);
@@ -254,7 +257,7 @@ async function main() {
   const abertos = lista.filter((i) => !i.prazo || i.prazo >= hoje);
   console.log(`${materias.length} matérias lidas. Descartadas:`, conta);
   console.log(`${abertos.length} editais em aberto`);
-  if (simular) { for (const i of abertos) console.log(`- [${i.tipo}/${i.aderencia}] ${i.sigla || i.inst} · ${i.titulo.slice(0, 90)} · prazo ${i.prazo || "?"}\n    ${i.trecho}\n    ${i.url}`); console.log("\nDescartadas que citam matemática:"); for (const f of fora) console.log("- " + f); return; }
+  if (simular) { for (const i of abertos) console.log(`- [${i.tipo}/${i.aderencia}${i.ebtt ? "/ebtt" : ""}] ${i.sigla || i.inst} · ${i.titulo.slice(0, 90)} · prazo ${i.prazo || "?"}\n    ${i.trecho}\n    ${i.url}`); console.log("\nDescartadas que citam matemática:"); for (const f of fora) console.log("- " + f); return; }
   fs.writeFileSync(arquivo, JSON.stringify({ atualizado: hoje, pendentes: [...new Set(falhas)], itens: lista }, null, 1) + "\n");
 }
 
