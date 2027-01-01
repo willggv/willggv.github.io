@@ -4,33 +4,9 @@
   <title>Willian Velasco: novidades e textos</title>
   <link>https://willianvelasco.com.br/</link>
   <atom:link href="https://willianvelasco.com.br/feed.xml" rel="self" type="application/rss+xml"/>
-  <description>Todas as atualizações da página de Willian Velasco (UTFPR): mudanças no site, textos de divulgação escritos para o LEMMA, concursos e seleções em matemática, artigos, palestras, minicursos e bancas.</description>
+  <description>Novidades da página de Willian Velasco (UTFPR): textos de divulgação escritos para o LEMMA, concursos e seleções em matemática, artigos, palestras, minicursos, bancas, disciplinas e guias.</description>
   <language>pt-BR</language>
-  <lastBuildDate>Fri, 01 Jan 2027 18:35:22 GMT</lastBuildDate>
-  <item>
-    <title>Site: Feed RSS: volta a mostrar as mudanças do site desde o PR 15</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-59f779fb9745</guid>
-    <pubDate>Fri, 01 Jan 2027 18:35:22 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Feed RSS: volta a mostrar as mudanças do site desde o PR 15. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/43</description>
-  </item>
-  <item>
-    <title>Site: Feed RSS: inclui os concursos e seleções em aberto</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-0919e87d7f6b</guid>
-    <pubDate>Fri, 01 Jan 2027 18:26:34 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Feed RSS: inclui os concursos e seleções em aberto. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/39</description>
-  </item>
-  <item>
-    <title>Site: Bloqueio leve de robôs de IA (robots.txt e meta tag)</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-c80adbd0ceca</guid>
-    <pubDate>Thu, 31 Dec 2026 20:14:42 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Bloqueio leve de robôs de IA (robots.txt e meta tag). Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/42</description>
-  </item>
+  <lastBuildDate>Thu, 31 Dec 2026 20:00:30 GMT</lastBuildDate>
   <item>
     <title>Processo seletivo: Instituto Federal de Rondônia</title>
     <link>https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=31/12/2026&amp;jornal=530&amp;pagina=54</link>
@@ -48,28 +24,12 @@
     <description><![CDATA[<p>EDITAL GABGEP Nº 105, DE 29 DE DEZEMBRO DE 2026</p><p>Prazo não identificado: veja o edital. Publicado em 30/12/2026.</p><p>Trecho do edital: … na Rua João Miguel Caram, 731, Jardim Pioneiros, Londrina-PR, para a carreira de Professor do Magistério Federal Substituto, na área/subárea de Matemática, nos termos do Edital nº 002/2026-PS-LD e do Edital de Condições Gerais, disponível em https://sei.utfpr.edu.br/sei/publicacoes/controlador_publicacoes.php?acao=publicacao_ …</p><p><a href="https://willianvelasco.com.br/#concursos">Todos os editais em aberto</a></p>]]></description>
   </item>
   <item>
-    <title>Site: Concursos: relato pessoal no início da página</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-bbd38391014b</guid>
-    <pubDate>Wed, 30 Dec 2026 13:35:32 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Concursos: relato pessoal no início da página. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/38</description>
-  </item>
-  <item>
     <title>Concurso: Universidade de São Paulo (USP, SP), inscrições até 12/01/2027</title>
     <link>https://www.ime.usp.br/professor-titular-em-algebra-concurso-do-ime-recebe-inscricoes-ate-janeiro-de-2027/</link>
     <guid isPermaLink="false">wv-concurso-e8004a8f9d0e</guid>
     <pubDate>Tue, 29 Dec 2026 23:30:05 GMT</pubDate>
     <category>Concursos e seleções</category>
     <description><![CDATA[<p>Edital DvAcad nº 038/2026: uma vaga de Professor Titular em Álgebra, com dedicação integral, no Departamento de Matemática do IME</p><p>Inscrições até 12/01/2027. Publicado em 19/08/2026.</p><p><a href="https://willianvelasco.com.br/#concursos">Todos os editais em aberto</a></p>]]></description>
-  </item>
-  <item>
-    <title>Site: Concursos: editais da UENP</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-75c182fd2262</guid>
-    <pubDate>Tue, 29 Dec 2026 23:23:07 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Concursos: editais da UENP. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/36</description>
   </item>
   <item>
     <title>Concurso: Universidade Estadual do Norte do Paraná (UENP, PR), inscrições até 10/03/2027</title>
@@ -88,52 +48,36 @@
     <description><![CDATA[<p>Edital nº 386/2026-PRORH: vagas de 20 horas em Análise (Bandeirantes) e em Álgebra Linear, Ensino de Matemática e Matemática Aplicada (Cornélio Procópio)</p><p>Inscrições de 15/01/2027 a 11/02/2027. Publicado em 18/12/2026.</p><p><a href="https://willianvelasco.com.br/#concursos">Todos os editais em aberto</a></p>]]></description>
   </item>
   <item>
-    <title>Site: Variáveis ocultas: como escrever um projeto de pesquisa</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-5333af39153e</guid>
-    <pubDate>Tue, 29 Dec 2026 15:46:44 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Variáveis ocultas: como escrever um projeto de pesquisa. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/35</description>
+    <title>Guia: Como preparar o memorial e o plano de trabalho</title>
+    <link>https://willianvelasco.com.br/#vo-memorial</link>
+    <guid isPermaLink="false">wv-guia-como-preparar-o-memorial-e-o-plano-de-trabalho</guid>
+    <pubDate>Tue, 29 Dec 2026 15:44:38 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>Estas dicas saíram da estrutura dos memoriais e planos que escrevi para os meus concursos mais recentes. Tirei o que era só meu e deixei o esqueleto, para você preencher com a sua história. É um ponto de partida, não um modelo oficial.</p>]]></description>
   </item>
   <item>
-    <title>Site: Concursos: buscador por tema, memorial, projeto e plano de aula</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-5bd8401f1595</guid>
-    <pubDate>Tue, 29 Dec 2026 15:36:29 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Concursos: buscador por tema, memorial, projeto e plano de aula. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/34</description>
+    <title>Guia: Como escrever um projeto de pesquisa</title>
+    <link>https://willianvelasco.com.br/#vo-projeto</link>
+    <guid isPermaLink="false">wv-guia-como-escrever-um-projeto-de-pesquisa</guid>
+    <pubDate>Tue, 29 Dec 2026 15:44:38 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>Estas dicas saíram dos projetos que escrevi desde o fim do doutorado, para bolsas e pós-doutorados, e do que aprendi com quem leu e comentou cada um. Boa parte são conselhos do professor <strong>Marcelo Muniz Alves</strong> (UFPR), que orientou a minha tese e leu vários desses projetos. Resumi com as minhas palavras o que ele me ensinou, pensando no meu caso, então adapte ao seu.</p>]]></description>
   </item>
   <item>
-    <title>Site: Lembrete da letra legível; Teorema Espectral nas dicas de estudo</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-2d6dccfc4998</guid>
-    <pubDate>Tue, 29 Dec 2026 14:24:53 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Lembrete da letra legível; Teorema Espectral nas dicas de estudo. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/33</description>
+    <title>Guia: Como fazer um plano de aula, com um modelo</title>
+    <link>https://willianvelasco.com.br/#vo-plano-aula</link>
+    <guid isPermaLink="false">wv-guia-como-fazer-um-plano-de-aula-com-um-modelo</guid>
+    <pubDate>Tue, 29 Dec 2026 15:10:53 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>O plano de aula é um texto curto, de uma ou duas páginas, que responde a três perguntas: o que o aluno vai saber fazer no fim, como a aula chega lá e como você vai saber se deu certo.</p>]]></description>
   </item>
   <item>
-    <title>Site: Concursos: link para os guias; Orientação: slides da Deivianny</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-14cd5a424922</guid>
-    <pubDate>Tue, 29 Dec 2026 14:16:41 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Concursos: link para os guias; Orientação: slides da Deivianny. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/32</description>
-  </item>
-  <item>
-    <title>Site: Página inicial: Variáveis ocultas; Recomendações: Papelaria</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-8316dbfece36</guid>
-    <pubDate>Tue, 29 Dec 2026 14:12:22 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Página inicial: Variáveis ocultas; Recomendações: Papelaria. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/31</description>
-  </item>
-  <item>
-    <title>Site: Variáveis ocultas: dicas para concursos e para bancas</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-825cc232a5ad</guid>
-    <pubDate>Tue, 29 Dec 2026 14:01:59 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Variáveis ocultas: dicas para concursos e para bancas. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/30</description>
+    <title>Guia: Como ler um trabalho e participar de uma banca</title>
+    <link>https://willianvelasco.com.br/#vo-bancas</link>
+    <guid isPermaLink="false">wv-guia-como-ler-um-trabalho-e-participar-de-uma-banca</guid>
+    <pubDate>Tue, 29 Dec 2026 13:54:23 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>Estas dicas servem para bancas de TCC, mestrado e iniciação científica e para pareceres de relatório. Elas juntam duas fontes: os conselhos que recebi do professor <strong>Marcelo Muniz Alves</strong> (UFPR) quando fui convidado para uma banca de mestrado, recém-doutor, resumidos por mim e dados para aquele cenário; e o roteiro que uso para revisar os relatórios dos meus orientandos.</p>]]></description>
   </item>
   <item>
     <title>Processo seletivo: Instituto Federal Farroupilha, inscrições até 03/01/2027</title>
@@ -344,28 +288,32 @@
     <description><![CDATA[<p>EDITAL PROGEPE Nº 152, DE 2 DE DEZEMBRO DE 2026</p><p>Prazo não identificado: veja o edital. Publicado em 03/12/2026.</p><p>Matemática aparece entre as formações aceitas.</p><p>Trecho do edital: … Produção, Engenharia de Software, Engenharia Elétrica, Engenharia Industrial, Engenharia Mecatrônica, Estatística, Estatística e Ciência de Dados, Matemática, Matemática Aplicada e Computação Científica, Matemática Aplicada e Computacional, Matemática Computacional, Sistemas de Informação ou Tecnologia em Processamento de Dados e Doutorado em qualquer …</p><p><a href="https://willianvelasco.com.br/#concursos">Todos os editais em aberto</a></p>]]></description>
   </item>
   <item>
-    <title>Site: Variáveis ocultas: página de concursos e seleções em matemática</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-3a6245d3b542</guid>
-    <pubDate>Tue, 29 Dec 2026 13:43:29 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Variáveis ocultas: página de concursos e seleções em matemática. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/29</description>
+    <title>Guia: Como estudar para concursos</title>
+    <link>https://willianvelasco.com.br/#vo-estudar</link>
+    <guid isPermaLink="false">wv-guia-como-estudar-para-concursos</guid>
+    <pubDate>Tue, 29 Dec 2026 13:45:59 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>Estas dicas valem para concursos efetivos e para seleções de substitutos e temporários. A primeira parte é o jeito como eu estudo. A segunda reúne os conselhos que recebi dos professores <strong>Marcelo Muniz Alves</strong> (UFPR) e <strong>Eliezer Batista</strong> (UFSC). Tudo parte do meu caso, então adapte ao seu cenário.</p>]]></description>
   </item>
   <item>
-    <title>Site: Trabalhos: dois artigos novos do Hexagon</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-e00c57c80b9b</guid>
-    <pubDate>Thu, 24 Dec 2026 18:46:20 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Trabalhos: dois artigos novos do Hexagon. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/28</description>
+    <title>Artigo: Exact plurigenera and local Tate degenerations of twisted logarithmic transforms</title>
+    <link>https://hexagonmath.org/2612.04994v2</link>
+    <guid isPermaLink="false">wv-artigo-2026-exact-plurigenera-and-local-tate-degenerations-of-twisted-lo</guid>
+    <pubDate>Thu, 24 Dec 2026 18:44:21 GMT</pubDate>
+    <category>Artigo</category>
+    <description>com Yuri Ximenes Lecca · Hexagon 2612.04994 (preprint)
+
+For the Alpöge–Claude–Engel construction with logarithmic transformations of multiplicities 3r and 4s, we prove the exact canonical-bundle formula and determine all plurigenera, anti-plurigenera, the torsion order in Kodaira dimension zero, the minimal canonical descent exponent, and the Iitaka fibrations. We then analyze the local Tate degeneration of the marked framed Albanese elliptic factors of the reduced bielliptic fibres. We distinguish the ambient family with its Gauss–Manin local system, the constant-coordinate model, and the single-valued reference curve. With l₀ = 3 and l₁ = 2 and Nᵢ = mᵢ/lᵢ, the reference curve has Tate parameter of vanishing order lᵢ at u = 0 (Kodaira type I_lᵢ); the cycle carrying the logarithmic period is the quotient-generator cycle, which has monodromy shift by the invariant cycle δ, not by lᵢuᵢ. The torsion translation produces an isogeny of degree mᵢ and changes the framed parameter to a root-of-unity multiple of the mᵢ-th root of the reference parameter; the corresponding exponent in u is lᵢ/mᵢ = 1/Nᵢ. The reduced denominator Nᵢ determines the minimal cyclic cover u = v^Nᵢ, and the root-of-unity factor ξᵢ, intrinsic relative to the fixed period marking, has exact order Nᵢ/gcd(ρᵢ,Nᵢ). On this cover the Tate parameter has vanishing order one, giving Kodaira type I₁, j-pole order one, and unipotent local monodromy. We define marked and unmarked descent, prove its equivalence with the lattice and j-invariant criteria, classify the admissible arithmetic data and isogeny kernels, and isolate the model-dependent constant. We also prove a rigidity criterion for the cyclic torsion kernel: with the reference torus and kernel fixed, descent to the punctured u-disc occurs if and only if Nᵢ = 1 (equivalently r = 1 on the first factor; on the second factor N₁ = 2s &gt; 1, so no admissible data can descend). Thus, outside cover order one, a global presentation requires changing the torsion subgroup; the non-descent statements concern the constant-coordinate model.</description>
   </item>
   <item>
-    <title>Site: LEMMA: novo texto "Objetos, setas e o que se faz com elas"</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-157bb8d5990c</guid>
-    <pubDate>Wed, 23 Dec 2026 19:00:28 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>LEMMA: novo texto "Objetos, setas e o que se faz com elas". Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/27</description>
+    <title>Artigo: Homotopical and Strict Fractional Suspensions: Picard Spectra, Obstructions, and the Height-One Case</title>
+    <link>https://hexagonmath.org/2612.04331v1</link>
+    <guid isPermaLink="false">wv-artigo-2026-homotopical-and-strict-fractional-suspensions-picard-spectra</guid>
+    <pubDate>Thu, 24 Dec 2026 18:44:21 GMT</pubDate>
+    <category>Artigo</category>
+    <description>com Yuri Ximenes Lecca · Hexagon 2612.04331 (preprint)
+
+These notes give a guided expository account of fractional suspensions of the integer grading of a stable symmetric monoidal infinity-category. The homotopical notion is an E-infinity map from the singular complex of a topological abelian group to the Picard infinity-groupoid; it is distinguished from the strict topological variant used for profinite component groups. By the recognition principle, the space of homotopical fractional suspensions is equivalent to the mapping space from the associated connective spectrum to the Picard spectrum. This reduces the formal classification to stable homotopy theory and yields the no-go theorem for contractible groups. For the stable homotopy category we discuss the non-split degree fiber sequence and its obstruction and twist spaces. We also treat strict profinite degrees, the K(1)-local Picard group at odd primes, and Adams fibers on p-complete complex K-theory. For p greater than 2, the height-one identification of the p-adic unit group with the full even Picard subgroup is stated with its precise normalization, distinguishing this subgroup, the kernel of local degree, and the ordinary even suspensions. Standard inputs are cited as such; the remaining open problems are separated from the computations carried out here.</description>
   </item>
   <item>
     <title>LEMMA (teoria): Objetos, setas e o que se faz com elas</title>
@@ -376,108 +324,166 @@
     <description><![CDATA[<p>Nas últimas semanas falamos da história da Teoria de Categorias, primeiro no mundo, em &quot;o caminho mais abstrato entre dois objetos é uma seta&quot;, e depois no Brasil, em &quot;a evolução das setas na terra das flechas&quot;. Aqui é o Will, e hoje vamos aos conceitos.</p><p>Uma categoria tem objetos e setas (os morfismos) entre eles. Setas que se encaixam podem ser compostas, a composição é associativa e cada objeto tem uma seta identidade. É só isso: a definição não diz o que os objetos são, apenas como as setas se comportam. Conjuntos e funções formam uma categoria; grupos e homomorfismos, outra. Mas as setas não precisam ser funções: em uma ordem parcial, há uma seta de x para y quando x é menor ou igual a y, e a composição é a transitividade. Em &quot;Conceptual Mathematics&quot;, F. William Lawvere e Stephen Schanuel partem de conjuntos e funções bem simples para construir essas ideias quase sem pré-requisitos.</p><p>A mudança de olhar está em estudar um objeto pelas setas que chegam e saem dele, e não pelo que há dentro. Tai-Danae Bradley, no blog Math3ma, insiste nesse ponto: o que importa são as relações. O produto, por exemplo, é definido por uma propriedade universal, que diz como qualquer outro objeto se relaciona com ele. Com isso, dois objetos que cumprem a mesma propriedade são isomorfos, e de um único modo compatível com ela. O lema de Yoneda leva a ideia ao limite: um objeto fica determinado, a menos de isomorfismo, pelo modo como todos os outros mandam setas para ele.</p><p>Depois subimos um degrau. Um funtor leva uma categoria em outra preservando composição e identidades. Uma transformação natural compara dois funtores. E uma adjunção liga dois funtores que vão em sentidos opostos, como uma tradução de ida e volta que não precisa ser perfeita. O exemplo clássico é o grupo livre: dar um homomorfismo a partir dele é o mesmo que dizer para onde vai cada gerador.</p><p>No Lemma, essa linguagem aparece em várias frentes. Uma é a categorificação, que é reorganizar um problema dentro de categorias. Outra é a lógica categórica: seguindo Lawvere, os quantificadores &quot;existe&quot; e &quot;para todo&quot; são adjuntos. Há ainda os topoi enriquecidos, voltados à geometria, e as teorias quânticas de campos topológicas, em que a própria teoria é um funtor. Nos Fundamentos Atributivos, linha de que participo com Yuri Ximenes, a ideia é tratar com um mesmo princípio os homomorfismos, a continuidade, os funtores e a subtipagem em programação.</p><p>Fui apresentado à Teoria de Categorias no mestrado e, quase 15 anos depois, sigo encantado com a teoria e suas aplicações. Em especial com as mais recentes divulgadas pelo Topos Institute, como o CatColab, uma plataforma aberta e colaborativa de modelagem que usa categorias duplas por baixo do capô, sem exigir que o usuário seja matemático.</p><div class="tab-wrap"><table class="tab-texto"><thead><tr><th>Conceito</th><th>Em uma frase</th><th>Exemplo</th></tr></thead><tbody><tr><td>Categoria</td><td>Objetos e setas que se compõem, com identidades</td><td>Conjuntos e funções</td></tr><tr><td>Isomorfismo</td><td>Seta que tem uma inversa</td><td>Bijeção entre conjuntos</td></tr><tr><td>Propriedade universal</td><td>Define um objeto por como os outros se ligam a ele</td><td>Produto cartesiano A x B</td></tr><tr><td>Funtor</td><td>Seta entre categorias que preserva a composição</td><td>Grupo fundamental de um espaço com ponto base</td></tr><tr><td>Transformação natural</td><td>Seta entre funtores, coerente com todos os morfismos</td><td>V -&gt; V** (bidual de um espaço vetorial)</td></tr><tr><td>Adjunção</td><td>Par de funtores F e G com Hom(FX,Y) = Hom(X,GY)</td><td>Grupo livre e funtor esquecimento</td></tr><tr><td>Topos</td><td>Categoria que se comporta como um universo de conjuntos, com lógica própria</td><td>Feixes sobre um espaço topológico</td></tr></tbody></table></div><p>Se quiser bater um papo sobre isso, ou sobre qualquer coisa na interseção de Matemática, Lógica, Programação e Filosofia, venha trocar ideias conosco no nosso Discord.</p><p class="ref">Referências:<br>LAWVERE, F. William; SCHANUEL, Stephen H. Conceptual Mathematics: a first introduction to categories. 2. ed. Cambridge University Press, 2009.<br>BRADLEY, Tai-Danae. What is Category Theory Anyway? <a href="https://www.math3ma.com/blog/what-is-category-theory-anyway">math3ma.com/blog/what-is-category-theory-anyway</a><br>LEMMA. Pesquisa. <a href="https://lemmagrp.com/pesquisa/">lemmagrp.com/pesquisa</a><br>TOPOS INSTITUTE. Research Software Engineer, Type Theory (sobre o CatColab). <a href="https://topos.institute/community/jobs/ca-2026-rse-1/">topos.institute/community/jobs/ca-2026-rse-1</a></p><p class="ref"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7541574328149102592">Publicação no LinkedIn</a></p>]]></description>
   </item>
   <item>
-    <title>Site: Trabalhos: artigo de quantificadores (Hexagon/Zenodo) e arXiv do Cohesive 2-Topoi</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-a9b50daec4ee</guid>
-    <pubDate>Mon, 21 Dec 2026 16:51:33 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Trabalhos: artigo de quantificadores (Hexagon/Zenodo) e arXiv do Cohesive 2-Topoi. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/26</description>
+    <title>Artigo: Equivariant Quantifier Families over Chains and MV-Algebras: Ideals, Frames, and Threshold Classifications</title>
+    <link>https://hexagonmath.org/2612.03552v1</link>
+    <guid isPermaLink="false">wv-artigo-2026-equivariant-quantifier-families-over-chains-and-mv-algebras-</guid>
+    <pubDate>Mon, 21 Dec 2026 16:50:05 GMT</pubDate>
+    <category>Artigo</category>
+    <description>com Yuri Ximenes Lecca · Hexagon 2612.03552 (preprint)
+
+We study multiset-based quantifiers: operations combining a finitely supported multiset of truth values over a bounded chain into one truth value, subject to coefficientwise monotonicity and truth-value equivariance. Retaining multiplicities (rather than only supports) captures cardinality thresholds and order statistics, while the support-invariant quotient recovers the column-based theory. We treat the lattice and Łukasiewicz laws. Over the Boolean chain, admissible quantifiers are variable thresholds. Over finite chains, the lattice law yields classification by nested threshold families. Over the unit interval, we obtain an extraction and reconstruction parametrization by closed admissible sets. Under the Łukasiewicz law, quantifiers are truncation-open up-sets, containing the order statistics but no non-degenerate subnormalized weighted averages. Value-monotone Łukasiewicz quantifiers are characterized by a dominance up-set condition. The MV-algebraic core gives factorisation through every ideal quotient, coordinatewise decomposition on direct products, and classification on finite MV-algebras via shift-saturated up-sets. The unit-interval theorem extends to complete MV-chains without jumps from below. Subdirect representation yields semisimple, Boolean-algebra, and prime-spectrum descriptions, and over [0,1] the admissible Łukasiewicz quantifiers form a frame isomorphic to that of truncation-open up-sets.</description>
   </item>
   <item>
-    <title>Site: Deivianny: slides atualizados e relatório</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-0572182c6979</guid>
-    <pubDate>Fri, 18 Dec 2026 19:27:29 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Deivianny: slides atualizados e relatório. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/25</description>
+    <title>Guia: livros por assunto, Física para matemáticos</title>
+    <link>https://willianvelasco.com.br/#guias</link>
+    <guid isPermaLink="false">wv-guia-livros-por-assunto-fisica-para-matematicos</guid>
+    <pubDate>Wed, 16 Dec 2026 23:00:18 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>Antes: Cálculo de uma e de várias variáveis.</p><ul><li>Base: Curso de Física Básica, vols. 1–4; The Feynman Lectures on Physics, vols. I–III</li><li>Para matemáticos: Physics for Mathematicians: Mechanics I</li></ul>]]></description>
   </item>
   <item>
-    <title>Site: Uso de IA: corrige numeração 7, 8, 9</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-a4b00859d2ee</guid>
-    <pubDate>Fri, 18 Dec 2026 16:03:07 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Uso de IA: corrige numeração 7, 8, 9. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/24</description>
+    <title>Guia: livros por assunto, Exercícios resolvidos</title>
+    <link>https://willianvelasco.com.br/#guias</link>
+    <guid isPermaLink="false">wv-guia-livros-por-assunto-exercicios-resolvidos</guid>
+    <pubDate>Wed, 16 Dec 2026 22:56:45 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>Antes: Use junto com a trilha do assunto: tente cada exercício antes de ler a solução.</p><ul><li>Coleção Schaum: Schaum's Outline of Calculus; Schaum's Outline of Advanced Calculus; Schaum's Outline of Vector Analysis; Schaum's Outline of Complex Variables; Schaum's Outline of Linear Algebra; Schaum's Outline of Modern Abstract Algebra; Schaum's Outline of General Topology; Schaum's Outline of Set Theory and Related Topics; Matemática Discreta; Schaum's Outline of Differential Geometry; Schaum's Outline of Differential Equations</li><li>Outros livros de problemas: Exercises in Classical Ring Theory; Counterexamples in Analysis</li></ul>]]></description>
   </item>
   <item>
-    <title>Site: Orientação: preceitos de uso de IA</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-80d106ab6f2f</guid>
-    <pubDate>Fri, 18 Dec 2026 15:57:58 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Orientação: preceitos de uso de IA. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/23</description>
+    <title>Guia: livros por assunto, Semigrupos inversos e grupoides</title>
+    <link>https://willianvelasco.com.br/#guias</link>
+    <guid isPermaLink="false">wv-guia-livros-por-assunto-semigrupos-inversos-e-grupoides</guid>
+    <pubDate>Wed, 16 Dec 2026 20:27:34 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>Antes: Grupos; noções de categorias ajudam.</p><ul><li>Semigrupos: Inverse Semigroups: The Theory of Partial Symmetries; Inverse Semigroups; Fundamentals of Semigroup Theory</li><li>Grupoides: An Introduction to Groups, Groupoids and Their Representations; Topology and Groupoids; Categories and Groupoids</li><li>Rumo às álgebras de operadores: Groupoids, Inverse Semigroups, and their Operator Algebras</li></ul>]]></description>
   </item>
   <item>
-    <title>Site: Guias de estudo: livros do Manfredo do Carmo</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-6dd3d27b0b45</guid>
-    <pubDate>Thu, 17 Dec 2026 21:55:49 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Guias de estudo: livros do Manfredo do Carmo. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/22</description>
+    <title>Guia: livros por assunto, Lógica e teoria dos conjuntos</title>
+    <link>https://willianvelasco.com.br/#guias</link>
+    <guid isPermaLink="false">wv-guia-livros-por-assunto-logica-e-teoria-dos-conjuntos</guid>
+    <pubDate>Wed, 16 Dec 2026 20:27:34 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>Antes: Familiaridade com demonstrações (veja a trilha de estratégias de prova).</p><ul><li>Primeiro contato: Lógica Matemática; Introdução à Lógica; Iniciação à Lógica Matemática; Schaum's Outline of Theory and Problems of Set Theory and Related Topics; Matemática Discreta; Naive Set Theory; Beginning Mathematical Logic: A Study Guide</li><li>Lógica de primeira ordem: A Friendly Introduction to Mathematical Logic; Mathematical Logic; A Mathematical Introduction to Logic</li><li>Teoria dos conjuntos: Teoria dos Conjuntos: uma Introdução Maliciosa; A Teoria dos Conjuntos e os Fundamentos da Matemática; Set Theory: An Open Introduction; Sets for Mathematics; Elements of Set Theory; Set Theory</li><li>Incompletude: An Introduction to Gödel's Theorems; Gödel's Incompleteness Theorems; Computability: Computable Functions, Logic, and the Foundations of Mathematics</li></ul>]]></description>
   </item>
   <item>
-    <title>Site: Guias de estudo: remove a etiqueta “indicação”</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-6068f878574d</guid>
-    <pubDate>Thu, 17 Dec 2026 19:08:49 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Guias de estudo: remove a etiqueta “indicação”. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/21</description>
+    <title>Guia: livros por assunto, Análise</title>
+    <link>https://willianvelasco.com.br/#guias</link>
+    <guid isPermaLink="false">wv-guia-livros-por-assunto-analise</guid>
+    <pubDate>Wed, 16 Dec 2026 20:20:26 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>Antes: Cálculo de uma variável e alguma prática com demonstrações (veja a trilha de estratégias de prova).</p><ul><li>Primeiro contato: Understanding Analysis; Real Analysis: A Long-Form Mathematics Textbook; Introduction to Real Analysis; Análise Real, vol. 1; Um curso fechado e limitado de Análise Real; Análise Real</li><li>Base: Real Analysis; Elementary Classical Analysis; Curso de Análise, vol. 1; Mathematical Analysis; A Course in Calculus and Real Analysis; A Course in Multivariable Calculus and Analysis; Real Mathematical Analysis; Principles of Mathematical Analysis; Counterexamples in Analysis; Limits: A New Approach to Real Analysis; Mathematical Analysis: An Introduction; Curso de Análise, vol. 2; Análise Real, vol. 3: Análise Vetorial; Mathematical Analysis I e II; Elements of the Theory of Functions and Functional Analysis; Introduction to Topology and Modern Analysis</li><li>Análise complexa: Cálculo em uma Variável Complexa; Uma Variável Complexa; Visual Complex Analysis; Funções de uma Variável Complexa; Complex Functions: An Algebraic and Geometric Viewpoint; Complex Analysis; Functions of One Complex Variable I; Basic Complex Analysis; Complex Analysis; Theory of Complex Functions; Funciones de Variable Compleja</li><li>Medida, integração e análise funcional: Measure, Integration &amp; Real Analysis; Lectures and Exercises on Functional Analysis; Real Analysis: Modern Techniques and Their Applications; Real Analysis; Real and Complex Analysis; Real and Functional Analysis; Measure and Category; An Introduction to Measure Theory; Measure and Integral: An Introduction to Real Analysis; Introductory Functional Analysis with Applications; Introdução à Análise Funcional; A Short Course on Banach Space Theory; Functional Analysis, Sobolev Spaces and Partial Differential Equations; Functional Analysis; Functional Analysis; Introdução à Análise Funcional: Espaços de Banach e Cálculo Diferencial; Introducción a la Integral de Lebesgue en la Recta; Introducción a los Espacios de Hilbert</li><li>Análise harmônica: Fourier Analysis on Finite Groups and Applications; Principles of Harmonic Analysis; Fourier Analysis on Groups</li><li>Leopoldo Nachbin: Lectures on the Theory of Distributions; The Haar Integral; Topology and Order; Elements of Approximation Theory; Holomorphic Functions, Domains of Holomorphy and Local Properties</li><li>Livros digitais da UFSC: Elementos de Análise</li></ul>]]></description>
   </item>
   <item>
-    <title>Site: Guias de estudo: surveys de ações parciais</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-579349b059ad</guid>
-    <pubDate>Wed, 16 Dec 2026 23:04:25 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Guias de estudo: surveys de ações parciais. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/19</description>
+    <title>Guia: livros por assunto, Aritmética e teoria dos números</title>
+    <link>https://willianvelasco.com.br/#guias</link>
+    <guid isPermaLink="false">wv-guia-livros-por-assunto-aritmetica-e-teoria-dos-numeros</guid>
+    <pubDate>Wed, 16 Dec 2026 20:13:15 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>Antes: Indução e divisibilidade.</p><ul><li>Base: Aritmética; Números: uma introdução à matemática; Fundamentos de Aritmética; Introdução à Teoria dos Números; A Friendly Introduction to Number Theory; Elementary Number Theory; El Concepto de Número</li><li>Aprofundamento: A Classical Introduction to Modern Number Theory</li></ul>]]></description>
   </item>
   <item>
-    <title>Site: Guias de estudo: livros da Edusp</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-b76110cbfba7</guid>
-    <pubDate>Wed, 16 Dec 2026 23:00:36 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Guias de estudo: livros da Edusp. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/18</description>
+    <title>Guia: livros por assunto, Geometria euclidiana</title>
+    <link>https://willianvelasco.com.br/#guias</link>
+    <guid isPermaLink="false">wv-guia-livros-por-assunto-geometria-euclidiana</guid>
+    <pubDate>Wed, 16 Dec 2026 20:03:22 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>Antes: Nenhum além do ensino médio; o hábito de demonstrar ajuda.</p><ul><li>Primeiro contato: The First Six Books of the Elements of Euclid; Construções com Compasso (Little Mathematics Library); Notas e vídeos da disciplina Geometria Euclidiana; Medida e Forma em Geometria; Noções de Matemática, vol. 5: Geometria Plana e Espacial; Fundamentos de Matemática Elementar, vol. 10: Geometria Espacial</li><li>Base: Geometria Euclidiana Plana; Geometria Euclidiana Plana e Construções Geométricas; Geometria Plana e Espacial; Fundamentos de Geometria; Axiomas da geometria; Áreas e volumes; Geometria Moderna</li><li>Axiomática: Os Elementos; Fundamentos da Geometria; Axiomatic Geometry; Foundations of Geometry; Introduction to Axiomatic Geometry; Geometry: Euclid and Beyond; An Axiomatic Approach to Geometry (Geometric Trilogy I); An Algebraic Approach to Geometry (Geometric Trilogy II)</li><li>Triângulos, círculos e problemas: Geometry Revisited; College Geometry: An Introduction to the Modern Geometry of the Triangle and the Circle; Problems and Solutions in Euclidean Geometry</li><li>Livros digitais da UFSC: Geometria I; Geometria III</li></ul>]]></description>
   </item>
   <item>
-    <title>Site: Guias de estudo: Atiyah–Macdonald e Vakil</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-0870884d0176</guid>
-    <pubDate>Wed, 16 Dec 2026 22:27:00 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Guias de estudo: Atiyah–Macdonald e Vakil. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/17</description>
+    <title>Guia: livros por assunto, Geometria diferencial</title>
+    <link>https://willianvelasco.com.br/#guias</link>
+    <guid isPermaLink="false">wv-guia-livros-por-assunto-geometria-diferencial</guid>
+    <pubDate>Wed, 16 Dec 2026 20:03:22 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>Antes: Cálculo de várias variáveis e álgebra linear; topologia para a parte de variedades.</p><ul><li>Curvas e superfícies: Introdução à Geometria Diferencial; Geometria Diferencial de Curvas e Superfícies; Differential Geometry of Curves and Surfaces; Visual Differential Geometry and Forms: A Mathematical Drama in Five Acts; A Visual Introduction to Differential Forms and Calculus on Manifolds; Differential Forms; Formas Diferenciais e Aplicações</li><li>Variedades: An Introduction to Manifolds; Variedades Diferenciáveis; Introduction to Topological Manifolds; Introduction to Smooth Manifolds; Introduction to Riemannian Manifolds; Geometria Riemanniana; Differential Geometry: Connections, Curvature, and Characteristic Classes; Differential Forms in Algebraic Topology; Manifolds, Sheaves, and Cohomology; Geometry of Differential Forms; A Comprehensive Introduction to Differential Geometry, vols. 1–5</li><li>Geometria diferencial sintética: A Primer of Infinitesimal Analysis; Synthetic Differential Geometry; Basic Concepts of Synthetic Differential Geometry; Models for Smooth Infinitesimal Analysis; Synthetic Geometry of Manifolds</li><li>Para ir além: A Differential Approach to Geometry (Geometric Trilogy III); Noncommutative Geometry; Sheaves on Manifolds</li></ul>]]></description>
   </item>
   <item>
-    <title>Site: Guias de estudo: Cummings, Mezabarba e Vieira–Carvalho</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-84cd733cfb00</guid>
-    <pubDate>Wed, 16 Dec 2026 22:16:49 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Guias de estudo: Cummings, Mezabarba e Vieira–Carvalho. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/16</description>
+    <title>Guia: livros por assunto, Despertar da curiosidade</title>
+    <link>https://willianvelasco.com.br/#guias</link>
+    <guid isPermaLink="false">wv-guia-livros-por-assunto-despertar-da-curiosidade</guid>
+    <pubDate>Wed, 16 Dec 2026 19:54:55 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>Antes: Nenhum. Livros curtos, que partem de um problema e mostram a beleza de uma ideia.</p><ul><li>Coleções: Little Mathematics Library (33 livretos); Livros do Gelfand para estudantes (Algebra; The Method of Coordinates; Functions and Graphs); A Mathematical Gift (3 vols.): The Interplay Between Topology, Functions, Geometry, and Algebra; Gênios da Ciência (coleção de edições especiais)</li><li>Matemática e literatura: Planolândia: um romance de muitas dimensões; Gödel, Escher, Bach: um entrelaçamento de gênios brilhantes; A Janela de Euclides: a história da geometria, das linhas paralelas ao hiperespaço; Um Poeta, um Matemático e um Físico</li><li>Alguns livretos da Little Mathematics Library: O Teorema da Incompletude de Gödel; Equações Algébricas de Graus Arbitrários; Uma Álgebra Incomum; Áreas e Logaritmos; Curvas Notáveis; O Método das Coordenadas; O Teorema Fundamental da Aritmética; Resolvendo Equações em Inteiros; A Característica de Euler</li></ul>]]></description>
   </item>
   <item>
-    <title>Site: Guias de estudo por assunto em Recomendações</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-939a0f6b1efb</guid>
-    <pubDate>Wed, 16 Dec 2026 20:38:40 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Guias de estudo por assunto em Recomendações. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/15</description>
+    <title>Guia: livros por assunto, Estratégias de prova e resolução de problemas</title>
+    <link>https://willianvelasco.com.br/#guias</link>
+    <guid isPermaLink="false">wv-guia-livros-por-assunto-estrategias-de-prova-e-resolucao-de-problemas</guid>
+    <pubDate>Wed, 16 Dec 2026 19:54:55 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>Antes: Nenhum além do ensino médio; é o ponto de partida para as outras trilhas.</p><ul><li>Como pensar um problema: A arte de resolver problemas; Solving Mathematical Problems: A Personal Perspective</li><li>Demonstrações: Os fundamentos: métodos de demonstração (notas de aula); Proofs: A Long-Form Mathematics Textbook; How to Prove It: A Structured Approach; Book of Proof</li><li>Escrever a solução: Some Remarks on Writing Mathematical Proofs; A Guide to Writing Mathematics</li><li>Mais problemas: The Art and Craft of Problem Solving; Problem-Solving Strategies</li><li>Livros digitais da UFSC: Fundamentos de Matemática I; Fundamentos de Matemática II; Resolução de Problemas; Problemas: Sistematização e Representação</li></ul>]]></description>
   </item>
   <item>
-    <title>Site: Projetos: papel no LEMMA (divulgação, revisão, reescrita e leitura crítica) e labnotes do Quadrivium com o Mayck</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-f70806f7377e</guid>
-    <pubDate>Wed, 16 Dec 2026 14:18:02 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Projetos: papel no LEMMA (divulgação, revisão, reescrita e leitura crítica) e labnotes do Quadrivium com o Mayck. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/14</description>
+    <title>Guia: livros por assunto, História da matemática</title>
+    <link>https://willianvelasco.com.br/#guias</link>
+    <guid isPermaLink="false">wv-guia-livros-por-assunto-historia-da-matematica</guid>
+    <pubDate>Wed, 16 Dec 2026 19:54:55 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>Antes: Nenhum; vale ler junto com qualquer trilha.</p><ul><li>Panorama: História da Matemática</li><li>Geometria analítica e vetores: History of Analytic Geometry; A History of the Conic Sections and Quadric Surfaces; An Imaginary Tale: The Story of √−1; Vector: A Surprising Story of Space, Time, and Mathematical Transformation</li><li>Histórias de uma área: História da Álgebra; História da disciplina Álgebra Linear: primeiras aproximações; O início da disciplina Álgebra Linear no Brasil: um estudo a partir dos livros didáticos e da memória; Tool and Object: A History and Philosophy of Category Theory; From a Geometrical Point of View: A Study of the History and Philosophy of Category Theory; The Fundamental Theorem of Algebra; The Real and the Complex: A History of Analysis in the 19th Century; Analysis by Its History</li><li>Matemática no Brasil: Nicolas Bourbaki e a Gênese da Matemática na USP</li></ul>]]></description>
   </item>
   <item>
-    <title>Site: Texto do LEMMA (categorias no Brasil), feed RSS completo e início sem a linha do tempo em PDF</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-7d6deb48696e</guid>
-    <pubDate>Wed, 16 Dec 2026 13:53:54 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Texto do LEMMA (categorias no Brasil), feed RSS completo e início sem a linha do tempo em PDF. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/13</description>
+    <title>Guia: livros por assunto, Cálculo</title>
+    <link>https://willianvelasco.com.br/#guias</link>
+    <guid isPermaLink="false">wv-guia-livros-por-assunto-calculo</guid>
+    <pubDate>Wed, 16 Dec 2026 19:54:55 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>Antes: Funções e gráficos, trigonometria, álgebra do ensino médio.</p><ul><li>Antes de começar: Functions and Graphs; Trigonometria e Números Complexos; Fundamentos de Matemática Elementar (coleção); Precalculus: A Prelude to Calculus; Precalculus; Pré-cálculo</li><li>Base: Elementary Calculus: An Infinitesimal Approach; Um Curso de Cálculo (4 vols.); Vector Calculus; Vector Calculus, Linear Algebra, and Differential Forms: A Unified Approach; Calculus I, II, III; Honors Calculus III/IV (texto do curso de cálculo vetorial); Calculus With Applications; Multivariable Calculus with Applications; The Hitchhiker's Guide to Calculus</li><li>Aprofundamento: Calculus, vols. 1 e 2; Analysis I e II; Calculus; Calculus Deconstructed: A Second Course in First-Year Calculus; Calculus of Several Variables; Multivariable Mathematics: Linear Algebra, Multivariable Calculus, and Manifolds; Advanced Calculus: A Differential Forms Approach; Analysis on Manifolds; Calculus on Manifolds</li><li>Livros digitais da UFSC: Introdução ao Cálculo; Cálculo I; Cálculo I; Cálculo II; Cálculo II; Cálculo III; Cálculo III e IV</li></ul>]]></description>
+  </item>
+  <item>
+    <title>Guia: livros por assunto, Geometria analítica</title>
+    <link>https://willianvelasco.com.br/#guias</link>
+    <guid isPermaLink="false">wv-guia-livros-por-assunto-geometria-analitica</guid>
+    <pubDate>Wed, 16 Dec 2026 19:54:55 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>Antes: Sistemas lineares e um pouco de trigonometria.</p><ul><li>Antes de começar: The Method of Coordinates</li><li>Base: Matrizes, Vetores e Geometria Analítica; Geometria Analítica e Álgebra Linear; Geometria Analítica Plana e no Espaço (Coleção Schaum); Analytic Geometry; Notas de aula de geometria analítica e álgebra linear; Espacios Vectoriales y Geometría Analítica</li><li>Livros digitais da UFSC: Geometria Analítica; Geometria Analítica</li></ul>]]></description>
+  </item>
+  <item>
+    <title>Guia: livros por assunto, Álgebra linear</title>
+    <link>https://willianvelasco.com.br/#guias</link>
+    <guid isPermaLink="false">wv-guia-livros-por-assunto-algebra-linear</guid>
+    <pubDate>Wed, 16 Dec 2026 19:54:55 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>Antes: Geometria analítica e matrizes.</p><ul><li>Base: Álgebra Linear; Álgebra Linear e Aplicações; Álgebra Linear; Um Curso de Álgebra Linear; Linear Algebra; Linear Algebra Done Right; Notas de aula; Álgebra Linear com Geometria Analítica; Linear Algebra: A Geometric Approach; Linear Algebra: A Modern Introduction; Linear Algebra and Its Applications; Álgebra Lineal; Álgebra Linear e Geometria Euclidiana; Álgebra Linear</li><li>Aprofundamento: Linear Algebra Done Wrong; Linear Algebra; Finite-Dimensional Vector Spaces; Advanced Linear Algebra</li><li>Livros digitais da UFSC: Álgebra Linear I; Álgebra Linear II</li></ul>]]></description>
+  </item>
+  <item>
+    <title>Guia: livros por assunto, Álgebra: grupos, anéis e módulos</title>
+    <link>https://willianvelasco.com.br/#guias</link>
+    <guid isPermaLink="false">wv-guia-livros-por-assunto-algebra-grupos-aneis-e-modulos</guid>
+    <pubDate>Wed, 16 Dec 2026 19:54:55 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>Antes: Conjuntos, funções, relações de equivalência e demonstrações.</p><ul><li>Primeiro contato: Visual Group Theory; A Book of Abstract Algebra; Visual Algebra; Algebra: Notes from the Underground</li><li>Livros de álgebra: Elementos de Álgebra; Álgebra Moderna; Contemporary Abstract Algebra; Abstract Algebra: An Introduction; Álgebra; Curso de Álgebra, vol. 1; Álgebra Exemplar: um estudo da álgebra através de exemplos; Topics in Algebra; Abstract Algebra; A Survey of Modern Algebra; Advanced Modern Algebra, partes 1 e 2; Introdução à Álgebra; A First Course in Abstract Algebra; Abstract Algebra: A Geometric Approach; Algebra; Basic Algebra e Advanced Algebra; Estructuras Algebraicas; Elementos de Álgebra; Basic Algebra I e II; Algebra</li><li>Teoria de grupos: An Introduction to the Theory of Groups; Groups and Representations; Estructuras Algebraicas III: Grupos Finitos</li><li>Teoria de anéis: Anéis e Módulos; A First Course in Noncommutative Rings; Exercises in Classical Ring Theory; Introduction to Noncommutative Algebra; An Introduction to Group Rings</li><li>Teoria de módulos: Algèbres et modules; Lectures on Modules and Rings; Rings and Categories of Modules; Lectures on Rings and Modules</li><li>Álgebra comutativa: Álgebra Comutativa em Quatro Movimentos; Introduction to Commutative Algebra; Commutative Algebra; Commutative Algebra with a View Toward Algebraic Geometry; The Rising Sea: Foundations of Algebraic Geometry</li><li>Anéis regulares de von Neumann: Von Neumann Regular Rings</li><li>Álgebra do ponto de vista categórico: Algebra: Chapter 0; Algebra; Categories and Representation Theory: With a Focus on 2-Categorical Covering Theory</li><li>Álgebras de Hopf: Uma Introdução às Álgebras de Hopf; Hopf Algebra: An Introduction; Hopf Algebras; Hopf Algebras and Their Generalizations from a Category Theoretical Point of View</li><li>Álgebra homológica: An Introduction to Homological Algebra; Homological Algebra</li><li>Referência: Algebra I (caps. 1–3) e Algebra II (caps. 4–7)</li><li>Livros digitais do CEDERJ: Álgebra I; Álgebra II</li><li>Livros digitais da UFSC: Álgebra I; Álgebra II</li></ul>]]></description>
+  </item>
+  <item>
+    <title>Guia: livros por assunto, Topologia</title>
+    <link>https://willianvelasco.com.br/#guias</link>
+    <guid isPermaLink="false">wv-guia-livros-por-assunto-topologia</guid>
+    <pubDate>Wed, 16 Dec 2026 19:54:55 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>Antes: Cálculo e um primeiro contato com análise; grupos ajudam na parte algébrica.</p><ul><li>Espaços métricos: Espaços Métricos</li><li>Topologia geral: Elementos de Topologia Geral; Topology; Topology; Basic Topology; Introduction to Topology; Topology; Ultrafilters Throughout Mathematics; Introducción a la Topología General</li><li>Pelo olhar das categorias: Topology: A Categorical Approach; Topology and Groupoids</li><li>Topologia algébrica: Grupo Fundamental e Espaços de Recobrimento; Lições de Homologia; Algebraic Topology; Topology and Geometry; A Concise Course in Algebraic Topology; Elements of Algebraic Topology</li></ul>]]></description>
+  </item>
+  <item>
+    <title>Guia: livros por assunto, Teoria de categorias</title>
+    <link>https://willianvelasco.com.br/#guias</link>
+    <guid isPermaLink="false">wv-guia-livros-por-assunto-teoria-de-categorias</guid>
+    <pubDate>Wed, 16 Dec 2026 19:54:55 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>Antes: Um curso de álgebra (grupos e anéis) e um pouco de topologia.</p><ul><li>Primeiro contato: Conceptual Mathematics; The Joy of Abstraction: An Exploration of Math, Category Theory, and Life; Teoria das Categorias para Matemáticos: uma breve introdução; Um convite ao estudo da Teoria das Categorias</li><li>Base: Basic Category Theory; Category Theory in Context; Category Theory; An Introduction to the Language of Category Theory; Arrows, Structures, and Functors: The Categorical Imperative; Mathematics: Form and Function</li><li>Diagramas e aplicações: An Invitation to Applied Category Theory: Seven Sketches in Compositionality; Category Theory for the Sciences; Introducing String Diagrams: The Art of Category Theory; Topology: A Categorical Approach; Teoria das Categorias para Ciência da Computação; Category Theory for Programmers</li><li>Referência: Categories for the Working Mathematician; Handbook of Categorical Algebra (3 vols.); 2-Dimensional Categories; Categorical Foundations: Special Topics in Order, Topology, Algebra, and Sheaf Theory; Monoidal Topology: A Categorical Approach to Order, Metric, and Topology</li></ul>]]></description>
+  </item>
+  <item>
+    <title>Guia: livros por assunto, Lógica categórica</title>
+    <link>https://willianvelasco.com.br/#guias</link>
+    <guid isPermaLink="false">wv-guia-livros-por-assunto-logica-categorica</guid>
+    <pubDate>Wed, 16 Dec 2026 19:54:55 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>Antes: Teoria de categorias básica e lógica de primeira ordem (veja a trilha de lógica e teoria dos conjuntos).</p><ul><li>Base e referência: Sheaves in Geometry and Logic; Topos Theory; Topoi: The Categorial Analysis of Logic; Categorical Logic and Type Theory; Handbook of Categorical Algebra 3: Categories of Sheaves</li></ul>]]></description>
+  </item>
+  <item>
+    <title>Guia: livros por assunto, Ações parciais</title>
+    <link>https://willianvelasco.com.br/#guias</link>
+    <guid isPermaLink="false">wv-guia-livros-por-assunto-acoes-parciais</guid>
+    <pubDate>Wed, 16 Dec 2026 19:54:55 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>Antes: Grupos, anéis e módulos; a trilha de semigrupos inversos e grupoides dá a base; categorias ajudam.</p><ul><li>Ações parciais: Partial Dynamical Systems, Fell Bundles and Applications</li><li>Surveys: Partial actions: a survey; Partial actions: what they are and why we care; Recent developments around partial actions; Morita, Galois, and the trace map: a survey</li></ul>]]></description>
   </item>
   <item>
     <title>LEMMA (teoria e história): A evolução das setas na terra das flechas</title>
@@ -488,92 +494,96 @@
     <description><![CDATA[<p>Na semana passada, em &quot;o caminho mais abstrato entre dois objetos é uma seta&quot;, conversamos sobre a história da Teoria de Categorias a partir do trabalho de Samuel Eilenberg e Saunders Mac Lane. Hoje é a vez do Brasil.</p><p>Aqui quem escreve é o Will, e a pergunta aparece cedo para quem começa a estudar o assunto: e por aqui, como foi?</p><p>Traçar essa história esse desenvolvimento é difícil por diversos motivos, mas ao longo dos próximos parágrafos tentarei esboçar uma linha do tempo a partir de pessoas e eventos (científicos ou históricos).</p><p>Dá para começar pela Universidade de São Paulo (USP). André Weil chegou em 1945 e Jean Dieudonné deu aulas lá em 1946 e 1947, ambos do grupo Bourbaki. Alexandre Grothendieck foi professor da USP em 1953 e 1954, e deu um curso de Espaços Vetoriais Topológicos, com notas publicadas em 1958.</p><p>O curso não era de categorias: o artigo dele sobre categorias abelianas, que apareceu no texto passado, é de 1957. Ficou desse período a influência do Bourbaki, e com ela o hábito de olhar para estruturas. Podemos considerar esse momento como um marco inicial para estudos mais avançados em solo brasileiro.</p><p>Um dos nomes centrais da lógica categórica é brasileiro: Valeria de Paiva. Na tese &quot;The Dialectica Categories&quot; (Cambridge, 1988), ela parte de uma construção de Kurt Gödel para obter modelos da lógica linear. Foi professora em Birmingham, trabalhou no Xerox PARC e hoje está no Topos Institute. Seus muitos projetos vão da lógica à linguagem natural e incluem o Women in Logic, workshop que ela criou.</p><p>No Brasil, Paulo Blauth Menezes (UFRGS) e Edward Hermann Haeusler (PUC-Rio) publicaram em 2001 um livro de categorias voltado para a Computação. Na Lógica, Marcelo Esteban Coniglio (UNICAMP) e Hugo Luiz Mariano (IME-USP) trabalham com o tema. Em 2020 saiu o livro de Maico Felipe Silva Ribeiro (UFES), voltado para a Matemática.</p><p>O primeiro Encontro Brasileiro em Teoria das Categorias aconteceu em janeiro de 2021, online, organizado pela UFES. O segundo foi em 2023, no IME-USP, e o terceiro em maio deste ano, na UFJF.</p><p>Yuri Ximenes Lecca, fundador do Lemma, ajudou a organizar o primeiro encontro e foi um dos fundadores do <a href="https://ncatlab.org/nlab/show/Math-Phys-Cat">Math-Phys-Cat</a>, grupo de pesquisa em Física-Matemática e categorias, hoje inativo.</p><p>Em abril deste ano foi anunciado o site Teoria das Categorias no Brasil, criado por Paulo Vitor Macedo Dias, estudante da USP. Ele reúne pesquisadoras, laboratórios, eventos e materiais, e aceita contribuições: <a href="https://categorias-brasil.github.io/">categorias-brasil.github.io</a></p><p>Paulo faz parte do CUÍCA, laboratório da USP coordenado por Benjamin Merlin Bumpus. O grupo também promove palestras e um <a href="https://categorias-brasil.github.io/eventos/coend-reading-group.html">grupo de estudos</a>, abertos e online.</p><p>A tabela a seguir traz uma linha do tempo com esses marcos. Para os nomes que faltaram aqui, consulte o site.</p><div class="tab-wrap"><table class="tab-texto"><thead><tr><th>Ano</th><th>Marco</th><th>Quem / onde</th><th>Leitura / link</th></tr></thead><tbody><tr><td>1953</td><td>Curso de Espaços Vetoriais Topológicos</td><td>Alexandre Grothendieck, USP</td><td>Notas do curso (1958)</td></tr><tr><td>1988</td><td>Tese &quot;The Dialectica Categories&quot;</td><td>Valeria de Paiva, Cambridge</td><td><a href="https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-213.html">cl.cam.ac.uk/techreports/UCAM-CL-TR-213</a></td></tr><tr><td>2001</td><td>Livro &quot;Teoria das Categorias para Ciência da Computação&quot;</td><td>Paulo Blauth Menezes e Edward Hermann Haeusler</td><td>Sagra Luzzatto (2ª ed. 2006)</td></tr><tr><td>2020</td><td>Livro &quot;Teoria das Categorias para Matemáticos&quot;</td><td>Maico Felipe Silva Ribeiro, UFES</td><td>SBM: <a href="https://loja.sbm.org.br/">loja.sbm.org.br</a></td></tr><tr><td>2021</td><td>I Encontro Brasileiro em Teoria das Categorias</td><td>UFES (online)</td><td><a href="https://matematica.ufes.br/">matematica.ufes.br</a></td></tr><tr><td>2023</td><td>II Encontro Brasileiro em Teoria das Categorias</td><td>IME-USP, São Paulo</td><td><a href="https://sbm.org.br/">sbm.org.br</a></td></tr><tr><td>2026</td><td>Site &quot;Teoria das Categorias no Brasil&quot;</td><td>Paulo Vitor Macedo Dias, USP</td><td><a href="https://categorias-brasil.github.io/">categorias-brasil.github.io</a></td></tr><tr><td>2026</td><td>III Encontro Brasileiro em Teoria das Categorias</td><td>UFJF, Juiz de Fora (híbrido)</td><td><a href="https://categorias-brasil.github.io/">categorias-brasil.github.io</a></td></tr></tbody></table></div><p>Se quiser bater um papo sobre isso, ou sobre qualquer coisa na interseção de Matemática, Lógica, Programação e Filosofia, venha trocar ideias conosco no nosso Discord.</p><p class="ref">Referências:<br>COELHO, Flávio Ulhoa. Nicolas Bourbaki e a Gênese da Matemática na USP. São Paulo: Edusp, 2026. <a href="https://www.edusp.com.br/livros/nicolas-bourbaki-e-a-genese-da-matematica-na-usp/">edusp.com.br/livros/nicolas-bourbaki-e-a-genese-da-matematica-na-usp</a><br>DE PAIVA, Valeria. The Dialectica Categories. Cambridge, 1988. <a href="https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-213.html">www.cl.cam.ac.uk/techreports/UCAM-CL-TR-213.html</a><br>MENEZES, Paulo Blauth; HAEUSLER, Edward Hermann. Teoria das Categorias para Ciência da Computação. Sagra Luzzatto, 2001.<br>RIBEIRO, Maico Felipe Silva. Teoria das Categorias para Matemáticos: uma breve introdução. SBM, 2020.<br>Math-Phys-Cat no nLab: <a href="https://ncatlab.org/nlab/show/Math-Phys-Cat">ncatlab.org/nlab/show/Math-Phys-Cat</a><br>Teoria das Categorias no Brasil: <a href="https://categorias-brasil.github.io/">categorias-brasil.github.io</a><br>Notícia sobre o site (GATAS Lab): <a href="https://gataslab.org/news/bumpus-brazilian-category-theory/index.html">gataslab.org/news/bumpus-brazilian-category-theory/index.html</a><br>Grupo de estudos: <a href="https://categorias-brasil.github.io/eventos/coend-reading-group.html">categorias-brasil.github.io/eventos/coend-reading-group.html</a></p>]]></description>
   </item>
   <item>
-    <title>Site: Sobre na barra com referências bibliográficas</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-04fb71263604</guid>
-    <pubDate>Tue, 15 Dec 2026 23:01:58 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Sobre na barra com referências bibliográficas. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/12</description>
-  </item>
-  <item>
-    <title>Site: Corrige links quebrados (issue #10)</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-6233cbda82e6</guid>
-    <pubDate>Tue, 15 Dec 2026 19:15:35 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Corrige links quebrados (issue #10). Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/11</description>
-  </item>
-  <item>
-    <title>Site: Variáveis ocultas 2.0</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-26014164af11</guid>
-    <pubDate>Sun, 13 Dec 2026 19:55:11 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Variáveis ocultas 2.0. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/9</description>
-  </item>
-  <item>
-    <title>Site: Início: grupos de pesquisa (Álgebra, Geometria e Topologia/UFPR e LEMMA)</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-3ebc574791cc</guid>
-    <pubDate>Sun, 13 Dec 2026 19:53:52 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Início: grupos de pesquisa (Álgebra, Geometria e Topologia/UFPR e LEMMA). Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/8</description>
-  </item>
-  <item>
-    <title>Site: Guias na Orientação e nas Aulas, roteiro de estudo e projeto Variáveis ocultas (prévia)</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-909fc57748b0</guid>
+    <title>Guia: Como escrever um texto matemático</title>
+    <link>https://willianvelasco.com.br/#orientacao</link>
+    <guid isPermaLink="false">wv-guia-como-escrever-um-texto-matematico</guid>
     <pubDate>Sun, 13 Dec 2026 19:44:06 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Guias na Orientação e nas Aulas, roteiro de estudo e projeto Variáveis ocultas (prévia). Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/7</description>
+    <category>Guias</category>
+    <description><![CDATA[<p>Escrever matemática não é uma tarefa simples: há muita técnica e muito treino envolvidos. Livros e artigos costumam ser "duros", muito por influência do estilo Bourbaki, mas não precisa ser assim.</p>]]></description>
   </item>
   <item>
-    <title>Site: Saudações: menciona a colaboração com o LEMMA</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-b0ce7eb93679</guid>
-    <pubDate>Sat, 12 Dec 2026 20:39:59 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Saudações: menciona a colaboração com o LEMMA. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/6</description>
+    <title>Guia: Como pesquisar em bases de dados matemáticas</title>
+    <link>https://willianvelasco.com.br/#orientacao</link>
+    <guid isPermaLink="false">wv-guia-como-pesquisar-em-bases-de-dados-matematicas</guid>
+    <pubDate>Sun, 13 Dec 2026 19:44:06 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>Fazer ciência implica, antes de qualquer outra coisa, ler ciência. E, para ler, é preciso saber onde procurar.</p>]]></description>
   </item>
   <item>
-    <title>Site: Versão nos links de CSS e JS para evitar cache antigo</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-28e38d144e45</guid>
-    <pubDate>Sat, 12 Dec 2026 20:02:34 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Versão nos links de CSS e JS para evitar cache antigo. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/5</description>
+    <title>Guia: Como pensar a pesquisa matemática</title>
+    <link>https://willianvelasco.com.br/#orientacao</link>
+    <guid isPermaLink="false">wv-guia-como-pensar-a-pesquisa-matematica</guid>
+    <pubDate>Sun, 13 Dec 2026 19:44:06 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>A resposta mais natural para "o que fazem os matemáticos?" seria: provam teoremas. Thurston, em <a href="https://arxiv.org/abs/math/9404236"><em>On Proof and Progress in Mathematics</em></a>, discorda: o objetivo é avançar a compreensão humana, e uma prova é também um padrão social de validade, comunicado entre pessoas.</p>]]></description>
   </item>
   <item>
-    <title>Site: Botões A−/A+ para o tamanho do texto</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-87b5a477c659</guid>
-    <pubDate>Sat, 12 Dec 2026 19:59:26 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Botões A−/A+ para o tamanho do texto. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/4</description>
+    <title>Guia: Como organizar um arquivo matemático no LaTeX</title>
+    <link>https://willianvelasco.com.br/#orientacao</link>
+    <guid isPermaLink="false">wv-guia-como-organizar-um-arquivo-matematico-no-latex</guid>
+    <pubDate>Sun, 13 Dec 2026 19:44:06 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>Um projeto em LaTeX bem organizado poupa horas quando o texto cresce ou quando outra pessoa entra no trabalho. Uma estrutura que funciona:</p>]]></description>
   </item>
   <item>
-    <title>Site: Texto em IBM Plex Serif, títulos e menu em Lato</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-3a83fa5b56a0</guid>
-    <pubDate>Sat, 12 Dec 2026 19:57:29 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Texto em IBM Plex Serif, títulos e menu em Lato. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/3</description>
+    <title>Guia: Como montar um roteiro de estudo</title>
+    <link>https://willianvelasco.com.br/#orientacao</link>
+    <guid isPermaLink="false">wv-guia-como-montar-um-roteiro-de-estudo</guid>
+    <pubDate>Sun, 13 Dec 2026 19:44:06 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>Um roteiro de estudo transforma o material espalhado de uma disciplina em um caminho curto até a prova. Ele diz, tópico por tópico, o que assistir, o que ler, o que é essencial guardar, quais exercícios fazer e quais deixar de lado.</p>]]></description>
   </item>
   <item>
-    <title>Site: Corrige o cartão da IC da Deivianny</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-9f3f779984ca</guid>
-    <pubDate>Sat, 12 Dec 2026 19:57:25 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Corrige o cartão da IC da Deivianny. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/2</description>
+    <title>Guia: Como estudar</title>
+    <link>https://willianvelasco.com.br/#aulas</link>
+    <guid isPermaLink="false">wv-guia-como-estudar</guid>
+    <pubDate>Sun, 13 Dec 2026 19:44:06 GMT</pubDate>
+    <category>Guias</category>
+    <description><![CDATA[<p>Ao longo do curso, muitas vezes o desempenho não é o esperado, apesar de muito empenho. Diversos fatores pesam, mas o que mais percebo é a falta de técnicas de estudo: no ensino superior são necessários métodos diferentes dos que foram suficientes, e eficientes, no ensino médio. Tão importante quanto ir às aulas é saber tirar o maior proveito delas, sem descuidar da saúde mental.</p>]]></description>
   </item>
   <item>
-    <title>Site: Site novo</title>
-    <link>https://willianvelasco.com.br/</link>
-    <guid isPermaLink="false">wv-site-c08b0273a2d8</guid>
-    <pubDate>Sat, 12 Dec 2026 19:47:27 GMT</pubDate>
-    <category>Atualizações do site</category>
-    <description>Site novo. Detalhes da mudança: https://github.com/willggv/willggv.github.io/pull/1</description>
+    <title>Palestra: Structural theorems for inverse semigroupoids: globalizations, McAlister triples and L-triples</title>
+    <link>https://aaa109-sal2026.fmf.uni-lj.si/</link>
+    <guid isPermaLink="false">wv-palestra-2026-structural-theorems-for-inverse-semigroupoids-globalizations</guid>
+    <pubDate>Sat, 12 Dec 2026 17:17:53 GMT</pubDate>
+    <category>Palestra</category>
+    <description>SAL2026 (AAA109), Universidade de Ljubljana, Eslovênia, 07 a 09/06/2026 · palestra aceita, cancelada por causa do concurso da UTFPR
+
+This presentation synthesizes recent advancements in the structural theory of inverse semigroupoids, extending the classical theorems of inverse semigroups to a multi-object, categorical framework through the lens of partial actions. The exposition is divided into three main parts.
+
+The first part establishes a multi-object version of McAlister's P-theorem. We demonstrate that every ordered partial action of an inverse semigroupoid on a partially ordered set admits a globalization. This result allows us to prove that every E-unitary inverse semigroupoid is isomorphic to a semidirect product constructed from a groupoid acting on a multi-object version of a semilattice.
+
+The second part, which represents ongoing work, focuses on the structural characterization of F-inverse semigroupoids—defined as inverse semigroupoids where every σ-class admits a greatest element in the natural partial order. We establish that every F-inverse semigroupoid is inherently an E-unitary inverse category. Furthermore, utilizing the construction of P-semigroupoids from partial groupoid actions, we prove a definitive structural equivalence: a P-semigroupoid constructed from a partial groupoid action on a semilatticeoid is F-inverse if and only if the universal globalization of that partial action is a meet semilatticeoid.
+
+Finally, the third part introduces further work in progress regarding O'Carroll's L-triples in the realm of inverse semigroupoids. We define fully strict partial actions and present a generalized embedding theorem, proving that an inverse semigroupoid equipped with an idempotent pure congruence embeds into a semidirect product. Furthermore, we show that globalizations of ordered partial actions naturally induce L-triples consisting of an inverse semigroupoid, a poset, and a semilatticeoid.
+
+Together, these results provide a comprehensive and unified structural classification for inverse semigroupoids. This is a collaborative effort by Paulinho Demeneghi, Felipe Augusto Tasca and Víctor Marín.
+
+Please note that while the first part of this presentation is based on our recent preprint (arXiv:2505.08897), the sections concerning F-inverse semigroupoids and O'Carroll's L-triples represent active, ongoing research.</description>
+  </item>
+  <item>
+    <title>Disciplina: Geometria Analítica e Álgebra Linear</title>
+    <link>https://willianvelasco.com.br/#aulas</link>
+    <guid isPermaLink="false">wv-aula-geometria-analitica-e-algebra-linear-da39a3ee5e6b</guid>
+    <pubDate>Fri, 11 Dec 2026 17:53:06 GMT</pubDate>
+    <category>Disciplinas</category>
+    <description><![CDATA[<p>UFPR · UTFPR</p>]]></description>
+  </item>
+  <item>
+    <title>Disciplina: Resolução de problemas</title>
+    <link>https://willianvelasco.com.br/#aulas</link>
+    <guid isPermaLink="false">wv-aula-resolucao-de-problemas-e81db97a77d6</guid>
+    <pubDate>Fri, 11 Dec 2026 17:53:06 GMT</pubDate>
+    <category>Disciplinas</category>
+    <description><![CDATA[<p>UFPR</p><ul><li><a href="https://willianvelasco.com.br/materiais/aulas/resolucao-problemas/resolvendo-problemas.pdf">Resolvendo problemas: Pólya e Tao</a></li><li><a href="https://willianvelasco.com.br/materiais/aulas/resolucao-problemas/demonstracoes.pdf">Métodos de demonstração</a></li><li><a href="https://willianvelasco.com.br/materiais/aulas/resolucao-problemas/escrita.pdf">Escrita de demonstrações</a></li><li><a href="https://willianvelasco.com.br/materiais/aulas/resolucao-problemas/L0-demonstracoes.pdf">Demonstrações com conjuntos</a></li><li><a href="https://willianvelasco.com.br/materiais/aulas/resolucao-problemas/problemas_propostos.pdf">Problemas propostos em sala</a></li><li><a href="https://willianvelasco.com.br/materiais/aulas/resolucao-problemas/problemas-legais-resolucoes.pdf">Problemas legais: resoluções</a></li></ul>]]></description>
+  </item>
+  <item>
+    <title>Disciplina: Geometria Analítica</title>
+    <link>https://willianvelasco.com.br/#aulas</link>
+    <guid isPermaLink="false">wv-aula-geometria-analitica-c939a356ab7a</guid>
+    <pubDate>Fri, 11 Dec 2026 17:10:54 GMT</pubDate>
+    <category>Disciplinas</category>
+    <description><![CDATA[<p>UTFPR · UFPR</p><ul><li><a href="https://willggv.github.io/GA-DAMAT/">Site interativo</a></li><li><a href="https://drive.google.com/drive/folders/1sIYgXTO0KCtB9rgPNeo_Y1yrr2mzBXUR?usp=drive_link">Notas de aula</a></li></ul>]]></description>
   </item>
   <item>
     <title>LEMMA (carreira): As dez lições de Gian-Carlo Rota</title>
@@ -640,34 +650,68 @@
     <description><![CDATA[<p>Dizem que o caminho mais curto entre dois pontos é uma reta. Na teoria de categorias, o caminho mais abstrato entre dois objetos é uma seta, e a história da teoria é cheia de idas e vindas, as vezes ao mesmo tempo, e como aprender a levar as setas a sério. Tirando o humor, hoje me apoio em dois livros: From a Geometrical Point of View, de Marquis (2009), e Tool and Object, de Krömer (2007).</p><p>Em 1941, em Michigan, Mac Lane deu palestras sobre extensões de grupos e Eilenberg notou uma ligação com a topologia. Dali saiu o artigo de 1942, sobre isomorfismos &quot;naturais&quot;. Para defini-los era preciso falar de funtores e, para isso, de categorias. Como Marquis resume: eles começaram elaborando uma ferramenta e acabaram descobrindo uma teoria.</p><p>O artigo geral, de 1945, teve recepção dividida. Segundo Krömer, Smith o achou trivial e Steenrod, o mais influente que leu. Os autores achavam que seria o único artigo necessário, e que categorias seriam só linguagem. A piada &quot;abstract nonsense&quot; também é de Steenrod. Eles já diziam que a ideia continuava o Programa de Erlangen de Klein: o espaço com seu grupo de transformações virava a categoria com sua álgebra de funções/morfismos/setas.</p><p>Até 1958 as categorias foram parte da máquina da topologia e da álgebra homológica. A virada veio com Mac Lane (1950), que fez dualidade sem elementos, com Grothendieck (1957), que definiu as categorias abelianas, e com Kan (1958), que descobriu os funtores adjuntos em 1956. O isomorfismo de 1942 já era uma adjunção, e ninguém viu. Mac Lane culpa a guerra e a desconfiança com a &quot;abstração geral&quot;.</p><p>Na primavera de 1963, Eilenberg entregou a Mac Lane, num voo, a tese de Lawvere e foi dormir. Mac Lane ficou muito surpreso com os possíveis desdobramentos. Dali saiu a uma formulação da teoria dos conjuntos (1964) e, com Tierney, o topos elementar (1969-70), onde lógica, conjuntos e geometria cabem no mesmo &quot;objeto&quot;.</p><p>A tabela a seguir traz uma linha do tempo com alguns aspectos da teoria: artigos fundadores, livros famosos, eventos e a entrada da área na classificação de assuntos da matemática, incluindo as categorias monoidais.</p><div class="tab-wrap"><table class="tab-texto"><thead><tr><th>Ano</th><th>Tipo</th><th>Marco</th><th>Quem</th></tr></thead><tbody><tr><td>1942</td><td>Artigo</td><td>&quot;Natural isomorphisms in group theory&quot;</td><td>Eilenberg e Mac Lane</td></tr><tr><td>1945</td><td>Artigo</td><td>&quot;General theory of natural equivalences&quot;: categoria, funtor, transformação natural</td><td>Eilenberg e Mac Lane</td></tr><tr><td>1950</td><td>Artigo</td><td>&quot;Duality for groups&quot;</td><td>Mac Lane</td></tr><tr><td>1952</td><td>Livro</td><td>Foundations of Algebraic Topology</td><td>Eilenberg e Steenrod</td></tr><tr><td>1956</td><td>Livro</td><td>Homological Algebra</td><td>Cartan e Eilenberg</td></tr><tr><td>1957</td><td>Artigo</td><td>&quot;Sur quelques points d&#x27;algèbre homologique&quot;: categorias abelianas</td><td>A. Grothendieck</td></tr><tr><td>1958</td><td>Artigo</td><td>&quot;Adjoint functors&quot; (descobertos em 1956)</td><td>D. Kan</td></tr><tr><td>1963</td><td>Tese</td><td>Teorias algébricas como categorias</td><td>F. W. Lawvere</td></tr><tr><td>1964</td><td>Livro</td><td>Abelian Categories</td><td>P. Freyd</td></tr><tr><td>1965</td><td>Evento</td><td>Conference on Categorical Algebra, La Jolla: primeiro encontro internacional da área</td><td>Eilenberg et al.</td></tr><tr><td>1968</td><td>Classificação</td><td>Mathematical Reviews: seção 18, &quot;Category theory and homological algebra&quot;</td><td>MR / AMS</td></tr><tr><td>1969-70</td><td>Teoria</td><td>Topos elementar</td><td>Lawvere e Tierney</td></tr><tr><td>1971</td><td>Livro</td><td>Categories for the Working Mathematician</td><td>S. Mac Lane</td></tr><tr><td>1977</td><td>Livro</td><td>Topos Theory</td><td>P. Johnstone</td></tr><tr><td>1991</td><td>Classificação</td><td>MSC1991: código 18D10, Monoidal categories</td><td>MR / zbMATH</td></tr><tr><td>1992</td><td>Livro</td><td>Sheaves in Geometry and Logic</td><td>Mac Lane e Moerdijk</td></tr><tr><td>1997</td><td>Livro</td><td>Conceptual Mathematics</td><td>Lawvere e Schanuel</td></tr><tr><td>2000</td><td>Classificação</td><td>MSC2000: 18D10 passa a incluir categorias monoidais simétricas e trançadas</td><td>MR / zbMATH</td></tr><tr><td>2016</td><td>Livro</td><td>Category Theory in Context</td><td>E. Riehl</td></tr><tr><td>2020</td><td>Classificação</td><td>MSC2020: seção própria 18M; monoidais no 18M05, trançadas no 18M15</td><td>MR / zbMATH</td></tr></tbody></table></div><p>Meu (Will) primeiro contato com Teoria de Categorias foi durante o mestrado, quando estudava soma direta de módulos. Desde lá, 2014, tenho me interessado e tentando aprender mais e mais a respeito de categorias e suas aplicações. Em especial, desde 2021 isso se tornou mais divertido e colaborativo. No texto da próxima quarta, falaremos um pouco do histórico da Teoria de Categorias no Brasil.</p><p>Importante: qualquer erro na cronologia ou nos fatos é minha total responsabilidade.</p><p class="ref">Referências: MARQUIS, J.-P. From a Geometrical Point of View. Springer, 2009. KRÖMER, R. Tool and Object. Birkhäuser, 2007. FRASER, C. Mathematics in Library and Review Classification Systems. AMS, MSC2000 e MSC2020.</p>]]></description>
   </item>
   <item>
-    <title>Artigo: Exact plurigenera and local Tate degenerations of twisted logarithmic transforms</title>
-    <link>https://hexagonmath.org/2612.04994v2</link>
-    <guid isPermaLink="false">wv-artigo-2026-exact-plurigenera-and-local-tate-degenerations-of-twisted-lo</guid>
-    <pubDate>Thu, 01 Jan 2026 12:00:00 GMT</pubDate>
-    <category>Artigo</category>
-    <description>com Yuri Ximenes Lecca · Hexagon 2612.04994 (preprint)
-
-For the Alpöge–Claude–Engel construction with logarithmic transformations of multiplicities 3r and 4s, we prove the exact canonical-bundle formula and determine all plurigenera, anti-plurigenera, the torsion order in Kodaira dimension zero, the minimal canonical descent exponent, and the Iitaka fibrations. We then analyze the local Tate degeneration of the marked framed Albanese elliptic factors of the reduced bielliptic fibres. We distinguish the ambient family with its Gauss–Manin local system, the constant-coordinate model, and the single-valued reference curve. With l₀ = 3 and l₁ = 2 and Nᵢ = mᵢ/lᵢ, the reference curve has Tate parameter of vanishing order lᵢ at u = 0 (Kodaira type I_lᵢ); the cycle carrying the logarithmic period is the quotient-generator cycle, which has monodromy shift by the invariant cycle δ, not by lᵢuᵢ. The torsion translation produces an isogeny of degree mᵢ and changes the framed parameter to a root-of-unity multiple of the mᵢ-th root of the reference parameter; the corresponding exponent in u is lᵢ/mᵢ = 1/Nᵢ. The reduced denominator Nᵢ determines the minimal cyclic cover u = v^Nᵢ, and the root-of-unity factor ξᵢ, intrinsic relative to the fixed period marking, has exact order Nᵢ/gcd(ρᵢ,Nᵢ). On this cover the Tate parameter has vanishing order one, giving Kodaira type I₁, j-pole order one, and unipotent local monodromy. We define marked and unmarked descent, prove its equivalence with the lattice and j-invariant criteria, classify the admissible arithmetic data and isogeny kernels, and isolate the model-dependent constant. We also prove a rigidity criterion for the cyclic torsion kernel: with the reference torus and kernel fixed, descent to the punctured u-disc occurs if and only if Nᵢ = 1 (equivalently r = 1 on the first factor; on the second factor N₁ = 2s &gt; 1, so no admissible data can descend). Thus, outside cover order one, a global presentation requires changing the torsion subgroup; the non-descent statements concern the constant-coordinate model.</description>
+    <title>Disciplina: Cálculo 1</title>
+    <link>https://willianvelasco.com.br/#aulas</link>
+    <guid isPermaLink="false">wv-aula-calculo-1-0bc9ea1c18e5</guid>
+    <pubDate>Fri, 11 Dec 2026 13:53:53 GMT</pubDate>
+    <category>Disciplinas</category>
+    <description><![CDATA[<p>UTFPR · UFPR</p><ul><li><a href="https://drive.google.com/drive/folders/1btTQUHrEyT6AfGAyHeFo9QpvCJHahK-E?usp=share_link">Notas de aula</a></li><li><a href="https://youtube.com/playlist?list=PL05Ty2HWAoJYlEC_LoID6dqXIpsrsjsXp">Vídeos</a></li></ul>]]></description>
   </item>
   <item>
-    <title>Artigo: Homotopical and Strict Fractional Suspensions: Picard Spectra, Obstructions, and the Height-One Case</title>
-    <link>https://hexagonmath.org/2612.04331v1</link>
-    <guid isPermaLink="false">wv-artigo-2026-homotopical-and-strict-fractional-suspensions-picard-spectra</guid>
-    <pubDate>Thu, 01 Jan 2026 12:00:00 GMT</pubDate>
-    <category>Artigo</category>
-    <description>com Yuri Ximenes Lecca · Hexagon 2612.04331 (preprint)
-
-These notes give a guided expository account of fractional suspensions of the integer grading of a stable symmetric monoidal infinity-category. The homotopical notion is an E-infinity map from the singular complex of a topological abelian group to the Picard infinity-groupoid; it is distinguished from the strict topological variant used for profinite component groups. By the recognition principle, the space of homotopical fractional suspensions is equivalent to the mapping space from the associated connective spectrum to the Picard spectrum. This reduces the formal classification to stable homotopy theory and yields the no-go theorem for contractible groups. For the stable homotopy category we discuss the non-split degree fiber sequence and its obstruction and twist spaces. We also treat strict profinite degrees, the K(1)-local Picard group at odd primes, and Adams fibers on p-complete complex K-theory. For p greater than 2, the height-one identification of the p-adic unit group with the full even Picard subgroup is stated with its precise normalization, distinguishing this subgroup, the kernel of local degree, and the ordinary even suspensions. Standard inputs are cited as such; the remaining open problems are separated from the computations carried out here.</description>
+    <title>Disciplina: Pré-Cálculo</title>
+    <link>https://willianvelasco.com.br/#aulas</link>
+    <guid isPermaLink="false">wv-aula-pre-calculo-9ef60723a775</guid>
+    <pubDate>Fri, 11 Dec 2026 13:53:53 GMT</pubDate>
+    <category>Disciplinas</category>
+    <description><![CDATA[<p>UTFPR</p><ul><li><a href="https://drive.google.com/drive/folders/1r-BJ1ASF2Xgc-RrJQp4TpzoNqp3GHh2i?usp=sharing">Notas de aula</a></li></ul>]]></description>
   </item>
   <item>
-    <title>Artigo: Equivariant Quantifier Families over Chains and MV-Algebras: Ideals, Frames, and Threshold Classifications</title>
-    <link>https://hexagonmath.org/2612.03552v1</link>
-    <guid isPermaLink="false">wv-artigo-2026-equivariant-quantifier-families-over-chains-and-mv-algebras-</guid>
-    <pubDate>Thu, 01 Jan 2026 12:00:00 GMT</pubDate>
-    <category>Artigo</category>
-    <description>com Yuri Ximenes Lecca · Hexagon 2612.03552 (preprint)
-
-We study multiset-based quantifiers: operations combining a finitely supported multiset of truth values over a bounded chain into one truth value, subject to coefficientwise monotonicity and truth-value equivariance. Retaining multiplicities (rather than only supports) captures cardinality thresholds and order statistics, while the support-invariant quotient recovers the column-based theory. We treat the lattice and Łukasiewicz laws. Over the Boolean chain, admissible quantifiers are variable thresholds. Over finite chains, the lattice law yields classification by nested threshold families. Over the unit interval, we obtain an extraction and reconstruction parametrization by closed admissible sets. Under the Łukasiewicz law, quantifiers are truncation-open up-sets, containing the order statistics but no non-degenerate subnormalized weighted averages. Value-monotone Łukasiewicz quantifiers are characterized by a dominance up-set condition. The MV-algebraic core gives factorisation through every ideal quotient, coordinatewise decomposition on direct products, and classification on finite MV-algebras via shift-saturated up-sets. The unit-interval theorem extends to complete MV-chains without jumps from below. Subdirect representation yields semisimple, Boolean-algebra, and prime-spectrum descriptions, and over [0,1] the admissible Łukasiewicz quantifiers form a frame isomorphic to that of truncation-open up-sets.</description>
+    <title>Disciplina: Álgebra Linear</title>
+    <link>https://willianvelasco.com.br/#aulas</link>
+    <guid isPermaLink="false">wv-aula-algebra-linear-e2566082e264</guid>
+    <pubDate>Fri, 11 Dec 2026 13:53:53 GMT</pubDate>
+    <category>Disciplinas</category>
+    <description><![CDATA[<p>UTFPR · UFPR</p><ul><li><a href="https://drive.google.com/drive/folders/1CRUn-Zv18dgTSjW5Q5oKS7zQ5OKdUrkg?usp=sharing">Notas de aula</a></li><li><a href="https://youtube.com/playlist?list=PL05Ty2HWAoJZyfjVPXX6CAGaryLyEm8ul">Vídeos</a></li></ul>]]></description>
+  </item>
+  <item>
+    <title>Disciplina: Cálculo 2A</title>
+    <link>https://willianvelasco.com.br/#aulas</link>
+    <guid isPermaLink="false">wv-aula-calculo-2a-afa4856582a4</guid>
+    <pubDate>Fri, 11 Dec 2026 13:53:53 GMT</pubDate>
+    <category>Disciplinas</category>
+    <description><![CDATA[<p>UFPR</p><ul><li><a href="https://drive.google.com/drive/folders/1bM3RFANkTflYggyANl6xgxbPy-IvbYD6?usp=sharing">Notas de aula</a></li></ul>]]></description>
+  </item>
+  <item>
+    <title>Disciplina: Fundamentos da matemática elementar II</title>
+    <link>https://willianvelasco.com.br/#aulas</link>
+    <guid isPermaLink="false">wv-aula-fundamentos-da-matematica-elementar-ii-5d448ae2d1e5</guid>
+    <pubDate>Fri, 11 Dec 2026 13:53:53 GMT</pubDate>
+    <category>Disciplinas</category>
+    <description><![CDATA[<p>UFPR</p><ul><li><a href="https://drive.google.com/drive/folders/1bdL_S5d1LJOyTJIVvr-ok-voKgYVKY8Y?usp=sharing">Notas de aula</a></li><li><a href="https://youtube.com/playlist?list=PL05Ty2HWAoJa_hv2s4g6NQvkzUTvZ-DdP">Vídeos</a></li></ul>]]></description>
+  </item>
+  <item>
+    <title>Disciplina: Funções</title>
+    <link>https://willianvelasco.com.br/#aulas</link>
+    <guid isPermaLink="false">wv-aula-funcoes-ac0c7caaa784</guid>
+    <pubDate>Fri, 11 Dec 2026 13:53:53 GMT</pubDate>
+    <category>Disciplinas</category>
+    <description><![CDATA[<p>UFPR</p><ul><li><a href="https://drive.google.com/drive/folders/1osjTWYqVmRpRfONQE1rdrLulhmiTtOQ7?usp=sharing">Notas de aula</a></li></ul>]]></description>
+  </item>
+  <item>
+    <title>Disciplina: Geometria Euclidiana</title>
+    <link>https://willianvelasco.com.br/#aulas</link>
+    <guid isPermaLink="false">wv-aula-geometria-euclidiana-fba2ddd3730f</guid>
+    <pubDate>Fri, 11 Dec 2026 13:53:53 GMT</pubDate>
+    <category>Disciplinas</category>
+    <description><![CDATA[<p>UFPR</p><ul><li><a href="https://drive.google.com/drive/folders/1MKpFzUb-Gpqlc4gNBcbfte0wLzFFmUpp?usp=sharing">Notas de aula</a></li><li><a href="https://youtube.com/playlist?list=PL05Ty2HWAoJaApej_VR0wfvk13ffy1d9K">Vídeos</a></li></ul>]]></description>
+  </item>
+  <item>
+    <title>Disciplina: Tópicos 1</title>
+    <link>https://willianvelasco.com.br/#aulas</link>
+    <guid isPermaLink="false">wv-aula-topicos-1-da39a3ee5e6b</guid>
+    <pubDate>Fri, 11 Dec 2026 13:53:53 GMT</pubDate>
+    <category>Disciplinas</category>
+    <description><![CDATA[<p>UTFPR (material da Profa. Angelita)</p>]]></description>
   </item>
   <item>
     <title>Artigo: Categories With Boundaries, Bordism and Cobordism</title>
@@ -788,26 +832,6 @@ As ações parciais de grupo constituem uma generalização natural das ações 
 O desenvolvimento e a consolidação desta teoria devem muito às contribuições fundamentais do Professor Ruy Exel. Os conceitos teóricos e as técnicas introduzidas por ele são hoje amplamente empregados na área, e seus trabalhos (livro e artigos) servirão como fio condutor para as discussões deste minicurso.
 
 Por se tratar de uma exposição introdutória, esta palestra tem como objetivo familiarizar os participantes com os fundamentos do assunto. O roteiro da apresentação será dividido nos seguintes eixos: motivação (o que levou ao desenvolvimento das ações parciais e que tipos de problemas elas resolvem); definições (a formalização matemática da ação parcial em conjuntos e álgebras); exemplos (casos práticos e ilustrativos para consolidar os conceitos apresentados); e o Teorema da Globalização, um dos resultados centrais da área, que mostra sob quais condições é possível imergir uma ação parcial em uma ação global clássica.</description>
-  </item>
-  <item>
-    <title>Palestra: Structural theorems for inverse semigroupoids: globalizations, McAlister triples and L-triples</title>
-    <link>https://aaa109-sal2026.fmf.uni-lj.si/</link>
-    <guid isPermaLink="false">wv-palestra-2026-structural-theorems-for-inverse-semigroupoids-globalizations</guid>
-    <pubDate>Thu, 01 Jan 2026 12:00:00 GMT</pubDate>
-    <category>Palestra</category>
-    <description>SAL2026 (AAA109), Universidade de Ljubljana, Eslovênia, 07 a 09/06/2026 · palestra aceita, cancelada por causa do concurso da UTFPR
-
-This presentation synthesizes recent advancements in the structural theory of inverse semigroupoids, extending the classical theorems of inverse semigroups to a multi-object, categorical framework through the lens of partial actions. The exposition is divided into three main parts.
-
-The first part establishes a multi-object version of McAlister's P-theorem. We demonstrate that every ordered partial action of an inverse semigroupoid on a partially ordered set admits a globalization. This result allows us to prove that every E-unitary inverse semigroupoid is isomorphic to a semidirect product constructed from a groupoid acting on a multi-object version of a semilattice.
-
-The second part, which represents ongoing work, focuses on the structural characterization of F-inverse semigroupoids—defined as inverse semigroupoids where every σ-class admits a greatest element in the natural partial order. We establish that every F-inverse semigroupoid is inherently an E-unitary inverse category. Furthermore, utilizing the construction of P-semigroupoids from partial groupoid actions, we prove a definitive structural equivalence: a P-semigroupoid constructed from a partial groupoid action on a semilatticeoid is F-inverse if and only if the universal globalization of that partial action is a meet semilatticeoid.
-
-Finally, the third part introduces further work in progress regarding O'Carroll's L-triples in the realm of inverse semigroupoids. We define fully strict partial actions and present a generalized embedding theorem, proving that an inverse semigroupoid equipped with an idempotent pure congruence embeds into a semidirect product. Furthermore, we show that globalizations of ordered partial actions naturally induce L-triples consisting of an inverse semigroupoid, a poset, and a semilatticeoid.
-
-Together, these results provide a comprehensive and unified structural classification for inverse semigroupoids. This is a collaborative effort by Paulinho Demeneghi, Felipe Augusto Tasca and Víctor Marín.
-
-Please note that while the first part of this presentation is based on our recent preprint (arXiv:2505.08897), the sections concerning F-inverse semigroupoids and O'Carroll's L-triples represent active, ongoing research.</description>
   </item>
   <item>
     <title>Palestra: Structural Characterization of F-Inverse Semigroupoids through P-semigroupoids</title>
