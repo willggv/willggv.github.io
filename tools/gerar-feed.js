@@ -1,11 +1,13 @@
 // Gera feed.xml (RSS 2.0) com todas as atualizações da página:
 // - cada mudança publicada no site (histórico do git na branch main),
 // - os textos de divulgação do LEMMA (data em que entraram no site),
+// - os concursos e seleções em aberto da página #concursos (dados/*.json),
 // - todos os trabalhos de assets/data.js (artigos, palestras, minicursos, bancas...).
-// Uso: node tools/gerar-feed.js   (o GitHub roda sozinho a cada mudança no site)
+// Uso: node tools/gerar-feed.js   (o GitHub roda sozinho a cada mudança no site e a cada coleta de concursos)
 const fs = require("fs");
 const vm = require("vm");
 const path = require("path");
+const { createHash } = require("crypto");
 const { execFileSync } = require("child_process");
 const raiz = path.join(__dirname, "..");
 const ctx = {};
@@ -65,7 +67,37 @@ const agora = new Date();
     categoria: "Textos de divulgação (LEMMA)", desc: cdata(t.html) });
 });
 
-// 3. Todos os trabalhos (sem limite), datados pelo ano.
+// 3. Concursos e seleções em aberto, com a data em que cada um entrou no site (mesma regra de validade da página).
+// Uma prorrogação vira um item novo, para que os leitores de RSS avisem do novo prazo.
+const hoje = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(agora);
+const br = (s) => s.split("-").reverse().join("/");
+const entrou = (campo, valor, arq) => git("log", "--reverse", "--format=%aI", "-S", `"${campo}": ${JSON.stringify(valor)}`, "--", arq).split("\n").find(Boolean);
+for (const arq of ["dados/concursos.json", "dados/concursos-manuais.json"]) {
+  const lido = JSON.parse(fs.readFileSync(path.join(raiz, arq), "utf8"));
+  (Array.isArray(lido) ? lido : lido.itens)
+    .filter((i) => (i.prazo ? i.prazo >= hoje : Date.parse(hoje) - Date.parse(i.publicado) <= 30 * 864e5))
+    .forEach((i) => {
+      const d = i.prorrogado ? entrou("prorrogado", i.prorrogado, arq) : i.id ? entrou("id", i.id, arq) : entrou("url", i.url, arq);
+      const onde = i.sigla ? `${i.inst} (${[i.sigla, i.uf].filter(Boolean).join(", ")})` : i.inst;
+      const prazo = !i.prazo ? "Prazo não identificado: veja o edital" : i.inicio ? `Inscrições de ${br(i.inicio)} a ${br(i.prazo)}` : `Inscrições até ${br(i.prazo)}`;
+      const linhas = [
+        esc(i.titulo),
+        esc(`${prazo}. Publicado em ${br(i.publicado)}.`),
+        [i.ebtt && "Magistério EBTT (institutos federais).", i.aderencia === "formacao" && "Matemática aparece entre as formações aceitas."].filter(Boolean).join(" "),
+        i.trecho && `Trecho do edital: ${esc(i.trecho)}`,
+        [i.prorrogado && `<a href="${esc(i.prorrogado)}">Prorrogação</a>`, `<a href="${SITE}#concursos">Todos os editais em aberto</a>`].filter(Boolean).join(" · "),
+      ];
+      item({
+        titulo: `${i.prorrogado ? "Prazo prorrogado: " : ""}${i.tipo === "concurso" ? "Concurso" : "Processo seletivo"}: ${onde}${i.prazo ? `, inscrições até ${br(i.prazo)}` : ""}`,
+        link: i.url || "#concursos",
+        guid: `wv-concurso-${i.id || createHash("sha1").update(i.url || i.titulo).digest("hex").slice(0, 12)}${i.prorrogado ? `-${i.prazo}` : ""}`,
+        data: new Date(d || `${i.publicado}T12:00:00-03:00`), categoria: "Concursos e seleções",
+        desc: cdata(linhas.filter(Boolean).map((l) => `<p>${l}</p>`).join("")),
+      });
+    });
+}
+
+// 4. Todos os trabalhos (sem limite), datados pelo ano.
 ctx.TRABALHOS.filter((t) => t.ano).forEach((t) => {
   const link = (t.links || [])[0]?.[1] || "#trabalhos";
   const resumo = t.resumo || (ctx.RESUMOS || {})[t.titulo] || "";
@@ -81,7 +113,7 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
   <title>Willian Velasco: novidades e textos</title>
   <link>${SITE}</link>
   <atom:link href="${SITE}feed.xml" rel="self" type="application/rss+xml"/>
-  <description>Todas as atualizações da página de Willian Velasco (UTFPR): mudanças no site, textos de divulgação escritos para o LEMMA, artigos, palestras, minicursos e bancas.</description>
+  <description>Todas as atualizações da página de Willian Velasco (UTFPR): mudanças no site, textos de divulgação escritos para o LEMMA, concursos e seleções em matemática, artigos, palestras, minicursos e bancas.</description>
   <language>pt-BR</language>
   <lastBuildDate>${(itens[0]?.data || agora).toUTCString()}</lastBuildDate>
 ${itens.map((i) => i.xml).join("\n")}
@@ -90,4 +122,5 @@ ${itens.map((i) => i.xml).join("\n")}
 `;
 fs.writeFileSync(path.join(raiz, "feed.xml"), xml);
 const n = (c) => itens.filter((i) => i.xml.includes(`<category>${c}`)).length;
-console.log(`feed.xml: ${itens.length} itens (${n("Atualizações do site")} atualizações do site, ${n("Textos de divulgação")} textos, ${itens.length - n("Atualizações do site") - n("Textos de divulgação")} trabalhos)`);
+const [site, textos, conc] = ["Atualizações do site", "Textos de divulgação", "Concursos e seleções"].map(n);
+console.log(`feed.xml: ${itens.length} itens (${site} atualizações do site, ${textos} textos, ${conc} concursos, ${itens.length - site - textos - conc} trabalhos)`);

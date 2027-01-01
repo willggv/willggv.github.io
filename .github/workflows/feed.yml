@@ -1,18 +1,25 @@
-# Atualiza o feed.xml (RSS) a cada mudança publicada no site.
+# Atualiza o feed.xml (RSS) a cada mudança publicada no site e a cada coleta de concursos.
+# O robô dos concursos grava com o token do GitHub, que não dispara "push"; por isso o workflow_run.
 name: Atualizar feed RSS
 on:
   push:
     branches: [main]
     paths-ignore: ["feed.xml"]
+  workflow_run:
+    workflows: ["Atualizar concursos"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
   feed:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
