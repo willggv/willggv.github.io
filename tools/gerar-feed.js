@@ -45,15 +45,22 @@ const item = ({ titulo, link, guid, data, categoria, desc }) => itens.push({
   </item>`,
 });
 
-// 1. Atualizações do site: um item por mudança publicada na main (PRs mergeados).
-const SEP = "\x1f";
-git("log", "--first-parent", "--no-merges", `--format=%H${SEP}%aI${SEP}%s`, "HEAD")
-  .split("\n").filter(Boolean)
+// 1. Atualizações do site: um item por mudança publicada na main (PRs mergeados e commits diretos).
+// Num commit de merge, o título do PR é a primeira linha do corpo da mensagem.
+const SEP = "\x1f", FIM = "\x1e";
+git("log", "--first-parent", `--format=%H${SEP}%aI${SEP}%s${SEP}%b${FIM}`, "HEAD")
+  .split(FIM).map((l) => l.trim()).filter(Boolean)
   .map((l) => l.split(SEP))
   .filter(([, d, s]) => new Date(d) >= INICIO_SITE && !/^Atualiza (feed\.xml|concursos)$/.test(s))
-  .forEach(([h, d, s]) => {
-    const pr = s.match(/\(#(\d+)\)\s*$/) || s.match(/\(PR #(\d+)\)\s*$/);
-    const titulo = s.replace(/\s*\((PR )?#\d+\)\s*$/, "");
+  .forEach(([h, d, s, corpo]) => {
+    const merge = s.match(/^Merge pull request #(\d+) from /);
+    const pr = merge || s.match(/\(#(\d+)\)\s*$/) || s.match(/\(PR #(\d+)\)\s*$/);
+    // PR que só acrescenta editais: eles já têm itens próprios.
+    if (merge) {
+      const arqs = git("diff", "--name-only", `${h}^1`, h).split("\n").filter(Boolean);
+      if (arqs.length && arqs.every((a) => a.startsWith("dados/"))) return;
+    }
+    const titulo = ((merge && corpo.trim().split("\n")[0]) || s).replace(/\s*\((PR )?#\d+\)\s*$/, "");
     const link = pr ? `${REPO}/pull/${pr[1]}` : `${REPO}/commit/${h}`;
     item({ titulo: `Site: ${titulo}`, link: SITE, guid: `wv-site-${h.slice(0, 12)}`, data: new Date(d), categoria: "Atualizações do site",
       desc: esc(`${titulo}. Detalhes da mudança: ${link}`) });
