@@ -25,3 +25,6 @@ Os textos de "Sobre" e "Pesquisa" ficam em `index.html`.
 - `assets/completos.js`: a área, o que não pode faltar, o erro comum e as perguntas da banca de cada tema, com a mesma chave.
 - `assets/tema-novo.js`: os modelos gerais do buscador para temas que não estão na lista.
 - `materiais/concursos/`: o modelo de plano de aula, em Word e em LaTeX.
+
+## Genealogia matemática
+A página `genealogia/` é independente do resto do site. Pessoas e ligações ficam em `genealogia/dados.js` (o formato está explicado no topo do arquivo) e os retratos em `genealogia/fotos/`: `nome.jpg` é o da ficha e `nome-mini.jpg`, quadrado, é o do grafo.
