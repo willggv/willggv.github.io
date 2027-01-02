@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noai, noimageai">
+<title>Genealogia matemática · Willian Velasco</title>
+<meta name="description" content="Grafo interativo da genealogia matemática de Willian Velasco: de orientador em orientador até Mac Lane, Hilbert, Gauss, Euler e Leibniz, com fotos, biografias e fontes.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="canonical" href="https://willianvelasco.com.br/genealogia/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=Lato:wght@400;700&display=swap">
+<link rel="stylesheet" href="estilo.css?v=20270102">
+<script>try{var t=localStorage.getItem("wv-tema");if(t)document.documentElement.dataset.tema=t}catch(e){}</script>
+</head>
+<body>
+<header>
+  <a class="volta" href="../">← Willian Velasco</a>
+  <h1>Genealogia matemática</h1>
+  <label class="busca"><span class="sr">Procurar uma pessoa na árvore</span><input id="q" type="search" list="nomes" placeholder="Procurar pessoa…" autocomplete="off"></label>
+  <datalist id="nomes"></datalist>
+  <button type="button" id="tema"></button>
+</header>
+<main>
+  <div id="palco">
+    <svg id="grafo" role="group" aria-label="Grafo da genealogia matemática. Cada pessoa é um botão que abre a biografia."><g id="cena"><g id="arestas"></g><g id="nos"></g></g></svg>
+    <div class="zoom" role="group" aria-label="Controles do grafo">
+      <button type="button" id="mais" aria-label="Aproximar">+</button>
+      <button type="button" id="menos" aria-label="Afastar">−</button>
+      <button type="button" id="tudo">Ver tudo</button>
+      <button type="button" id="inicio">Início</button>
+    </div>
+  </div>
+  <aside id="painel" aria-live="polite" tabindex="-1"></aside>
+</main>
+<noscript><p>Esta página precisa de JavaScript para desenhar o grafo.</p></noscript>
+<script src="dados.js?v=20270102b"></script>
+<script src="grafo.js?v=20270102"></script>
+</body>
+</html>
