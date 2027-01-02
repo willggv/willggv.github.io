@@ -15,6 +15,7 @@ const PERFIL = {
     ["LinkedIn", "https://www.linkedin.com/in/willian-velasco-58726a16/"],
     ["YouTube (aulas)", "https://www.youtube.com/@willianvelasco/playlists"],
     ["Currículo resumido (PDF)", "curriculo-resumido.pdf"],
+    ["Genealogia matemática", "genealogia/"],
   ],
 };
 
