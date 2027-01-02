@@ -43,7 +43,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 390px}
 #painel h3{font-size:15px;color:var(--mute);margin:20px 0 6px}
 #painel p{margin:0 0 .8em}
 #painel figure{margin:0 0 16px}
-#painel img{display:block;width:100%;max-height:340px;object-fit:contain;object-position:left;filter:grayscale(1)}
+#painel img{display:block;max-width:100%;min-width:200px;max-height:340px;object-fit:contain;object-position:left;filter:grayscale(1)}
 #painel figcaption{font-size:13.5px;line-height:1.4;color:var(--mute);margin-top:6px}
 .meta{color:var(--mute);font-size:15.5px}
 .tese{font-style:italic}
